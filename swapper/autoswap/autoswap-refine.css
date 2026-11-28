@@ -308,7 +308,7 @@ body.autoswap-redesign-active .autoswap-flow-strip,
 body.autoswap-redesign-active .utility-rail,
 body.autoswap-redesign-active .asw-wrapper,
 body.autoswap-redesign-active .estimator-rail{
-  background:rgba(4,7,10,.70)!important;
+  background:rgba(3,5,7,.94)!important;
   border-color:rgba(160,183,196,.16)!important;
   box-shadow:none!important;
 }
@@ -331,7 +331,7 @@ body.autoswap-redesign-active .est-option-tile,
 body.autoswap-redesign-active .est-pair-card,
 body.autoswap-redesign-active .est-result-card,
 body.autoswap-redesign-active .est-result-details{
-  background:rgba(9,12,16,.72)!important;
+  background:rgba(7,9,12,.92)!important;
   border-color:rgba(160,183,196,.13)!important;
   box-shadow:none!important;
 }
@@ -356,4 +356,12 @@ body.autoswap-redesign-active .utility-rail .asw-button:hover,
 body.autoswap-redesign-active .utility-rail .asw-button-link:hover{
   background:#141b22!important;
   border-color:rgba(69,200,236,.28)!important;
+}
+body.autoswap-redesign-active .estimator-rail :is(
+  .estimator-root,.est-rail-scroll,#est-estimatorForm,.est-results,.est-section,
+  .est-option-shell,.est-reveal,.est-group-box,.est-warning
+){
+  background-color:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
 }
