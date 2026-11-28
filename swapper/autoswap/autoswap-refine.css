@@ -302,3 +302,58 @@ body.autoswap-redesign-active .estimator-rail{
 @media(max-width:950px){
   body.autoswap-redesign-active .trade-shell.estimator-layout{grid-template-columns:200px minmax(0,1fr)!important}
 }
+
+/* Swap twins: AutoSwap uses the same Obsidian shell and control surfaces as Swap. */
+body.autoswap-redesign-active .autoswap-flow-strip,
+body.autoswap-redesign-active .utility-rail,
+body.autoswap-redesign-active .asw-wrapper,
+body.autoswap-redesign-active .estimator-rail{
+  background:rgba(4,7,10,.70)!important;
+  border-color:rgba(160,183,196,.16)!important;
+  box-shadow:none!important;
+}
+body.autoswap-redesign-active .asw-header-tabs{
+  background:transparent!important;
+  border-color:rgba(160,183,196,.16)!important;
+}
+body.autoswap-redesign-active .asw-tab-button.active{
+  background:rgba(69,200,236,.10)!important;
+  border-bottom-color:#45c8ec!important;
+  color:#effcff!important;
+}
+body.autoswap-redesign-active .autoswap-support-summary,
+body.autoswap-redesign-active .asw-content-box,
+body.autoswap-redesign-active .asw-pair-card,
+body.autoswap-redesign-active .asw-control-zone,
+body.autoswap-redesign-active #panelAuto>.asw-block,
+body.autoswap-redesign-active .asw-status-zone,
+body.autoswap-redesign-active .est-option-tile,
+body.autoswap-redesign-active .est-pair-card,
+body.autoswap-redesign-active .est-result-card,
+body.autoswap-redesign-active .est-result-details{
+  background:rgba(9,12,16,.72)!important;
+  border-color:rgba(160,183,196,.13)!important;
+  box-shadow:none!important;
+}
+body.autoswap-redesign-active .community-selector,
+body.autoswap-redesign-active .asw-dropdown,
+body.autoswap-redesign-active .asw-text-field,
+body.autoswap-redesign-active .constraint-input,
+body.autoswap-redesign-active .asw-param-value,
+body.autoswap-redesign-active .estimator-rail :is(input,select,textarea){
+  background:#0d1116!important;
+  border-color:rgba(160,183,196,.16)!important;
+  color:#eef5f7!important;
+  box-shadow:none!important;
+}
+body.autoswap-redesign-active .utility-rail .asw-button,
+body.autoswap-redesign-active .utility-rail .asw-button-link{
+  background:#10161c!important;
+  border:1px solid rgba(160,183,196,.16)!important;
+  color:#c9d8de!important;
+}
+body.autoswap-redesign-active .utility-rail .asw-button:hover,
+body.autoswap-redesign-active .utility-rail .asw-button-link:hover{
+  background:#141b22!important;
+  border-color:rgba(69,200,236,.28)!important;
+}
