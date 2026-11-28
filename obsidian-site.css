@@ -158,6 +158,90 @@ body.av-obsidian-site.campaigns-redesign-active .campaigns-footnote{
  }
 }
 
+/* Obsidian surface cleanup V4.
+   Retire remaining slate/navy component fills across the public experience. */
+body.av-obsidian-site :is(.header-loading-skeleton,.nav-dropdown-menu,.page-nav){
+ background:rgba(6,8,10,.94)!important;
+ border-color:rgba(160,183,196,.16)!important;
+ box-shadow:none!important;
+}
+body.av-obsidian-site :is(
+ .about-stats-bar,.feature-card,
+ .community-card,.join-section,.join-highlight,.join-detail-card,.form-section,
+ .av-volume-panel,.av-leaderboard-item,.av-lb-platform,
+ .docs-pillar,.docs-alloc-item,.docs-wallet-card,
+ .lp-card,.lp-pool-card,.lp-pool-metrics>div,.lp-preview-panel,.lp-eligibility,
+ .lp-request-form,.lp-mode-explainer,.lp-support-explainer,.lp-support-route-card,
+ .lp-community-pool-note,.tos-section
+){
+ background:rgba(5,7,10,.58)!important;
+ border-color:rgba(160,183,196,.14)!important;
+ box-shadow:none!important;
+}
+body.av-obsidian-site :is(
+ .community-card,.join-highlight,.join-detail-card,.av-leaderboard-item,
+ .docs-alloc-item,.docs-wallet-card,.lp-pool-card,.lp-pool-metrics>div,
+ .lp-preview-panel,.lp-eligibility,.lp-request-form,.lp-mode-explainer,
+ .lp-support-explainer,.lp-support-route-card,.lp-community-pool-note
+):hover{
+ background:rgba(8,11,14,.68)!important;
+ border-color:rgba(69,200,236,.26)!important;
+ box-shadow:none!important;
+}
+body.av-obsidian-site :is(
+ .asw-wrapper,.asw-header-tabs,.utility-rail,.asw-hint-bubble,.asw-params-wrap,
+ .asw-feature-toggle,.asw-debug-panel,.estimator-root,.est-page,.estimator-rail,
+ .est-option-tile,.est-pair-card,.est-result-card,.est-result-details,.est-rail-header,
+ .card-shell,.mode-tabs,.tooltip,.constraints-container,.swap-form,
+ .order-card,.orders-card,.advanced-section,.order-item,.t22-modal,
+ .debug-console-shell,.debug-console-header,.debug-log-display,.debug-log-entry,
+ .token-picker-modal,.token-picker-result,.token-picker-result-icon,
+ .token-picker-wallet-section,.token-picker-footer
+){
+ background-color:rgba(4,7,10,.78)!important;
+ background-image:none!important;
+ border-color:rgba(160,183,196,.15)!important;
+ box-shadow:none!important;
+}
+body.av-obsidian-site :is(
+ .community-dropdown,.token-picker-input,.token-select,.advanced-select,.advanced-input,
+ .amount-input,.readonly-amount,.price-unit,.lp-input,.lp-placeholder,.lp-modal,
+ .lp-confirm-row code,.form-select,.form-input,.constraint-input,.constraint-select
+){
+ background-color:#0a0d11!important;
+ background-image:none!important;
+ border-color:rgba(160,183,196,.18)!important;
+ color:#eef5f7!important;
+ box-shadow:none!important;
+}
+body.av-obsidian-site :is(
+ .swap-direction-btn,.max-btn,.btn-max,.debug-control-btn,.av-lb-page-btn,
+ .social-link,.vaults-badge
+){
+ background:#10151a!important;
+ border-color:rgba(160,183,196,.18)!important;
+ color:#c9d8de!important;
+ box-shadow:none!important;
+}
+body.av-obsidian-site :is(
+ .community-card,.join-section,.form-section,.av-volume-panel,
+ .docs-pillar,.lp-card,.order-card,.orders-card,.tos-section
+){
+ backdrop-filter:none!important;
+ -webkit-backdrop-filter:none!important;
+}
+body.av-obsidian-site .community-card:hover,
+body.av-obsidian-site .order-item:hover,
+body.av-obsidian-site .token-picker-result:hover{
+ transform:none!important;
+ background:rgba(9,12,15,.82)!important;
+ border-color:rgba(69,200,236,.28)!important;
+ box-shadow:none!important;
+}
+body.av-obsidian-site :is(.debug-log-display::-webkit-scrollbar-track,.token-picker-results::-webkit-scrollbar-track,.token-picker-wallet-results::-webkit-scrollbar-track){
+ background:#07090c!important;
+}
+
 /* Cohesion pass V3 — Home/Account are the visual reference.
    Near-black surfaces, cyan interaction states, and structure through spacing/dividers. */
 body.av-obsidian-site{
