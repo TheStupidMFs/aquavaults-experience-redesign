@@ -17,13 +17,16 @@
       status.parentNode.insertBefore(actions, status);
     }
 
-    var progress = document.querySelector('[data-game-view="play"]');
-    if (progress) {
-      var accountLink = document.createElement('a');
-      accountLink.className = 'rewards-game-account-link';
-      accountLink.href = '../account/#rewards';
-      accountLink.textContent = 'My Account';
-      progress.replaceWith(accountLink);
+    var hero = document.querySelector('.rewards-hero');
+    var standingsIntro = document.querySelector('.rewards-standings-intro');
+    var leaderboard = document.querySelector('.rewards-leaderboard-card');
+    if (hero && leaderboard) {
+      var accountNotice = document.createElement('section');
+      accountNotice.className = 'rewards-account-notice';
+      accountNotice.innerHTML = '<div><span>YOUR REWARDS</span><strong>Personal points and tasks now live in My Account.</strong><p>Use this page to follow the public cycle, standings and point system.</p></div><a href="../account/#rewards">Open My Account →</a>';
+      hero.insertAdjacentElement('afterend', accountNotice);
+      accountNotice.insertAdjacentElement('afterend', leaderboard);
+      if (standingsIntro) leaderboard.insertAdjacentElement('beforebegin', standingsIntro);
     }
   });
 })();

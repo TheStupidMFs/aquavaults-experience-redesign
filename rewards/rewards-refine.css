@@ -2,3 +2,8 @@
 .rewards-hero-actions a,.rewards-game-account-link{display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(76,211,235,.3);border-radius:8px;padding:10px 15px;color:#dffcff;text-decoration:none;font-size:.7rem;font-weight:900;letter-spacing:.03em;background:rgba(4,17,25,.5)}
 .rewards-hero-actions a:first-child{background:linear-gradient(100deg,#43cde9,#6659f6);border-color:transparent;color:#fff}
 .rewards-game-account-link{margin-left:auto;border-radius:0;border-width:0 0 2px;background:transparent;color:#8adfec;padding:11px 16px}
+.rewards-auth-card,#enrollmentPanel,#privateDashboard,.rewards-game-nav,#loyaltyLockModal{display:none!important}
+.rewards-account-notice{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:4px 0 28px;padding:18px 0;border-top:1px solid rgba(82,207,235,.2);border-bottom:1px solid rgba(82,207,235,.2)}
+.rewards-account-notice div{display:grid;gap:4px}.rewards-account-notice span{color:#58dce8;font-size:10px;font-weight:900;letter-spacing:.14em}.rewards-account-notice strong{font-size:16px}.rewards-account-notice p{margin:0;color:#93aab5;font-size:13px}.rewards-account-notice a{flex:0 0 auto;padding:11px 15px;border:1px solid rgba(82,207,235,.32);border-radius:8px;color:#dffcff;text-decoration:none;font-size:12px;font-weight:900;background:rgba(4,17,25,.76)}
+.rewards-public-grid{grid-template-columns:1fr!important}.rewards-standings-intro{margin-top:8px!important}.rewards-leaderboard-card{margin-bottom:26px!important}
+@media(max-width:680px){.rewards-account-notice{align-items:flex-start;flex-direction:column}.rewards-account-notice a{width:100%;text-align:center}}

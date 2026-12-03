@@ -2,3 +2,8 @@
 /* Full uploaded AquaVaults wordmark, transparent and responsive. */
 .footer-brand-logo{display:block;width:min(380px,100%);height:auto;max-height:125px;object-fit:contain;object-position:left center;margin-bottom:18px}
 @media(max-width:620px){.footer-brand-logo{width:min(300px,100%);max-height:100px}}
+.app-footer{padding:38px clamp(24px,4vw,72px) 16px}
+.footer-content{width:100%;max-width:none;grid-template-columns:minmax(300px,1.8fr) repeat(3,minmax(120px,.65fr));gap:clamp(28px,4vw,64px)}
+.footer-brand-logo{width:min(270px,100%);max-height:76px;margin-bottom:10px}
+.footer-socials{margin-top:12px}.footer-legal{width:100%;max-width:none;margin-top:24px;padding-top:14px}
+@media(max-width:620px){.app-footer{padding:34px 20px 16px}.footer-brand-logo{width:min(250px,100%);max-height:72px}.footer-legal{margin-top:22px}}

@@ -40,23 +40,23 @@
     </div>
 
     <aside class="bp-featured-community">
-      <div class="bp-featured-art"><img src="assets/pissin-og.png" alt=""></div>
+      <div class="bp-featured-art"><img src="assets/stupidmfs-logo.png" alt="The Stupid MFs"></div>
       <div class="bp-featured-body">
-        <div class="bp-featured-logo"><img src="assets/pissin-logo.png" alt="PISSIN"></div>
-        <div class="bp-featured-title"><span>COMMUNITY SPOTLIGHT</span><h2>PISSIN</h2><small>Listed AquaVaults community</small></div>
+        <div class="bp-featured-logo"><img src="assets/stupidmfs-logo.png" alt="The Stupid MFs"></div>
+        <div class="bp-featured-title"><span>COMMUNITY SPOTLIGHT</span><h2>The Stupid MFs</h2><small>Featured AquaVaults community</small></div>
         <p>Discover the community, see its participation, and choose to support it through your AquaVaults activity.</p>
-        <div class="bp-featured-actions"><a href="community-affiliates/">View Community</a><a href="swapper/swap/swap-card.html">Support →</a></div>
+        <div class="bp-featured-actions"><a href="community-affiliates/?community=stupidmfs">View Community</a><a href="swapper/swap/swap-card.html?community=stupidmfs">Support →</a></div>
       </div>
     </aside>
 
     <div class="bp-community-dock">
       <div class="bp-dock-title"><span>DISCOVER</span><b>Find your community</b><small>17+ listed communities</small></div>
-      <a href="community-affiliates/" title="Knights Demplar"><img src="assets/demplar-logo.png" alt=""><span>Knights Demplar</span></a>
-      <a href="community-affiliates/" title="Derpy Dave"><img src="assets/derpydave-logo.png" alt=""><span>Derpy Dave</span></a>
-      <a href="community-affiliates/" title="$DNC"><img src="assets/dnc-logo.png" alt=""><span>$DNC</span></a>
-      <a href="community-affiliates/" title="The Stupid MFs"><img src="assets/stupidmfs-logo.png" alt=""><span>Stupid MFs</span></a>
-      <a href="community-affiliates/" title="Touch Grass"><img src="assets/touchgrass-logo.png" alt=""><span>Touch Grass</span></a>
-      <a href="community-affiliates/" title="Sir Nasty"><img src="assets/sirnasty-logo.png" alt=""><span>Sir Nasty</span></a>
+      <a data-volume-community href="community-affiliates/" title="Knights Demplar"><img src="assets/demplar-logo.png" alt=""><span>Knights Demplar</span></a>
+      <a data-volume-community href="community-affiliates/" title="Derpy Dave"><img src="assets/derpydave-logo.png" alt=""><span>Derpy Dave</span></a>
+      <a data-volume-community href="community-affiliates/" title="$DNC"><img src="assets/dnc-logo.png" alt=""><span>$DNC</span></a>
+      <a data-volume-community href="community-affiliates/" title="The Stupid MFs"><img src="assets/stupidmfs-logo.png" alt=""><span>Stupid MFs</span></a>
+      <a data-volume-community href="community-affiliates/" title="Touch Grass"><img src="assets/touchgrass-logo.png" alt=""><span>Touch Grass</span></a>
+      <a data-volume-community href="community-affiliates/" title="Sir Nasty"><img src="assets/sirnasty-logo.png" alt=""><span>Sir Nasty</span></a>
       <a href="community-affiliates/" class="bp-dock-more"><b>View all</b><span>→</span></a>
     </div>
 
@@ -218,11 +218,33 @@
   </main>
   <div id="footer-container"></div>
 </div>
+<script src="swapper/community-registry.js"></script>
 <script>
 (function(){
 function formatLamportsToSol(v){try{var l=BigInt(v||"0"),d=1000000000n,w=l/d,f=l%d,s=f.toString().padStart(9,"0").slice(0,2),ws=w.toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");return(s&&Number(s)>0?ws+"."+s.replace(/0+$/,""):ws)+" SOL"}catch(e){return"—"}}
 async function load(){var el=document.getElementById("av-global-solvol-value");if(!el)return;try{var r=await fetch("/api/volume/stats/global-sol");if(!r.ok)return;var d=await r.json();el.textContent=formatLamportsToSol(d.solLamportsTotal)}catch(e){}}
 document.readyState==="loading"?document.addEventListener("DOMContentLoaded",load):load();
+})();
+</script>
+<script>
+(function(){
+  function path(value){return String(value||'').replace(/^\/+/, '');}
+  async function loadVolumeLeaders(){
+    if(!window.CommunityRegistry)return;
+    try{
+      var response=await fetch('/api/volume/stats/leaderboard-sol');
+      if(!response.ok)return;
+      var data=await response.json();
+      var slots=document.querySelectorAll('[data-volume-community]');
+      (data.leaderboard||[]).slice(0,6).forEach(function(entry,index){
+        var community=window.CommunityRegistry.get(entry.communityId),slot=slots[index];
+        if(!community||!slot)return;
+        slot.href='community-affiliates/?community='+encodeURIComponent(community.id);slot.title=community.name;
+        slot.querySelector('img').src=path(community.logo);slot.querySelector('span').textContent=community.name;
+      });
+    }catch(error){}
+  }
+  document.readyState==='loading'?document.addEventListener('DOMContentLoaded',loadVolumeLeaders):loadVolumeLeaders();
 })();
 </script>
 </body>
