@@ -942,8 +942,8 @@ body.docs-obsidian-active {
     --docs-line-strong: rgba(112, 203, 228, 0.34);
     --docs-panel: rgba(3, 8, 12, 0.82);
     --docs-panel-soft: rgba(7, 15, 20, 0.68);
-    --docs-copy: #a9c0cc;
-    --docs-muted: #7893a1;
+    --docs-copy: #bfd1d9;
+    --docs-muted: #8ba5b1;
     --docs-heading: #f2f8fa;
     min-height: 100vh;
     color: var(--docs-copy);
@@ -1045,7 +1045,7 @@ body.docs-obsidian-active .docs-pagination {
 
 body.docs-obsidian-active .docs-hero-badge,
 body.docs-obsidian-active .docs-landing-eyebrow {
-    color: var(--docs-cyan);
+    color: #69e4ff !important;
     background: rgba(12, 101, 126, 0.12);
     border-color: var(--docs-line-strong);
 }
@@ -1081,7 +1081,7 @@ body.docs-obsidian-active .docs-alloc-desc {
 }
 
 body.docs-obsidian-active .docs-section p {
-    font-size: 0.96rem;
+    font-size: 1rem;
     line-height: 1.85;
 }
 
@@ -1128,9 +1128,9 @@ body.docs-obsidian-active .docs-callout-warn {
 }
 
 body.docs-obsidian-active .docs-step-number {
-    color: var(--docs-cyan);
-    background: rgba(12, 101, 126, 0.12);
-    border-color: var(--docs-line-strong);
+    color: #69e4ff !important;
+    background: rgba(12, 101, 126, 0.16) !important;
+    border-color: rgba(105, 228, 255, 0.42) !important;
 }
 
 body.docs-obsidian-active .docs-toc-link {
@@ -1223,6 +1223,29 @@ body.docs-obsidian-active .docs-wallet-address-row {
 
 body.docs-obsidian-active .docs-wallet-address {
     color: #b9dce7;
+}
+
+body.docs-obsidian-active .docs-wallet-split-label,
+body.docs-obsidian-active .docs-wallet-mint-label {
+    color: var(--docs-muted);
+}
+
+body.docs-obsidian-active .docs-wallet-purpose,
+body.docs-obsidian-active .docs-wallet-split-note {
+    color: var(--docs-copy);
+}
+
+body.docs-obsidian-active .docs-wallet-split-pct {
+    color: var(--docs-cyan);
+}
+
+body.docs-obsidian-active .docs-wallet-split-name {
+    color: var(--docs-heading);
+}
+
+body.docs-obsidian-active .docs-wallet-split,
+body.docs-obsidian-active .docs-wallet-split-row {
+    border-color: var(--docs-line);
 }
 
 @media (max-width: 640px) {
