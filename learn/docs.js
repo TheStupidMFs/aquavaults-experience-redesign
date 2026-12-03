@@ -3,6 +3,10 @@
 
 (function () {
 
+  // Keep every Learn article on the same Obsidian visual system, including
+  // pages created before the shared redesign classes existed.
+  document.body.classList.add('docs-obsidian-active', 'av-obsidian-site');
+
   function projectRoot() {
     return window.location.pathname.indexOf('/aquavaults-experience-redesign/') === 0
       ? '/aquavaults-experience-redesign'

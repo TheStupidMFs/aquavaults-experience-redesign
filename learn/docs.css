@@ -928,6 +928,317 @@
     transition: background 0.15s, border-color 0.15s;
 }
 
+/* ============================================================
+   OBSIDIAN DOCUMENTATION SYSTEM
+   Shared visual pass for every Learn article. This deliberately
+   replaces the legacy navy / purple surfaces with the same black,
+   translucent and cyan language used across the public product.
+   ============================================================ */
+
+body.docs-obsidian-active {
+    --docs-cyan: #4ed8f5;
+    --docs-cyan-soft: rgba(78, 216, 245, 0.12);
+    --docs-line: rgba(112, 203, 228, 0.18);
+    --docs-line-strong: rgba(112, 203, 228, 0.34);
+    --docs-panel: rgba(3, 8, 12, 0.82);
+    --docs-panel-soft: rgba(7, 15, 20, 0.68);
+    --docs-copy: #a9c0cc;
+    --docs-muted: #7893a1;
+    --docs-heading: #f2f8fa;
+    min-height: 100vh;
+    color: var(--docs-copy);
+    background:
+        linear-gradient(180deg, rgba(0, 6, 10, 0.78) 0%, rgba(0, 6, 10, 0.92) 40%, #010609 100%),
+        url('../assets/redesign/site-background.png') center top / cover fixed no-repeat,
+        #010609;
+}
+
+body.docs-obsidian-active::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background: radial-gradient(circle at 72% 12%, rgba(27, 165, 207, 0.1), transparent 34%);
+}
+
+body.docs-obsidian-active .docs-layout {
+    max-width: 1320px;
+}
+
+body.docs-obsidian-active .docs-main {
+    max-width: 900px;
+    padding-top: 2.5rem;
+}
+
+body.docs-obsidian-active .docs-content {
+    max-width: 760px;
+}
+
+body.docs-obsidian-active .docs-sidebar {
+    background: rgba(1, 6, 9, 0.97);
+    border-right-color: var(--docs-line);
+    scrollbar-color: rgba(78, 216, 245, 0.24) transparent;
+}
+
+body.docs-obsidian-active .docs-sidebar::-webkit-scrollbar-thumb {
+    background: rgba(78, 216, 245, 0.24);
+}
+
+body.docs-obsidian-active .docs-sidebar-close {
+    border-bottom-color: var(--docs-line);
+}
+
+body.docs-obsidian-active .docs-sidebar-logo-text,
+body.docs-obsidian-active .docs-sidebar-section-label,
+body.docs-obsidian-active .docs-toc-label,
+body.docs-obsidian-active .docs-pag-direction,
+body.docs-obsidian-active .docs-explore-title {
+    color: var(--docs-muted);
+}
+
+body.docs-obsidian-active .docs-sidebar-link {
+    color: #78929f;
+}
+
+body.docs-obsidian-active .docs-sidebar-link:hover,
+body.docs-obsidian-active .docs-sidebar-logo-text:hover,
+body.docs-obsidian-active .docs-sidebar-link.active {
+    color: var(--docs-cyan);
+}
+
+body.docs-obsidian-active .docs-sidebar-link.active {
+    position: relative;
+}
+
+body.docs-obsidian-active .docs-sidebar-link.active::before {
+    content: '';
+    position: absolute;
+    left: -1.25rem;
+    top: 0.35rem;
+    bottom: 0.35rem;
+    width: 2px;
+    background: var(--docs-cyan);
+    box-shadow: 0 0 12px rgba(78, 216, 245, 0.55);
+}
+
+body.docs-obsidian-active .docs-breadcrumbs,
+body.docs-obsidian-active .docs-breadcrumb-sep {
+    color: #57717e;
+}
+
+body.docs-obsidian-active .docs-breadcrumb-link {
+    color: #7893a1;
+}
+
+body.docs-obsidian-active .docs-breadcrumb-link:hover,
+body.docs-obsidian-active .docs-section a,
+body.docs-obsidian-active .coop-callout-link {
+    color: var(--docs-cyan);
+}
+
+body.docs-obsidian-active .docs-hero,
+body.docs-obsidian-active .docs-section h2,
+body.docs-obsidian-active .docs-pagination {
+    border-color: var(--docs-line);
+}
+
+body.docs-obsidian-active .docs-hero-badge,
+body.docs-obsidian-active .docs-landing-eyebrow {
+    color: var(--docs-cyan);
+    background: rgba(12, 101, 126, 0.12);
+    border-color: var(--docs-line-strong);
+}
+
+body.docs-obsidian-active .docs-hero h1,
+body.docs-obsidian-active .docs-section h2,
+body.docs-obsidian-active .docs-section h3,
+body.docs-obsidian-active .docs-step-title,
+body.docs-obsidian-active .docs-pillar-title,
+body.docs-obsidian-active .docs-cta-title,
+body.docs-obsidian-active .docs-wallet-name,
+body.docs-obsidian-active .docs-alloc-label {
+    color: var(--docs-heading);
+}
+
+body.docs-obsidian-active .docs-hero h1 {
+    font-size: clamp(2rem, 4vw, 3.15rem);
+    letter-spacing: -0.04em;
+}
+
+body.docs-obsidian-active .docs-hero-sub {
+    color: var(--docs-copy);
+    font-size: 1rem;
+}
+
+body.docs-obsidian-active .docs-section p,
+body.docs-obsidian-active .docs-callout p,
+body.docs-obsidian-active .docs-step-desc,
+body.docs-obsidian-active .docs-pillar-desc,
+body.docs-obsidian-active .docs-cta-desc,
+body.docs-obsidian-active .docs-alloc-desc {
+    color: var(--docs-copy);
+}
+
+body.docs-obsidian-active .docs-section p {
+    font-size: 0.96rem;
+    line-height: 1.85;
+}
+
+body.docs-obsidian-active .docs-anchor,
+body.docs-obsidian-active .docs-section h2:hover .docs-anchor,
+body.docs-obsidian-active .docs-section h3:hover .docs-anchor {
+    color: #48606c;
+}
+
+body.docs-obsidian-active .docs-callout,
+body.docs-obsidian-active .docs-explore,
+body.docs-obsidian-active .docs-pag-link,
+body.docs-obsidian-active .docs-pillar,
+body.docs-obsidian-active .docs-cta-card,
+body.docs-obsidian-active .docs-alloc-item,
+body.docs-obsidian-active .docs-wallet-card {
+    background: var(--docs-panel-soft);
+    border-color: var(--docs-line);
+    box-shadow: none;
+    backdrop-filter: blur(12px);
+}
+
+body.docs-obsidian-active .docs-callout-info {
+    background: rgba(4, 21, 28, 0.74);
+    border-left: 2px solid var(--docs-cyan);
+}
+
+body.docs-obsidian-active .docs-callout-info .docs-callout-label,
+body.docs-obsidian-active .docs-pillar-cta,
+body.docs-obsidian-active .docs-cta-action,
+body.docs-obsidian-active .docs-pag-title,
+body.docs-obsidian-active .docs-wallet-pct,
+body.docs-obsidian-active .docs-alloc-pct {
+    color: var(--docs-cyan);
+}
+
+body.docs-obsidian-active .docs-callout-note {
+    background: rgba(6, 12, 16, 0.72);
+    border-color: rgba(169, 192, 204, 0.16);
+}
+
+body.docs-obsidian-active .docs-callout-warn {
+    background: rgba(39, 28, 3, 0.38);
+}
+
+body.docs-obsidian-active .docs-step-number {
+    color: var(--docs-cyan);
+    background: rgba(12, 101, 126, 0.12);
+    border-color: var(--docs-line-strong);
+}
+
+body.docs-obsidian-active .docs-toc-link {
+    color: #67818e;
+}
+
+body.docs-obsidian-active .docs-toc-link:hover,
+body.docs-obsidian-active .docs-toc-link.active {
+    color: var(--docs-cyan);
+}
+
+body.docs-obsidian-active .docs-toc-link.active {
+    border-left-color: var(--docs-cyan);
+}
+
+body.docs-obsidian-active .docs-pag-link:hover,
+body.docs-obsidian-active .docs-pillar:hover,
+body.docs-obsidian-active .docs-cta-card:hover {
+    background: rgba(5, 20, 27, 0.82);
+    border-color: var(--docs-line-strong);
+    box-shadow: 0 10px 34px rgba(0, 0, 0, 0.24);
+}
+
+body.docs-obsidian-active .docs-explore-link,
+body.docs-obsidian-active .docs-btn-secondary,
+body.docs-obsidian-active .docs-wallet-copy-btn {
+    color: var(--docs-cyan);
+    background: rgba(12, 101, 126, 0.1);
+    border-color: var(--docs-line);
+}
+
+body.docs-obsidian-active .docs-explore-link:hover,
+body.docs-obsidian-active .docs-btn-secondary:hover,
+body.docs-obsidian-active .docs-wallet-copy-btn:hover {
+    color: #bceffc;
+    background: rgba(12, 101, 126, 0.19);
+    border-color: var(--docs-line-strong);
+}
+
+body.docs-obsidian-active .docs-btn-primary {
+    color: #001218;
+    background: linear-gradient(100deg, #4ed8f5, #69bff7);
+}
+
+body.docs-obsidian-active .docs-btn-primary:hover {
+    background: linear-gradient(100deg, #7ce5fa, #86cdfa);
+}
+
+body.docs-obsidian-active .docs-landing-hero h1 {
+    color: var(--docs-heading);
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    animation: none;
+}
+
+body.docs-obsidian-active .docs-landing-sub {
+    color: var(--docs-copy);
+}
+
+body.docs-obsidian-active .docs-table caption {
+    color: var(--docs-muted);
+}
+
+body.docs-obsidian-active .docs-table th,
+body.docs-obsidian-active .docs-table td {
+    border-color: var(--docs-line);
+    color: var(--docs-copy);
+}
+
+body.docs-obsidian-active .docs-table thead th,
+body.docs-obsidian-active .docs-table tbody th {
+    color: var(--docs-heading);
+    background: rgba(7, 25, 33, 0.74);
+}
+
+body.docs-obsidian-active .docs-table tbody tr:nth-child(even) td,
+body.docs-obsidian-active .docs-table tbody tr:nth-child(even) th {
+    background: rgba(8, 18, 23, 0.58);
+}
+
+body.docs-obsidian-active .docs-wallet-card-featured {
+    background: rgba(4, 21, 28, 0.74);
+    border-color: var(--docs-line-strong);
+}
+
+body.docs-obsidian-active .docs-wallet-address-row {
+    background: rgba(0, 4, 7, 0.62);
+    border-color: var(--docs-line);
+}
+
+body.docs-obsidian-active .docs-wallet-address {
+    color: #b9dce7;
+}
+
+@media (max-width: 640px) {
+    body.docs-obsidian-active .docs-main {
+        padding: 1.4rem 1rem 3.5rem;
+    }
+
+    body.docs-obsidian-active .docs-hero h1 {
+        font-size: 2rem;
+    }
+
+    body.docs-obsidian-active .docs-section p {
+        font-size: 0.94rem;
+    }
+}
+
 .docs-wallet-explorer-link:hover {
     background: rgba(99, 102, 241, 0.18);
     border-color: rgba(99, 102, 241, 0.5);
