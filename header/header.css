@@ -115,10 +115,8 @@ body :is(input,select,textarea,button){max-width:100%}
 html{scrollbar-gutter:stable}
 .page-nav .nav-community-dot{display:none!important}
 @media(min-width:1081px){
-  .app-header .page-nav{
-    position:absolute;
-    left:50%;
-    transform:translateX(-50%);
-    margin:0;
-  }
+  .app-header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+  .app-header .header-center{grid-column:1;justify-self:start}
+  .app-header .page-nav{grid-column:2;justify-self:center;margin:0}
+  .app-header .header-right{grid-column:3;justify-self:end;margin-left:0}
 }
