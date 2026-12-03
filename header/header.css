@@ -110,3 +110,15 @@ body :is(input,select,textarea,button){max-width:100%}
   .app-header .header-account-status:before{width:8px;height:8px;flex-basis:8px}
   .app-header #av-wallet button{min-height:34px!important;padding:8px 9px!important;font-size:.75rem!important}
 }
+
+/* Keep shared navigation visually fixed between pages. */
+html{scrollbar-gutter:stable}
+.page-nav .nav-community-dot{display:none!important}
+@media(min-width:1081px){
+  .app-header .page-nav{
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    margin:0;
+  }
+}

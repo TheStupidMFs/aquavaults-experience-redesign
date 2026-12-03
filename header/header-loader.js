@@ -3,7 +3,25 @@
     const p=window.location.pathname;
     return p.startsWith("/aquavaults-experience-redesign/")?"/aquavaults-experience-redesign":"";
   }
-  function headerPath(type){return basePath()+"/header/header-"+type+".html?v=5"}
+  function ensureConsistentFavicon(){
+    const href=basePath()+"/assets/logo-transparent.png";
+    document.querySelectorAll('link[rel="icon"],link[rel="shortcut icon"]').forEach(link=>link.remove());
+    const icon=document.createElement("link");
+    icon.rel="icon";
+    icon.type="image/png";
+    icon.href=href;
+    document.head.appendChild(icon);
+
+    let appleIcon=document.querySelector('link[rel="apple-touch-icon"]');
+    if(!appleIcon){
+      appleIcon=document.createElement("link");
+      appleIcon.rel="apple-touch-icon";
+      document.head.appendChild(appleIcon);
+    }
+    appleIcon.href=href;
+  }
+  ensureConsistentFavicon();
+  function headerPath(type){return basePath()+"/header/header-"+type+".html?v=7"}
   function normalizeProjectPaths(scope){
     const root=basePath();
     if(!root)return;
