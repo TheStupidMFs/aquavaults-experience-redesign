@@ -9,3 +9,12 @@
 @media(max-width:620px){.app-footer{padding:34px 20px 16px}.footer-brand-logo{width:min(250px,100%);max-height:72px}.footer-legal{margin-top:22px}}
 .app-footer{padding:26px clamp(24px,4vw,72px) 12px}.footer-content{gap:clamp(22px,3vw,52px)}.footer-brand-logo{width:min(230px,100%);max-height:62px;margin-bottom:6px}.footer-brand p{font-size:.78rem;line-height:1.5}.footer-socials{margin-top:9px}.footer-nav-group{gap:7px}.footer-nav-group strong{margin-bottom:2px}.footer-legal{margin-top:16px;padding-top:10px;gap:14px}
 @media(max-width:620px){.app-footer{padding:28px 20px 12px}.footer-content{gap:24px 20px}.footer-brand-logo{width:min(220px,100%);max-height:60px}.footer-legal{margin-top:16px}}
+
+/* Keep the compact footer inside the mobile viewport without changing desktop. */
+@media(max-width:620px){
+  .app-footer{box-sizing:border-box;width:100%;max-width:100%;padding:28px 20px 12px}
+  .footer-content{box-sizing:border-box;width:100%;min-width:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 20px}
+  .footer-brand,.footer-nav-group,.footer-legal>*{min-width:0}
+  .footer-brand p,.footer-nav-group a,.footer-legal{overflow-wrap:anywhere}
+  .footer-legal{box-sizing:border-box;width:100%;max-width:100%}
+}
