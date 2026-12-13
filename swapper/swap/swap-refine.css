@@ -14,8 +14,6 @@
 .swap-flow-strip>i{display:none}
 body.swap-redesign-active .utility-rail .constraint-field:has(#feeTooltipContainer){display:none!important}
 .swap-support-fee-row{align-items:center}
-.swap-support-fee-control{display:grid!important;grid-template-columns:28px 28px;gap:5px}
-.swap-support-fee-control button{width:28px;height:28px;border:1px solid rgba(78,216,245,.3);border-radius:6px;background:#0d1216;color:#7ee8f4;cursor:pointer;font-size:13px;font-weight:900}
-.swap-support-fee-control button:hover{border-color:#55dce9;color:#fff}
+.swap-support-fee-control{display:block!important}
 @media(max-width:720px){.swap-flow-strip{grid-template-columns:1fr 1fr}.swap-flow-strip>div:nth-child(3){border-left:0;border-top:1px solid rgba(80,190,226,.14)}.swap-flow-strip>div:nth-child(4){border-top:1px solid rgba(80,190,226,.14)}}
 @media(max-width:440px){.swap-flow-strip{grid-template-columns:1fr}.swap-flow-strip>div+div{border-left:0;border-top:1px solid rgba(80,190,226,.14)}}
