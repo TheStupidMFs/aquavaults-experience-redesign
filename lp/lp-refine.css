@@ -24,6 +24,16 @@
 .lp-phase-banner { border: 0 !important; border-left: 2px solid rgba(85, 220, 233, .65) !important; border-radius: 0 !important; background: linear-gradient(90deg, rgba(5, 37, 50, .72), transparent 88%) !important; }
 .lp-card { background: rgba(3, 15, 25, .48) !important; border-color: rgba(96, 177, 205, .17) !important; box-shadow: none !important; }
 .lp-pool-card { background: rgba(5, 19, 31, .56) !important; border-color: rgba(95, 181, 211, .2) !important; }
+.lp-pool-card details,.lp-expandable-card{margin-top:.8rem;border-top:1px solid rgba(91,207,236,.14);background:transparent!important}
+.lp-pool-card details>summary,.lp-expandable-card>summary{display:flex;align-items:center;justify-content:space-between;padding:.85rem 0;color:#9fd8e5;cursor:pointer;list-style:none}
+.lp-pool-card details>summary::-webkit-details-marker,.lp-expandable-card>summary::-webkit-details-marker{display:none}
+.lp-pool-card details>summary:after,.lp-expandable-card>summary:after{content:"+";color:#55dce9;font-size:1.1rem}
+.lp-pool-card details[open]>summary:after,.lp-expandable-card[open]>summary:after{content:"−"}
+.lp-pool-card details[open],.lp-expandable-card[open]{background:linear-gradient(180deg,rgba(4,14,21,.55),transparent)!important;padding:0 14px 14px;margin-inline:-14px}
+.lp-expandable-card.is-expanded{grid-column:auto!important;align-self:start;border-color:rgba(85,220,233,.42)!important;box-shadow:none!important;transform:none!important}
+.lp-card-expand-toggle{text-align:left!important;color:#72dce8!important}
+.lp-card-expand-toggle:after{content:" +";float:right;font-size:1rem}
+.lp-expandable-card.is-expanded>.lp-card-expand-toggle:after{content:" −"}
 @media (max-width: 760px) {
   .lp-system-status,
   .lp-meaning-strip { grid-template-columns: 1fr; }

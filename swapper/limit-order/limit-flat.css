@@ -3,6 +3,7 @@ body.limit-redesign-active .page-content{width:min(1180px,calc(100% - 36px));max
 body.limit-redesign-active .tool-experience-heading{width:100%;max-width:none;margin:0 0 26px;padding:0 0 24px;border-bottom:1px solid rgba(119,180,204,.18)}
 body.limit-redesign-active .limit-order-grid{width:100%;max-width:none;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:0;align-items:start}
 body.limit-redesign-active .create-order-column{min-width:0;padding:0 34px 0 0}
+body.limit-redesign-active .create-order-column .order-card{padding:24px!important;background:rgba(4,6,8,.9)!important;border:1px solid rgba(119,180,204,.18)!important;border-radius:10px!important}
 body.limit-redesign-active .orders-list-column{min-width:0;padding:0 0 0 34px;border-left:1px solid rgba(119,180,204,.2);align-self:stretch}
 body.limit-redesign-active .order-card,body.limit-redesign-active .orders-card{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;overflow:visible}
 body.limit-redesign-active .card-header{background:transparent!important;border:0!important;border-bottom:1px solid rgba(119,180,204,.16)!important;padding:0 0 18px;margin-bottom:20px}
@@ -27,7 +28,7 @@ body.limit-redesign-active .debug-console-header{background:transparent!importan
 body.limit-redesign-active .debug-console-content{background:transparent!important}
 body.limit-redesign-active .debug-stats-section{background:transparent!important}
 body.limit-redesign-active .live-price-ticker{box-shadow:none!important}
-@media(max-width:850px){body.limit-redesign-active .limit-order-grid{grid-template-columns:minmax(0,1fr)}body.limit-redesign-active .create-order-column{padding:0}body.limit-redesign-active .orders-list-column{padding:28px 0 0;margin-top:30px;border-left:0;border-top:1px solid rgba(119,180,204,.2)}body.limit-redesign-active .page-content{width:calc(100% - 28px)}}
+@media(max-width:850px){body.limit-redesign-active .limit-order-grid{grid-template-columns:minmax(0,1fr)}body.limit-redesign-active .create-order-column{padding:0}body.limit-redesign-active .create-order-column .order-card{padding:18px!important}body.limit-redesign-active .orders-list-column{padding:28px 0 0;margin-top:30px;border-left:0;border-top:1px solid rgba(119,180,204,.2)}body.limit-redesign-active .page-content{width:calc(100% - 28px)}}
 @media(max-width:480px){body.limit-redesign-active .token-input-group{grid-template-columns:minmax(0,1fr)}body.limit-redesign-active .card-header{margin-bottom:16px}}
 
 /* Diagnostics remain available without dominating the customer journey. */

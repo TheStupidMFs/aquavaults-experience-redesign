@@ -6,7 +6,7 @@
 <script src="../../design-preview/mock-extension.js"></script>
 <link rel="stylesheet" href="../../design-preview/preview-controls.css">
 <script src="../../design-preview/preview-controls.js" defer></script>
- <meta charset="UTF-8" /> <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <title>AquaVaults - Swapper</title> <link rel="icon" type="image/png" href="../../assets/logo.png" /> <link rel="apple-touch-icon" href="../../assets/logo.png" /> <meta property="og:image" content="../../assets/logo.png" /> <script src="https://cdn.jsdelivr.net/npm/@solana/web3.js@1.95.8/lib/index.iife.min.js" integrity="sha384-ujeTtvHxhu2g5lnu14Roii2ajvVKJ74KQ6eo6GGfAi0IrKZ1YkF8N68Iw5VmIJO0" crossorigin="anonymous"></script> <link rel="stylesheet" href="./swap-bundle.css?v=mobile-v1" /> <link rel="stylesheet" href="../../header/header.css?v=10" /> <link rel="stylesheet" href="../../footer/footer.css" /> <script src="../../header/header-loader.js?v=7" defer></script> <script src="../../header/header.js" defer></script> <script src="../../assets/wallet-widget.js"></script> <script src="../../footer/footer-loader.js" defer></script>
+ <meta charset="UTF-8" /> <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <title>AquaVaults - Swapper</title> <link rel="icon" type="image/png" href="../../assets/logo.png" /> <link rel="apple-touch-icon" href="../../assets/logo.png" /> <meta property="og:image" content="../../assets/logo.png" /> <script src="https://cdn.jsdelivr.net/npm/@solana/web3.js@1.95.8/lib/index.iife.min.js" integrity="sha384-ujeTtvHxhu2g5lnu14Roii2ajvVKJ74KQ6eo6GGfAi0IrKZ1YkF8N68Iw5VmIJO0" crossorigin="anonymous"></script> <link rel="stylesheet" href="./swap-bundle.css?v=mobile-v1" /> <link rel="stylesheet" href="../../header/header.css?v=10" /> <link rel="stylesheet" href="../../footer/footer.css?v=2" /> <script src="../../header/header-loader.js?v=7" defer></script> <script src="../../header/header.js" defer></script> <script src="../../assets/wallet-widget.js"></script> <script src="../../footer/footer-loader.js" defer></script>
 <link rel="stylesheet" href="../../experience.css?v=mobile-v1">
 <link rel="stylesheet" href="../../blueprint.css?v=mobile-v1">
 <style>
@@ -16,8 +16,8 @@
 .swap-community-journey strong{display:block;font-size:19px;margin:7px 0}
 .swap-community-journey p{font-size:12px;line-height:1.55;color:#b6d2dd;margin:0 0 12px}
 .swap-community-journey button{cursor:pointer;background:transparent;border:1px solid rgba(101,202,233,.4);border-radius:7px;padding:9px 12px;color:#a7e9f6;font-size:12px}
-</style><link rel="stylesheet" href="../../obsidian-site.css?v=5">
-<link rel="stylesheet" href="./swap-refine.css?v=3">
+</style><link rel="stylesheet" href="../../obsidian-site.css?v=6">
+<link rel="stylesheet" href="./swap-refine.css?v=4">
 </head>
 <body class="swap-redesign-active av-obsidian-site">
 <div class="page-wrapper"> <div id="header-container" data-header-type="full"></div><div class="page-content"><header class="swap-experience-heading swap-v3-heading">
@@ -25,6 +25,7 @@
     <h1>Swap</h1>
     <p>Choose a community first, select what to trade, then decide how much support your swap creates.</p>
   </header>
+  <div class="swap-flow-strip" aria-label="How Swap works"><div><span>01</span><b>Choose Community</b><small>Who should it support?</small></div><div><span>02</span><b>Choose Tokens</b><small>What are you swapping?</small></div><div><span>03</span><b>Set Support</b><small>Choose the platform fee</small></div><div><span>04</span><b>Review + Swap</b><small>Confirm in your wallet</small></div></div>
   <div class="trade-shell"> <aside class="utility-rail"> <div class="utility-rail-heading">YOUR SUPPORT</div>
    <div class="swap-support-intro"><span>COMMUNITY ROUTING</span><h3>Who does this swap support?</h3><p>Select a community before swapping. Your chosen platform fee helps route support through AquaVaults.</p></div>
    <div class="community-selector-container"> <div class="tooltip-container" id="communityTooltipContainer"> <div class="community-selector" id="communitySelector" onclick="toggleCommunityDropdown()"> <div class="community-selected" id="communitySelected"> <span class="select-prompt">Select a community to enable swaps</span> </div> <script>
@@ -78,7 +79,7 @@ aria-label="Copy To token mint"
   <aside class="swap-support-panel">
     <span class="swap-support-kicker">YOUR SWAP SUPPORTS</span>
     <div id="swapSupportVisual" class="swap-support-visual"><img id="swapSupportLogo" src="../../assets/logo-transparent.png" alt=""><div><small>Selected Community</small><b id="swapSupportName">Choose a community</b></div></div>
-    <div class="swap-support-stat"><small>Your Platform Fee</small><div class="swap-support-fee-row"><b id="swapSupportFee">1.0%</b><div id="swapSupportFeeControl" class="swap-support-fee-control"></div></div><span>Adjust the AquaVaults support fee for this swap. Solana supports 0–10%.</span></div>
+    <div class="swap-support-stat"><small>Your Platform Fee</small><div class="swap-support-fee-row"><b id="swapSupportFee">1.0%</b><div id="swapSupportFeeControl" class="swap-support-fee-control"><button type="button" onclick="adjustFee(-0.5)" aria-label="Decrease platform fee">−</button><button type="button" onclick="adjustFee(0.5)" aria-label="Increase platform fee">+</button></div></div><span>Adjust the AquaVaults support fee for this swap. Solana supports 0–10%.</span></div>
     <div id="swapCommunityJourney" class="swap-community-journey" hidden role="status" aria-live="polite"><span class="swap-community-journey-label">COMMUNITY SELECTED</span><strong id="swapJourneyName"></strong><p>Your community choice was carried here. Review the fee and token pair before signing.</p><button id="swapJourneyChange" type="button">Change community ↗</button></div>
     <div class="swap-support-explain"><b>Where does it go?</b><p>AquaVaults routes the applicable share of your chosen fee according to the selected community's configured fee route.</p></div>
     <a id="swapSupportCommunityLink" class="swap-support-link" href="../../community-affiliates/">View community →</a>

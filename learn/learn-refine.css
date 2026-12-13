@@ -183,7 +183,10 @@ body.learn-redesign-active .docs-steps {
 }
 
 body.learn-redesign-active .docs-step {
-  display: block;
+  display: grid;
+  grid-template-columns:32px minmax(0,1fr);
+  align-items:start;
+  column-gap:14px;
   padding: 24px 22px 26px 0;
   border: 0 !important;
 }
@@ -196,11 +199,13 @@ body.learn-redesign-active .docs-step + .docs-step {
 body.learn-redesign-active .docs-step-number {
   width: 24px;
   height: 24px;
-  margin-bottom: 22px;
+  margin-bottom: 0;
   color: #4ed8f5;
   background: transparent;
   border: 1px solid rgba(78, 216, 245, .4);
 }
+body.learn-redesign-active .docs-step-body{min-width:0;text-align:left}
+body.learn-redesign-active .docs-step-title{margin-top:0}
 
 body.learn-redesign-active .docs-pillar-grid,
 body.learn-redesign-active .feature-grid,
