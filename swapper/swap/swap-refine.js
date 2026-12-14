@@ -1,19 +1,29 @@
 (function () {
   'use strict';
 
-  function placeFeeControl() {
-    var target = document.getElementById('swapSupportFeeControl');
+  function bindFeeControl() {
     var fee = document.getElementById('feeInput');
-    var field = fee && fee.closest('.constraint-field');
-    if (target && field && field.parentNode !== target) target.appendChild(field);
-
     var output = document.getElementById('swapSupportFee');
     var preview = document.getElementById('feePreview');
     if (!fee || !output) return;
     function showFee() {
       output.textContent = Number.isFinite(fee.valueAsNumber) ? fee.valueAsNumber.toFixed(1) + '%' : '—';
+      output.setAttribute('aria-valuenow', fee.value);
+      output.setAttribute('aria-valuetext', output.textContent);
     }
-    fee.setAttribute('aria-label', 'Platform fee in percent');
+    output.addEventListener('keydown', function (event) {
+      if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
+      event.preventDefault();
+      window.adjustFee(event.key === 'ArrowUp' ? 0.5 : -0.5);
+    });
+    // Only a deliberately focused percentage should capture the wheel.
+    var lastWheel = -Infinity;
+    output.addEventListener('wheel', function (event) {
+      if (document.activeElement !== output || !event.deltaY || event.ctrlKey) return;
+      event.preventDefault();
+      if (event.timeStamp - lastWheel >= 160) window.adjustFee(event.deltaY < 0 ? 0.5 : -0.5);
+      lastWheel = event.timeStamp;
+    }, { passive: false });
     output.setAttribute('aria-live', 'polite');
     fee.addEventListener('input', showFee);
     fee.addEventListener('change', showFee);
@@ -82,7 +92,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    placeFeeControl();
+    bindFeeControl();
     bindCommunity();
     placeRewardsBelowAction();
     var outcome = document.querySelector('.outcome-section');
