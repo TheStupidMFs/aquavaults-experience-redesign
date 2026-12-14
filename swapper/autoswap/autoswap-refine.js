@@ -7,7 +7,7 @@
     var fee = document.getElementById('feeInput');
     var feeOut = document.getElementById('autoswapSupportFee');
     if (name) name.textContent = selected ? selected.textContent.trim() : 'Choose a community';
-    if (fee && feeOut) feeOut.textContent = (parseFloat(fee.value) || 0).toFixed(1) + '%';
+    if (fee && feeOut) feeOut.textContent = Number.isFinite(fee.valueAsNumber) ? fee.valueAsNumber.toFixed(1) + '%' : '—';
   }
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -16,6 +16,7 @@
     if (selected) new MutationObserver(syncSummary).observe(selected, { childList: true, subtree: true, characterData: true });
     var fee = document.getElementById('feeInput');
     if (fee) fee.addEventListener('input', syncSummary);
-    window.addEventListener('storage', function (event) { if (event.key === 'selectedCommunity') syncSummary(); });
+    var preview = document.getElementById('feePreview');
+    if (preview) new MutationObserver(syncSummary).observe(preview, { childList: true, subtree: true, characterData: true });
   });
 })();

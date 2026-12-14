@@ -10,7 +10,7 @@ function setup(){
  function update(){
   const token=id=>{const e=get(id);return e?.selectedOptions?.[0]?.textContent?.trim()||'Not selected'};
   const count=Number(get('swapCount')?.value),wait=Number(get('waitTime')?.value),amount=Number(get('pair1Amount')?.value);
-  const community=get('communitySelected')?.textContent?.trim()||'Not selected';
+  const community=get('communitySelected')?.querySelector('.community-selected-name')?.textContent.trim()||'Not selected';
   const fee=get('feeInput')?.value;
   const valid=Number.isFinite(count)&&count>=1&&Number.isFinite(wait)&&wait>=0&&Number.isFinite(amount)&&amount>0;
   const lines=['Community: '+community,'Pair: '+token('pair1From')+' → '+token('pair1To'),'Amount per swap: '+(amount>0?amount:'Not set'),'Planned swaps: '+(count>=1?count:'Not set'),'Delay after swap: '+(wait>=0?wait+' sec':'Not set'),'Selected platform fee: '+(fee!==undefined?fee+'%':'Check settings')];
@@ -23,6 +23,7 @@ function setup(){
  document.addEventListener('input',update);
  document.addEventListener('change',update);
  const community=get('communitySelected');if(community)new MutationObserver(update).observe(community,{childList:true,subtree:true,characterData:true});
+ const preview=get('feePreview');if(preview)new MutationObserver(update).observe(preview,{childList:true,subtree:true,characterData:true});
  update();
 }
 document.addEventListener('DOMContentLoaded',setup);

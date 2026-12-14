@@ -123,14 +123,14 @@ type="button"
      if(next){var strong=next.querySelector('strong');if(strong)set('gameNext',strong.textContent.trim());}
    }
  }
- function view(name){
+ function view(name, scrollToView){
    document.body.setAttribute('data-rewards-view',name);
    document.querySelectorAll('[data-game-view]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-game-view')===name)});
-   if(name==='standings'){var e=document.querySelector('.rewards-standings-intro');if(e)e.scrollIntoView({behavior:'smooth',block:'start'});}
+   if(scrollToView && name==='standings'){var e=document.querySelector('.rewards-standings-intro');if(e)e.scrollIntoView({behavior:'smooth',block:'start'});}
  }
  window.addEventListener('DOMContentLoaded',function(){
-   view('standings');
-   document.querySelectorAll('[data-game-view]').forEach(function(b){b.addEventListener('click',function(){view(b.getAttribute('data-game-view'))})});
+   view('standings', false);
+   document.querySelectorAll('[data-game-view]').forEach(function(b){b.addEventListener('click',function(){view(b.getAttribute('data-game-view'), true)})});
    var ob=document.getElementById('gameObjectivesButton');if(ob)ob.addEventListener('click',function(){var e=document.getElementById('gameObjectives');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})});
    syncGame(); var c=0, timer=setInterval(function(){syncGame();if(++c>12)clearInterval(timer)},750);
  });

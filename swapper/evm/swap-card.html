@@ -64,4 +64,40 @@ Type to search, or paste a contract address.
 </textarea> </div> <div style="padding: 0.75rem 1.25rem; display: flex; gap: 0.5rem;"> <button class="btn btn-primary" id="evmShareCopyBtn" onclick="copyEvmShareLink()" type="button" style="flex: 1;">Copy</button> <button class="btn btn-secondary" onclick="shareEvmShareLinkX()" type="button" style="flex: 1;">Share on X</button> <button class="btn btn-secondary" onclick="closeEvmShareModal()" type="button" style="flex: 1;">Close</button> </div> <div class="token-picker-footer"> <small class="token-picker-disclaimer">
 This link opens AquaVaults with your selected community and tokens preloaded.
 </small> </div> </div> </div> <script src="../../swapper/evm/evm-bundle.js?v=2" defer>
-</script> </body> </html>
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const panel = document.querySelector('.evm-support-panel');
+  const selected = document.getElementById('evmCommunitySelected');
+  const fee = document.getElementById('evmFeeInput');
+  const preview = document.getElementById('evmFeePreview');
+  const network = document.getElementById('chainSelect');
+  const title = panel.querySelector('h3');
+  const copy = panel.querySelector('p');
+  const defaultTitle = title.textContent;
+  const defaultCopy = copy.textContent;
+  title.setAttribute('aria-live', 'polite');
+  function refreshSupport() {
+    const name = selected.querySelector('.community-selected-name')?.textContent.trim();
+    const chain = network.selectedOptions[0]?.textContent.trim();
+    title.textContent = name || defaultTitle;
+    if (!name || !chain || !network.value || !Number.isFinite(fee.valueAsNumber)) {
+      copy.textContent = defaultCopy;
+      return;
+    }
+    const rate = fee.valueAsNumber.toFixed(2) + '%';
+    copy.textContent = 'Platform fee on ' + chain + ' — ' + rate + '. ' +
+      (name === 'AquaVaults' ? 'AquaVaults receives the full platform fee.' :
+        'The selected community receives its applicable share of this fee.');
+  }
+  const observer = new MutationObserver(refreshSupport);
+  for (const source of [selected, preview, network]) {
+    observer.observe(source, { childList: true, subtree: true, characterData: true });
+  }
+  network.addEventListener('change', refreshSupport);
+  fee.addEventListener('input', refreshSupport);
+  fee.addEventListener('change', refreshSupport);
+  refreshSupport();
+});
+</script>
+</body> </html>

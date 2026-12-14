@@ -121,6 +121,44 @@ html{scrollbar-gutter:stable}
   .app-header .header-right{grid-column:3;justify-self:end;margin-left:0}
 }
 
+/* Tablet: keep the wallet in the bar and reuse the existing navigation toggle. */
+@media (640px < width < 1024px) {
+  #header-container .app-header { position:relative; overflow:visible; gap:10px; }
+  #header-container .app-header .header-center { min-width:0; flex:0 1 165px; }
+  #header-container .app-header .header-right { margin-left:auto; min-width:0; gap:8px; }
+  #header-container .app-header .nav-toggle { display:inline-flex; flex:none; }
+  #header-container .app-header .page-nav {
+    display:none;
+    position:absolute;
+    top:calc(100% + 8px);
+    left:0;
+    right:0;
+    z-index:1001;
+    margin:0;
+    padding:10px;
+    max-height:calc(100dvh - 100px);
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    flex-direction:column;
+    justify-content:flex-start;
+    align-items:stretch;
+    gap:2px;
+    background:#050608!important;
+    border:1px solid rgba(75,190,229,.24);
+    border-radius:13px;
+    box-shadow:0 20px 48px rgba(0,0,0,.55);
+  }
+  #header-container .app-header.nav-open .page-nav { display:flex; background:#050608!important; }
+  .app-header.nav-open .page-nav .nav-tab {
+    display:flex; align-items:center; min-height:42px; padding:11px 13px; font-size:.875rem;
+  }
+  .app-header.nav-open .nav-dropdown { flex-direction:column; }
+  .app-header.nav-open .nav-dropdown > .nav-dropdown-menu {
+    display:none; position:static; transform:none; margin:0; box-shadow:none; min-width:0;
+  }
+  .app-header.nav-open .nav-dropdown.open > .nav-dropdown-menu { display:flex; }
+}
+
 /* Mobile header V7: keep the desktop grid untouched and give phones a true menu panel. */
 @media(max-width:640px){
   #header-container .app-header{
