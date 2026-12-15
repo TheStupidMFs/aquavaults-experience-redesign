@@ -10,3 +10,7 @@
 #avdp-panel button{background:#195978!important;color:white!important;border:1px solid #6fb8e3!important;border-radius:7px!important;padding:8px 12px!important;margin-top:10px!important;cursor:pointer!important;font:inherit!important}
 #avdp-panel p{margin:7px 0!important;color:#a8c7d8!important;font-size:12px!important}
 #avdp-panel a{color:#8ddbff!important}
+
+/* Leave the mock indicator visible without covering a full row of controls. */
+#avdp-panel>details:not([open]){width:max-content!important;max-width:calc(100vw - 24px)!important}
+#avdp-panel>details:not([open])>summary{padding:8px 11px!important;font-size:11px!important;letter-spacing:.04em}

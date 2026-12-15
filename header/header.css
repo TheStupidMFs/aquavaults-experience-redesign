@@ -265,3 +265,8 @@ html{scrollbar-gutter:stable}
     white-space:nowrap!important;
   }
 }
+
+/* Keep the tablet menu on the right even on pages without wallet controls. */
+@media (min-width:601px) and (max-width:1024px) {
+  #header-container .app-header:not(:has(.header-right)) .nav-toggle {margin-left:auto!important}
+}

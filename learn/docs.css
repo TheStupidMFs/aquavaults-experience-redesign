@@ -1378,3 +1378,13 @@ body.docs-obsidian-active .docs-wallet-split-row {
     font-size: 0.82rem;
     color: #cbd5e1;
 }
+
+/* Keep article actions aligned and code samples scrollable inside the text column. */
+body.docs-obsidian-active .docs-cta-grid > .docs-cta-card {
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+body.docs-obsidian-active .docs-cta-card > .docs-cta-action {margin-top:auto;padding-top:12px}
+body.docs-obsidian-active .docs-content pre {max-width:100%;box-sizing:border-box;overflow-x:auto}
