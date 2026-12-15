@@ -3,7 +3,14 @@ body.limit-redesign-active .page-content{width:min(1180px,calc(100% - 36px));max
 body.limit-redesign-active .tool-experience-heading{width:100%;max-width:none;margin:0 0 26px;padding:0 0 24px;border-bottom:1px solid rgba(119,180,204,.18)}
 body.limit-redesign-active .limit-order-grid{width:100%;max-width:none;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:0;align-items:start}
 body.limit-redesign-active .create-order-column{min-width:0;padding:0 34px 0 0}
-body.limit-redesign-active .create-order-column .order-card{padding:24px!important;background:rgba(4,6,8,.9)!important;border:1px solid rgba(119,180,204,.18)!important;border-radius:10px!important}
+/* Match the Swap shell without obscuring the empty Your Orders column. */
+body.av-obsidian-site.limit-redesign-active .create-order-column .order-card{
+ background:rgba(4,7,10,.70)!important;
+ border:1px solid var(--av-line)!important;
+ border-radius:12px!important;
+ box-shadow:none!important;
+}
+body.limit-redesign-active .create-order-column .order-card{padding:24px!important}
 body.limit-redesign-active .orders-list-column{min-width:0;padding:0 0 0 34px;border-left:1px solid rgba(119,180,204,.2);align-self:stretch}
 body.limit-redesign-active .order-card,body.limit-redesign-active .orders-card{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;overflow:visible}
 body.limit-redesign-active .card-header{background:transparent!important;border:0!important;border-bottom:1px solid rgba(119,180,204,.16)!important;padding:0 0 18px;margin-bottom:20px}

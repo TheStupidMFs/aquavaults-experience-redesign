@@ -17,5 +17,22 @@
       </section>`);
   }
 
+  // The existing grid handles toggles in capture phase. Preserve the reader's
+  // place when that handler moves the active card onto its own row.
+  document.addEventListener('click', function (event) {
+    var card = event.target.closest('.lp-grid > .lp-expandable-card');
+    if (!card) return;
+    var expanded = card.classList.contains('is-expanded');
+    requestAnimationFrame(function () {
+      if (!card.isConnected || expanded === card.classList.contains('is-expanded')) return;
+      var rect = card.getBoundingClientRect();
+      var header = document.querySelector('.app-header');
+      var top = Math.max(16, (header ? header.getBoundingClientRect().bottom : 0) + 16);
+      if (rect.top < top || rect.bottom > window.innerHeight - 24) {
+        window.scrollBy({ top: rect.top - top, behavior: 'instant' });
+      }
+    });
+  }, true);
+
   document.addEventListener('DOMContentLoaded', buildStatusSection);
 })();

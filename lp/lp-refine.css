@@ -30,7 +30,38 @@
 .lp-pool-card details>summary:after,.lp-expandable-card>summary:after{content:"+";color:#55dce9;font-size:1.1rem}
 .lp-pool-card details[open]>summary:after,.lp-expandable-card[open]>summary:after{content:"−"}
 .lp-pool-card details[open],.lp-expandable-card[open]{background:linear-gradient(180deg,rgba(4,14,21,.55),transparent)!important;padding:0 14px 14px;margin-inline:-14px}
-.lp-expandable-card.is-expanded{grid-column:auto!important;align-self:start;border-color:rgba(85,220,233,.42)!important;box-shadow:none!important;transform:none!important}
+/* Keep the directory compact until a pool or position is opened. */
+.lp-grid {grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+body.av-obsidian-site.lp-redesign-active .lp-grid > .lp-expandable-card.is-expanded {
+  grid-column:1 / -1;
+  align-self:start;
+  min-width:0;
+  padding:clamp(14px,2vw,24px)!important;
+  border:1px solid rgba(85,220,233,.32)!important;
+  border-radius:12px!important;
+  background:rgba(4,7,10,.88)!important;
+  scroll-margin-block:100px 80px;
+  overflow-wrap:anywhere;
+}
+.lp-grid > .lp-expandable-card.is-expanded > :is(.lp-identity-stack,.lp-token-stack) {
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));
+  gap:12px;
+  margin-block:16px;
+}
+.lp-expandable-card.is-expanded :is(.lp-community-pool-note,.lp-community-pool-proof-note,.lp-claim-note) {
+  color:#a2b7c4;
+  line-height:1.6;
+  font-size:.85rem;
+}
+.lp-expandable-card.is-expanded .lp-identity-row {flex-wrap:wrap;gap:10px}
+.lp-expandable-card.is-expanded .lp-pool-action {margin-top:16px}
+.lp-expandable-card.is-expanded .lp-pool-action > button {max-width:100%}
+.lp-expandable-card.is-expanded .lp-card-expand-toggle {padding:12px;scroll-margin-bottom:80px}
+.lp-expandable-card.is-expanded .lp-identity-row > * {min-width:0}
+.lp-expandable-card.is-expanded .lp-pool-head {flex-wrap:wrap}
+@media(max-width:520px) {
+  .lp-expandable-card.is-expanded .lp-pool-metrics {grid-template-columns:1fr}
+}
 .lp-card-expand-toggle{text-align:left!important;color:#72dce8!important}
 .lp-card-expand-toggle:after{content:" +";float:right;font-size:1rem}
 .lp-expandable-card.is-expanded>.lp-card-expand-toggle:after{content:" −"}

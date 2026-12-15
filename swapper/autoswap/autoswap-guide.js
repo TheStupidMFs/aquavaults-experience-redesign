@@ -4,7 +4,7 @@
 function setup(){
  const target=document.getElementById('panelAuto');if(!target||document.getElementById('avAutoGuide'))return;
  const guide=document.createElement('section');guide.id='avAutoGuide';guide.className='av-auto-guide';guide.setAttribute('aria-label','AutoSwap setup overview');
- guide.innerHTML='<div class="av-auto-steps"><span><b>01</b> Select community</span><span><b>02</b> Configure swaps</span><span><b>03</b> Review settings</span><span><b>04</b> Start when ready</span></div><details class="av-auto-review"><summary>Review my current setup <span aria-hidden="true">⌄</span></summary><div class="av-auto-review-body"><p id="avAutoReviewSummary" role="status" aria-live="polite"></p><p class="av-auto-disclaimer">This is a setup summary, not a transaction quote or confirmation. Actual execution, fees, token availability and wallet approval are governed by the existing AutoSwap controls.</p><button type="button" id="avAutoReviewSettings">Go to Swap Settings</button></div></details>';
+ guide.innerHTML='<details class="av-auto-review"><summary>Review my current setup <span aria-hidden="true">⌄</span></summary><div class="av-auto-review-body"><p id="avAutoReviewSummary" role="status" aria-live="polite"></p><p class="av-auto-disclaimer">This is a setup summary, not a transaction quote or confirmation. Actual execution, fees, token availability and wallet approval are governed by the existing AutoSwap controls.</p><button type="button" id="avAutoReviewSettings">Go to Swap Settings</button></div></details>';
  target.insertAdjacentElement('afterbegin',guide);
  const get=id=>document.getElementById(id);
  function update(){
