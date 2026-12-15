@@ -1,16 +1,22 @@
 /* Account V4: editorial profile canvas. No card nesting, no behavioral changes. */
 body.account-redesign-active{--account-line:rgba(102,189,217,.17)}
-body.account-redesign-active .account-page{
+body.av-obsidian-site.account-redesign-active main.account-page{
  position:relative;padding:28px 30px 64px!important;
- background:linear-gradient(180deg,rgba(2,13,23,.94),rgba(2,11,20,.91))!important;
+ background:#000!important;
  border:1px solid rgba(91,190,222,.16);border-radius:18px;
- box-shadow:0 30px 80px rgba(0,0,0,.34);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+ box-shadow:0 30px 80px rgba(0,0,0,.34);
 }
 body.account-redesign-active :is(#accountDashboard.account-profile-shell,.account-card,.account-hub-panel,.account-home-banner,.account-next-actions,.account-profile-customize,.account-progression-hero,.account-hub-stat,.account-identity-preview,.account-social-profile,.account-connection){
  background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:0!important;
 }
 body.account-redesign-active #accountDashboard.account-profile-shell{border:0!important;padding:0!important;max-width:1180px;margin-inline:auto}
-body.account-redesign-active .account-social-cover{border:1px solid rgba(94,181,218,.18)!important;border-radius:12px!important;box-shadow:none!important;min-height:190px;background:radial-gradient(ellipse at 75% 0%,rgba(35,124,177,.20),transparent 65%),linear-gradient(120deg,#03101e,#061d31)!important}
+body.account-redesign-active .account-social-cover{border:1px solid rgba(94,181,218,.18)!important;border-radius:12px!important;box-shadow:none!important;min-height:190px;background:#000}
+/* Remove the blue overlays without obscuring a custom cover image. */
+body.account-redesign-active .account-social-cover::after,
+body.account-redesign-active .account-connection::before,
+body.account-redesign-active .account-progression-hero::after{content:none}
+body.account-redesign-active .account-hero .account-status{background:#101010}
+body.account-redesign-active .account-social-cover .account-cover-brand{background:#0b0b0b}
 body.account-redesign-active .account-social-profile{border:0!important;border-bottom:1px solid var(--account-line)!important;padding:0 0 24px!important}
 body.account-redesign-active .account-profile-tabs{background:transparent!important;border:0!important;border-bottom:1px solid var(--account-line)!important;border-radius:0!important;box-shadow:none!important;padding:0!important;gap:20px}
 body.account-redesign-active .account-profile-tabs :is(button,a){background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
@@ -34,7 +40,7 @@ body.account-redesign-active .account-hub-list{background:transparent!important;
 body.account-redesign-active .account-hub-list li{border-bottom:1px solid var(--account-line)!important;border-radius:0!important}
 body.account-redesign-active .account-profile-customize{border:0!important;border-top:1px solid var(--account-line)!important;padding:24px 0!important}
 body.account-redesign-active :is(.account-dashboard-title h2,.account-social-name h2){letter-spacing:-.045em}
-@media(max-width:700px){body.account-redesign-active .account-page{width:calc(100% - 18px)!important;padding:18px 14px 48px!important;border-radius:13px}body.account-redesign-active .account-hub-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}body.account-redesign-active .account-hub-stat:nth-child(2n){border-right:0!important}body.account-redesign-active .account-hub-stat{padding:18px 12px!important;border-bottom:1px solid var(--account-line)!important}body.account-redesign-active .account-social-cover{min-height:145px}body.account-redesign-active .account-profile-tabs,body.account-redesign-active .account-hub-nav{overflow-x:auto;scrollbar-width:thin}}
+@media(max-width:700px){body.av-obsidian-site.account-redesign-active main.account-page{width:calc(100% - 18px)!important;padding:18px 14px 48px!important;border-radius:13px}body.account-redesign-active .account-hub-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}body.account-redesign-active .account-hub-stat:nth-child(2n){border-right:0!important}body.account-redesign-active .account-hub-stat{padding:18px 12px!important;border-bottom:1px solid var(--account-line)!important}body.account-redesign-active .account-social-cover{min-height:145px}body.account-redesign-active .account-profile-tabs,body.account-redesign-active .account-hub-nav{overflow-x:auto;scrollbar-width:thin}}
 
 /* Wallet identity: remove remaining outlined container and let content breathe. */
 body.account-redesign-active section.account-connection.account-card{
