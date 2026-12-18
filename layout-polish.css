@@ -488,3 +488,45 @@ body.lp-redesign-active .lp-grid .lp-pool-metrics>div {background:#ffffff08!impo
     background:rgba(101,215,234,.16)!important;border-color:#70c8d68a!important;
   }
 }
+
+/* Frame the vault behind the headline instead of cropping it to the entire feed. */
+.bp-home-video button.vault-playback {
+  min-width:44px; min-height:44px; width:auto; border-radius:24px;
+  padding:0 14px; font:600 13px/1 system-ui; gap:9px;
+}
+.bp-home-video button.vault-playback:not([hidden]) {display:flex;align-items:center}
+.vault-playback.playing span {display:none}
+.vault-playback.loading::before {border:0;width:9px;height:9px;background:currentColor}
+@media(max-width:760px) {
+  body.av-obsidian-trial .bp-home.bp-home-community-v3 .bp-hero-video {
+    height:clamp(360px,115vw,540px);
+    object-position:50% center;
+    mask-image:linear-gradient(transparent,#000 8%,#000 72%,transparent);
+    -webkit-mask-image:linear-gradient(transparent,#000 8%,#000 72%,transparent);
+  }
+  body.av-obsidian-trial .bp-home.bp-home-community-v3 .bp-hero-video-overlay {
+    background:linear-gradient(90deg,#01070be6,transparent 96%),linear-gradient(180deg,#02090e17 0%,#01080c33 240px,#02070acf 450px,#02070a66) !important;
+  }
+  body.av-obsidian-trial .bp-home-community-v3 .bp-home-copy {padding-top:60px!important}
+  .bp-home-video .bp-home-copy h1 {text-shadow:0 2px 10px #000c}
+}
+@media(max-width:760px) {
+  .bp-home-community-v3 .bp-home-copy h1 strong {
+    text-shadow:none;
+    color:#73edf6;
+    background:none;
+  }
+  .bp-home-video .bp-home-actions .bp-btn,
+  .bp-home-video .bp-featured-community a {min-height:44px;box-sizing:border-box}
+}
+
+/* Limit the nested details link to its text so the row opens the selector. */
+body.av-obsidian-site #communitySelector .community-selected-link {
+  align-self:flex-start; width:fit-content; max-width:100%;
+  color:#8ce2ef!important; text-underline-offset:3px;
+}
+body.av-obsidian-site #statusDisplay:not(:empty) {
+  background:#07141cde; border:1px solid #78dbec38; border-radius:10px;
+  padding:10px 12px; line-height:1.45; overflow-wrap:anywhere;
+}
+body.av-obsidian-site #statusDisplay > div {border-inline-start:3px solid currentColor;padding-inline-start:10px}

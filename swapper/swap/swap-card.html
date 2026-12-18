@@ -23,7 +23,7 @@
 .swap-community-journey button{cursor:pointer;background:transparent;border:1px solid rgba(101,202,233,.4);border-radius:7px;padding:9px 12px;color:#a7e9f6;font-size:12px}
 </style><link rel="stylesheet" href="../../obsidian-site.css?v=7">
 <link rel="stylesheet" href="./swap-refine.css?v=6">
-<link rel="stylesheet" href="../../layout-polish.css?v=2">
+<link rel="stylesheet" href="../../layout-polish.css?v=3">
 <script defer src="../swap-controls.js"></script>
 </head>
 <body class="swap-redesign-active av-obsidian-site">
@@ -81,7 +81,7 @@ id="toMintCopy"
 type="button"
 title="Copy To mint"
 aria-label="Copy To token mint"
->📋</button> </div> </div> <div class="form-row"> <div class="amount-label-row"> <label class="form-label">Amount</label> <div class="info-row balance-inline" id="balanceDisplay">Balance: —</div> </div> <div style="position: relative; display: flex; align-items: center; gap: 0.5rem;"> <input type="text" class="form-input" id="amountInput" placeholder="0.00" oninput="handleAmountChange()" style="flex: 1;" /> <button class="btn-max" onclick="handleMaxClick()" type="button">MAX</button> </div> </div> </div> <div class="section outcome-section"> <div class="info-row" id="estimateDisplay">Estimated output: —</div> <button class="btn btn-primary" id="swapBtn" onclick="handleSwap()" disabled style="width: 100%;">Swap</button> <div id="statusDisplay" style="margin-top: 0.4rem; font-size: 0.85rem;"></div> </div> </div> </div>
+>📋</button> </div> </div> <div class="form-row"> <div class="amount-label-row"> <label class="form-label">Amount</label> <div class="info-row balance-inline" id="balanceDisplay">Balance: —</div> </div> <div style="position: relative; display: flex; align-items: center; gap: 0.5rem;"> <input type="text" class="form-input" id="amountInput" placeholder="0.00" oninput="handleAmountChange()" style="flex: 1;" /> <button class="btn-max" onclick="handleMaxClick()" type="button">MAX</button> </div> </div> </div> <div class="section outcome-section"> <div class="info-row" id="estimateDisplay">Estimated output: —</div> <button class="btn btn-primary" id="swapBtn" onclick="handleSwap()" disabled style="width: 100%;">Swap</button> <div id="statusDisplay" role="status" aria-live="polite" style="margin-top: 0.4rem; font-size: 0.85rem;"></div> </div> </div> </div>
 </div>
   <aside class="swap-support-panel">
     <span class="swap-support-kicker">YOUR SWAP SUPPORTS</span>

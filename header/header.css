@@ -284,3 +284,31 @@ html{scrollbar-gutter:stable}
   }
   body h1 :is(strong, span, em) {font-size: inherit !important}
 }
+
+/* Shared touch targets and navigation states. */
+body:is(.av-obsidian-site,.av-obsidian-trial) :is(a,button,summary,[role=button]):focus-visible {
+  outline:2px solid #76e6ef;outline-offset:3px;
+}
+@media(pointer:coarse), (max-width:760px) {
+  .app-header .nav-toggle, .app-header.nav-open .page-nav :is(a,button),
+  .av-obsidian-site :is(.lp-subnav-link,.wheel-page button,#tokenPickerClose,#bpCommunityPages button) {
+    min-height:44px!important;
+  }
+  .app-header .nav-toggle,#tokenPickerClose {min-width:44px}
+  .app-header.nav-open .page-nav {max-height:calc(100dvh - 90px);overflow-y:auto;overscroll-behavior:contain}
+  .av-obsidian-site :is(textarea,select,input:not([type=checkbox],[type=radio])):focus {font-size:max(16px,1em)}
+  .av-obsidian-site .token-picker-modal {max-height:calc(100dvh - 32px)!important;overscroll-behavior:contain}
+  html {scroll-padding-top:86px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .app-header.nav-open .page-nav, .app-header .nav-dropdown.open .nav-dropdown-menu {
+    animation:av-reveal .16s ease-out;
+  }
+  :is(.lb-loading,.campaigns-loading,.sh-loading,.live-price-value.loading)::after {
+    content:"";display:block;width:min(140px,80%);height:3px;margin:8px auto;border-radius:3px;
+    background:linear-gradient(90deg,#122f39,#73ebf5,#122f39) 0% 0/200% 100%;
+    animation:av-progress 1.2s linear infinite;
+  }
+}
+@keyframes av-reveal {from{opacity:0}to{opacity:1}}
+@keyframes av-progress {to{background-position:200% 0}}

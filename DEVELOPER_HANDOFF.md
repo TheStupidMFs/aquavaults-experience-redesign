@@ -141,3 +141,18 @@ Removed the redundant, nonfunctional `blueprint-preview` mock from `swapper/auto
 Added `autoswap-guide.js` / `autoswap-guide.css`: a compact four-stage explainer and optional live **Review my current setup** disclosure reading existing form fields (community, pair, amount, swap count, delay, fee and enabled options). This is **not** a quote, fee estimate, authorization, simulation, validation gate, or trade confirmation. It never changes input values, calls trading APIs or starts trades.
 
 **QA:** inspect desktop/mobile layout, verify all CSS/JS assets load under GitHub Pages and production hosting, ensure existing wallet/token/automation flow is unchanged, and test help/estimator routes. Source-level changes only; browser and wallet execution testing have not been performed. Existing bundle-level root-relative references may still need a broader audit.
+
+## Mobile preview and production integration
+
+Keep the homepage poster, muted inline video, playback button and deferred vault-playback.js together. Load layout-polish.css after the page styles. Serve assets/video/vault-mobile.mp4, vault.mp4, vault.webm and vault-poster.jpg directly with the corresponding video/mp4, video/webm and image/jpeg types. Verify byte range requests on the destination host. Exclude the preview scripts and mock controls from the production build.
+
+| Surface | Implementation | Behavior to preserve |
+| --- | --- | --- |
+| Home | index.html, vault-playback.js, layout-polish.css | At up to 760px the square MP4 loads first. The poster stays behind playback. Play is available after denied autoplay, reduced motion or data saving. Retry restarts the source list after failures. |
+| Shared header | header/header.css | 40px page titles, cyan keyboard focus, 44px mobile menu targets and scrollable navigation in landscape. |
+| Swap tools | swapper/swap-controls.js and layout-polish.css | Keep the native fee input and existing calculation handlers. Test the selector separately from View Details. Announce status changes without moving focus. |
+| LP and Wheel | lp/index.html, wheel/wheel-refine.css and wheel/wheel-settings.js | Keep section tabs below fee routing, preserve disabled import, and keep the drawing engine independent of theme colors. |
+
+For regression testing, start preview-local.py and run python tests/vault_mobile.py with Python Playwright installed. Repeat with BROWSER=webkit. PREVIEW_URL can point at another preview root. BROWSER_PATH selects a browser executable if needed. The alternate-format test requires WebM decoding.
+
+Before production release, open the deployed URL in iOS Safari, Android Chrome and the affected in-app browser. Check muted playback, manual start under power saving, rotation, background and return, then tap Pause and verify it stays paused. If playback fails, record the device model, OS, browser or app, URL and whether the poster or Retry appeared. Check the media response, range support and any host restrictions before changing wallet or trading code.

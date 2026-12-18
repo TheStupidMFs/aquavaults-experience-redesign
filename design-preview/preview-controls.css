@@ -14,3 +14,21 @@
 /* Leave the mock indicator visible without covering a full row of controls. */
 #avdp-panel>details:not([open]){width:max-content!important;max-width:calc(100vw - 24px)!important}
 #avdp-panel>details:not([open])>summary{padding:8px 11px!important;font-size:11px!important;letter-spacing:.04em}
+
+/* Leave mobile actions and the keyboard clear while keeping the mock disclosure visible. */
+@media(max-width:600px) {
+  body:has(.app-header) #avdp-panel:has(>details:not([open])) {
+    top:calc(16px + env(safe-area-inset-top,0px)) !important;
+    right:68px !important;
+    bottom:auto !important;
+  }
+  body:has(.app-header) #avdp-panel>details:not([open])>summary {
+    font-size:0 !important;
+    padding:10px !important;
+  }
+  body:has(.app-header) #avdp-panel>details:not([open])>summary::after {
+    content:"MOCK"; font-size:11px; letter-spacing:.06em;
+  }
+  #avdp-panel>details[open] {max-height:80dvh !important;overscroll-behavior:contain}
+  #avdp-panel select,#avdp-panel input {font-size:16px!important;min-height:44px!important}
+}
