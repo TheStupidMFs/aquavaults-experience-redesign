@@ -212,3 +212,56 @@ body.wheel-redesign-active #wheel-current-tier {
     transition: none;
   }
 }
+
+/* Keep the editor and the active drawing in view together. */
+body.wheel-redesign-active .wheel-page .wheel-heading {
+  min-height: 0 !important;
+  margin: 0 0 20px !important;
+  padding: 16px 0 0 !important;
+  gap: 6px;
+}
+body.wheel-redesign-active .wheel-page .wheel-heading::before,
+body.wheel-redesign-active .wheel-page .wheel-heading::after {display:none}
+body.wheel-redesign-active .wheel-heading :is(h1,p) {margin:0 !important}
+body.wheel-redesign-active .wheel-page .wheel-heading p {font-size:15px;line-height:1.5;color:#b6ced6}
+body.wheel-redesign-active .wheel-trust-strip {margin:0 0 22px}
+body.wheel-redesign-active .wheel-trust-strip > div {padding-block:13px}
+body.wheel-redesign-active .wheel-page :is(.wheel-kicker,.wheel-trust-label) {color:#77e3ed}
+body.av-obsidian-site.wheel-redesign-active:not(.wheel-presenting) .wheel-public-workspace .wheel-panel:not(:fullscreen) {
+  padding:clamp(15px,2vw,24px) !important;
+  margin:0 !important;
+  background:rgba(4,9,12,.74) !important;
+  border:1px solid #80d8e333 !important;
+  border-radius:16px !important;
+  min-width:0;
+  box-sizing:border-box;
+}
+body.av-obsidian-site.wheel-redesign-active:not(.wheel-presenting) .wheel-public-workspace .wheel-stage:not(:fullscreen) {
+  background:radial-gradient(circle at 50% 35%,#09617742,transparent 50%),rgba(3,8,11,.82) !important;
+}
+.wheel-redesign-active .wheel-page .wheel-pointer {border-top-color:#8ef5ff}
+.wheel-redesign-active .wheel-page .wheel-disc canvas {border-radius:50%;filter:drop-shadow(0 0 16px #40dbe62b)}
+.wheel-redesign-active .wheel-page .wheel-disc::after {border-color:#7be9f3aa;box-shadow:0 0 0 5px #031419b3,0 0 20px #49e7ff42}
+body.av-obsidian-site.wheel-redesign-active .wheel-page :is(#wheel-spin,#wheel-save-names):enabled {
+  background:#72e4ee !important;color:#031316 !important;border-color:transparent !important;
+}
+body.av-obsidian-site.wheel-redesign-active .wheel-page :is(#wheel-spin,#wheel-save-names):enabled:hover {background:#adf6fc !important}
+@media(min-width:960px) {
+  .wheel-redesign-active:not(.wheel-presenting) .wheel-page .wheel-layout.wheel-public-workspace {
+    grid-template-columns:minmax(360px, .85fr) minmax(0,1.35fr);
+    align-items:start;
+  }
+  .wheel-redesign-active .wheel-page .wheel-layout.wheel-public-workspace > .wheel-stage {grid-area:1 / 2}
+  .wheel-redesign-active .wheel-page .wheel-layout.wheel-public-workspace > .wheel-export-panel {grid-area:2 / 1 / auto / -1}
+}
+.wheel-redesign-active .wheel-jump {display:none}
+@media(max-width:959px) {
+  .wheel-redesign-active .wheel-jump {display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;color:#91ecf5;font-weight:600}
+  .wheel-redesign-active #wheel-stage {scroll-margin-top:90px}
+  .wheel-redesign-active .wheel-page #wheel-names {height:11rem;min-height:8rem}
+}
+@media(max-width:760px) {
+  .wheel-redesign-active .wheel-page .wheel-trust-strip > div {padding:10px 0}
+  .wheel-redesign-active .wheel-trust-strip strong {display:inline;margin-left:6px;font-size:14px}
+  .wheel-redesign-active .wheel-trust-strip .wheel-trust-label {display:inline}
+}

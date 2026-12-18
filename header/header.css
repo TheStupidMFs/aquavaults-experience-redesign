@@ -270,3 +270,17 @@ html{scrollbar-gutter:stable}
 @media (min-width:601px) and (max-width:1024px) {
   #header-container .app-header:not(:has(.header-right)) .nav-toggle {margin-left:auto!important}
 }
+
+/* Page titles share Swap's type scale. Keep section titles and dialog headings independent.
+   Layered important rules take precedence over older page-specific important rules. */
+@layer pageTitles {
+  body h1:not(.campaigns-banner-body h1, dialog h1, [role="dialog"] h1, .app-header h1) {
+    font-size: 40px !important;
+    line-height: 1.12 !important;
+    letter-spacing: -.05em !important;
+    font-weight: 700 !important;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  body h1 :is(strong, span, em) {font-size: inherit !important}
+}
