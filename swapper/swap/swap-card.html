@@ -22,8 +22,9 @@
 .swap-community-journey p{font-size:12px;line-height:1.55;color:#b6d2dd;margin:0 0 12px}
 .swap-community-journey button{cursor:pointer;background:transparent;border:1px solid rgba(101,202,233,.4);border-radius:7px;padding:9px 12px;color:#a7e9f6;font-size:12px}
 </style><link rel="stylesheet" href="../../obsidian-site.css?v=7">
-<link rel="stylesheet" href="./swap-refine.css?v=5">
-<link rel="stylesheet" href="../../layout-polish.css?v=1">
+<link rel="stylesheet" href="./swap-refine.css?v=6">
+<link rel="stylesheet" href="../../layout-polish.css?v=2">
+<script defer src="../swap-controls.js"></script>
 </head>
 <body class="swap-redesign-active av-obsidian-site">
 <div class="page-wrapper"> <div id="header-container" data-header-type="full"></div><div class="page-content"><header class="swap-experience-heading swap-v3-heading">
@@ -44,7 +45,7 @@ if (el) el.innerHTML = '<span style="color:transparent;font-size:0.85rem;font-we
 })();
 </script> <div class="community-dropdown-arrow">▼</div> </div> <span class="info-icon" onclick="toggleTooltip(event, 'communityTooltipContainer')" style="position: absolute; right: 2.5rem; top: 50%; transform: translateY(-50%); z-index: 10;">ⓘ</span> <div class="tooltip">
 Select which community receives swap fees. Each community may support different tokens through their fee vaults. Fees are routed to the selected community's token vaults or treasury wallet depending on the token.
-</div> </div> <div class="community-dropdown" id="communityDropdown"> </div> </div> <div class="active-vault-pill rail-hidden-vault-pill" id="vaultPill" aria-hidden="true"> <div class="vault-pill-header"><img src="../../assets/logo-transparent.png" alt="AquaVaults" class="vault-logo" /><span>SOL Vault (AquaVaults):</span></div><div class="vault-pill-address">Loading...</div> </div> <div class="section"> <div class="constraints-container" id="constraintsContainer"> <div class="constraints-header" onclick="toggleConstraints()"> <div class="constraints-title">⚙️ Swap Settings</div> <div class="constraints-preview-inline"> <span id="feePreview">1.00%</span> • <span id="slippagePreview">1.00%</span> • <span id="priorityPreview">Auto</span> </div> </div> <div class="constraints-body"> <div class="constraint-field"> <div class="constraint-field-label tooltip-container" id="feeTooltipContainer">
+</div> </div> <div class="community-dropdown" id="communityDropdown"> </div> </div> <div class="active-vault-pill rail-hidden-vault-pill" id="vaultPill" aria-hidden="true"> <div class="vault-pill-header"><img src="../../assets/logo-transparent.png" alt="AquaVaults" class="vault-logo" /><span>SOL Vault (AquaVaults):</span></div><div class="vault-pill-address">Loading...</div> </div> <div class="section"> <div class="constraints-container" id="constraintsContainer"> <div class="constraints-header" onclick="toggleConstraints()"> <div class="constraints-title">⚙️ Swap Settings</div> <div class="constraints-preview-inline"> <span hidden id="feePreview">1.00%</span><span id="slippagePreview">1.00%</span> • <span id="priorityPreview">Auto</span> </div> </div> <div class="constraints-body"> <div class="constraint-field"> <div class="constraint-field-label tooltip-container" id="feeTooltipContainer">
 💰 Platform Fee (in %)
 <span class="info-icon" onclick="toggleTooltip(event, 'feeTooltipContainer')">ℹ</span> <div class="tooltip">
 Fee you choose for using AquaVaults (separate from network/DEX fees). Depending on token support, the fee may be routed via affiliate vaults or collected as a separate transfer in the input token. Review your wallet prompt before signing.
@@ -114,7 +115,7 @@ Type to search, or paste a Solana token mint address
 </div> <div class="token-picker-overlay" id="shareLinkOverlay" style="display: none;"> <div class="token-picker-modal"> <div class="token-picker-header"> <h3 class="token-picker-title">Share Link</h3> <button class="token-picker-close" onclick="closeShareModal()" type="button">×</button> </div> <div style="padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.75rem;"> <div class="mode-tabs" id="sharePreviewTabs" role="tablist" aria-label="Preview style"> <button class="mode-tab active" id="sharePreviewCommunity" type="button" role="tab" aria-selected="true" onclick="setSharePreviewMode('community')">Community Brand</button> <button class="mode-tab" id="sharePreviewToken" type="button" role="tab" aria-selected="false" onclick="setSharePreviewMode('token')">Output Token</button> </div> <div class="token-picker-result" id="sharePreviewCard"> <div class="token-picker-result-icon"> <img id="sharePreviewImg" alt="" /> </div> <div class="token-picker-result-info"> <div class="token-picker-result-header"> <span class="token-picker-result-symbol" id="sharePreviewTitle"></span> </div> <div class="token-picker-result-name" id="sharePreviewSubtitle"></div> </div> </div> <div id="shareSummary"></div> <textarea class="token-picker-input" id="shareLinkInput" readonly rows="3" style="width: 100%; resize: vertical; font-family: monospace; word-break: break-all;"></textarea> </div> <div style="padding: 0.75rem 1.25rem; display: flex; gap: 0.5rem;"> <button class="btn btn-primary" id="shareCopyBtn" onclick="copyShareLink()" type="button" style="flex: 1;">Copy</button> <button class="btn btn-secondary" onclick="shareShareLinkX()" type="button" style="flex: 1;">Share on X</button> <button class="btn btn-secondary" onclick="closeShareModal()" type="button" style="flex: 1;">Close</button> </div> <div class="token-picker-footer"> <small class="token-picker-disclaimer">
 This link opens AquaVaults with your selected community and tokens preloaded.
 </small> </div> </div>
-</div> <script src="./swap-bundle.js?v=swap-v3-5" defer></script><script src="./swap-refine.js?v=4" defer></script>
+</div> <script src="./swap-bundle.js?v=swap-v3-5" defer></script><script src="./swap-refine.js?v=5" defer></script>
 
 </body>
 </html>

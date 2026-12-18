@@ -7,7 +7,7 @@
  <meta charset="UTF-8" /> <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <title>Communities | AquaVaults</title> <link rel="icon" type="image/png" href="../assets/logo.png" /> <link rel="apple-touch-icon" href="../assets/logo.png" /> <meta property="og:image" content="../assets/logo.png" /> <meta name="description" content="Discover listed AquaVaults communities, follow verified activity and choose who your onchain participation supports." /> <link rel="stylesheet" href="communiity-affiliates.css" /> <link rel="stylesheet" href="../header/header.css?v=10" /> <link rel="stylesheet" href="../footer/footer.css" /> <script src="../header/header-loader.js?v=7" defer></script> <script src="../header/header.js" defer></script> <script src="../footer/footer-loader.js" defer></script> <link rel="stylesheet" href="../experience.css?v=mobile-v1"> <link rel="stylesheet" href="../blueprint.css?v=mobile-v1">
 <link rel="stylesheet" href="../obsidian-site.css?v=5">
 <link rel="stylesheet" href="./community-refine.css?v=3">
-<link rel="stylesheet" href="../layout-polish.css?v=1">
+<link rel="stylesheet" href="../layout-polish.css?v=2">
 </head> <body class="blueprint-active av-obsidian-site"> <div class="page-wrapper"> <div id="header-container" data-header-type="simple"></div><div class="blueprint-preview community-blueprint-v2">
 <section class="bp-shell community-experience">
   <div class="community-experience-head">
@@ -27,9 +27,13 @@
       </div>
       <div class="community-order-note"><strong>Two ways to explore.</strong><span>Leaderboard follows verified swap volume. All Communities preserves listing order, recognizing the projects that joined AquaVaults early.</span></div>
 
-      <div class="community-table-card">
+      <div class="community-table-card" tabindex="-1" role="region" aria-label="Community results">
         <div class="community-table-head"><span>#</span><span>Community</span><span>Volume</span><span>Verified Supporters</span><span>Rewards Loyalty</span></div>
         <div id="bpCommunityRows" class="community-table-body"></div>
+      </div>
+      <div id="bpCommunityPaging">
+        <span id="bpCommunityCount" role="status" aria-live="polite"></span>
+        <nav id="bpCommunityPages" aria-label="Community pages"></nav>
       </div>
       <div class="community-browser-foot"><span><i></i> Verified AquaVaults participation data</span><a href="../apply/">Bring your community to AquaVaults →</a></div>
     </main>
@@ -399,6 +403,48 @@ loadLeaderboard();
 (function(){
   var selectedId='';
   var viewMode='leaderboard';
+  var currentPage=1;
+  var pages=document.getElementById('bpCommunityPages');
+  function resetPages(){
+    currentPage=1;
+    renderRows();
+  }
+  function renderNavigation(total, start, size, count){
+    document.getElementById('bpCommunityCount').textContent=total
+      ? (start+1)+'–'+Math.min(start+size,total)+' of '+total
+      : 'No communities found';
+    pages.hidden=count<2;
+    pages.replaceChildren();
+    if(count<2)return;
+    function button(number,label){
+      var item=document.createElement('button');
+      item.type='button';
+      item.dataset.page=number;
+      item.textContent=label||number;
+      item.disabled=number<1||number>count;
+      item.setAttribute('aria-label',label==='‹'?'Previous page':label==='›'?'Next page':'Page '+number);
+      if(!label&&number===currentPage)item.setAttribute('aria-current','page');
+      pages.appendChild(item);
+    }
+    button(currentPage-1,'‹');
+    for(var i=1;i<=count;i++){
+      if(count>5 && i!==1 && i!==count && Math.abs(i-currentPage)>1){
+        if(i===2||i===currentPage+2)pages.append('…');
+        continue;
+      }
+      button(i);
+    }
+    button(currentPage+1,'›');
+  }
+  pages.addEventListener('click',function(event){
+    var item=event.target.closest('button[data-page]');
+    if(!item||item.disabled||Number(item.dataset.page)===currentPage)return;
+    currentPage=Number(item.dataset.page);
+    renderRows();
+    var table=document.querySelector('.community-table-card');
+    table.focus({preventScroll:true});
+    table.scrollIntoView({block:'start'});
+  });
   var publicBadges={};
   var volumeByCommunity={};
   var favorites=new Set();
@@ -412,12 +458,17 @@ loadLeaderboard();
     var filter=document.getElementById('bpCommunityFilter').value;
     var list=communities().filter(function(c){return (!q||c.name.toLowerCase().includes(q)||c.description.toLowerCase().includes(q))&&(filter!=='favorites'||favorites.has(c.id));});
     if(viewMode==='leaderboard')list.sort(function(a,b){return (volumeByCommunity[a.id]&&volumeByCommunity[a.id].rank||9999)-(volumeByCommunity[b.id]&&volumeByCommunity[b.id].rank||9999);});
+    var size=viewMode==='leaderboard'?10:20;
+    var count=Math.max(1,Math.ceil(list.length/size));
+    currentPage=Math.min(count,currentPage);
+    var start=(currentPage-1)*size;
+    renderNavigation(list.length,start,size,count);
     host.innerHTML='';
-    list.forEach(function(c,i){
+    list.slice(start,start+size).forEach(function(c,i){
       var row=document.createElement('button'); row.type='button'; row.className='community-table-row'+(c.id===selectedId?' selected':''); row.dataset.communityId=c.id;
       var labels=(publicBadges[c.id]||[]).map(function(b){return b&&b.label?String(b.label):'';}).filter(Boolean);
       var context=favorites.has(c.id)?'Favorite':(labels[0]||(viewMode==='all'?'Listed community':'View community'));
-      var volume=volumeByCommunity[c.id],rank=viewMode==='leaderboard'&&volume?volume.rank:(i+1),volumeLabel=volume?((Number(volume.totalSolLamports||0)/1000000000).toLocaleString(undefined,{maximumFractionDigits:2})+' SOL'):'—';
+      var volume=volumeByCommunity[c.id],rank=viewMode==='leaderboard'&&volume?volume.rank:(start+i+1),volumeLabel=volume?((Number(volume.totalSolLamports||0)/1000000000).toLocaleString(undefined,{maximumFractionDigits:2})+' SOL'):'—';
       row.innerHTML='<span class="community-rank">'+rank+'</span><span class="community-cell-identity"><img src="'+previewPath(c.logo)+'" alt="" loading="lazy"><span><b>'+escapeText(c.name)+'</b><small>'+escapeText(context)+'</small></span></span><span class="community-data" data-metric="volume">'+volumeLabel+'</span><span class="community-data" data-metric="supporters">—</span><span class="community-data" data-metric="loyalty">—</span>';
       row.addEventListener('click',function(){selectCommunity(c.id);});
       host.appendChild(row);
@@ -447,9 +498,9 @@ loadLeaderboard();
   document.getElementById('bpCommunityClose').addEventListener('click',closeCommunity);
   document.getElementById('bpCommunityBackdrop').addEventListener('click',closeCommunity);
   document.addEventListener('keydown',function(event){if(event.key==='Escape')closeCommunity();});
-  document.getElementById('bpCommunitySearch').addEventListener('input',renderRows);
-  document.getElementById('bpCommunityFilter').addEventListener('change',renderRows);
-  document.querySelectorAll('[data-community-view]').forEach(function(btn){btn.addEventListener('click',function(){document.querySelectorAll('[data-community-view]').forEach(function(b){b.classList.remove('active')});btn.classList.add('active');viewMode=btn.dataset.communityView;document.getElementById('bpCommunityFilter').value='all';renderRows();});});
+  document.getElementById('bpCommunitySearch').addEventListener('input',resetPages);
+  document.getElementById('bpCommunityFilter').addEventListener('change',resetPages);
+  document.querySelectorAll('[data-community-view]').forEach(function(btn){btn.addEventListener('click',function(){document.querySelectorAll('[data-community-view]').forEach(function(b){b.classList.remove('active')});btn.classList.add('active');viewMode=btn.dataset.communityView;document.getElementById('bpCommunityFilter').value='all';resetPages();});});
   document.getElementById('bpFavoriteBtn').addEventListener('click',function(){if(favorites.has(selectedId))favorites.delete(selectedId);else favorites.add(selectedId);localStorage.setItem('av-preview-community-favorites',JSON.stringify(Array.from(favorites)));selectCommunity(selectedId);});
   window.addEventListener('DOMContentLoaded',function(){
     var requested=new URLSearchParams(location.search).get('community'); var initial=communities().find(function(c){return c.id===requested;})||communities()[0]; if(initial)selectedId=initial.id;

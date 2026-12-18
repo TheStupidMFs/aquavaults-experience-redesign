@@ -11,14 +11,22 @@
 <link rel="stylesheet" href="../../blueprint.css"><link rel="stylesheet" href="./autoswap-guide.css?v=2"><link rel="stylesheet" href="./autoswap-flat.css?v=1">
 <link rel="stylesheet" href="../../obsidian-site.css?v=7">
 <link rel="stylesheet" href="./autoswap-refine.css?v=5">
-<link rel="stylesheet" href="../../layout-polish.css?v=1">
+<link rel="stylesheet" href="../../layout-polish.css?v=2">
+<script defer src="../swap-controls.js"></script>
 </head>
 <body class="autoswap-redesign-active av-obsidian-site">
 <div class="page-wrapper"> <div id="header-container" data-header-type="full"></div><div class="page-content"><header class="tool-experience-heading swap-v3-heading"><span>TRADE WITH PURPOSE</span><h1>AutoSwap</h1><p>Choose a community first, configure the cycle, then approve each swap while your support stays on route.</p></header>
 <div class="autoswap-flow-strip" aria-label="How AutoSwap works"><div class="accent"><span>01</span><b>Choose Community</b><small>Who should it support?</small></div><i>→</i><div><span>02</span><b>Choose Tokens</b><small>What are you swapping?</small></div><i>→</i><div><span>03</span><b>Configure Cycle</b><small>Count, timing + fee</small></div><i>→</i><div><span>04</span><b>Start AutoSwap</b><small>Review + approve</small></div></div>
 <div class="trade-shell estimator-layout">
 <aside class="utility-rail">
-<div class="utility-rail-heading">Your AutoSwap Supports</div><div class="autoswap-support-summary"><span>COMMUNITY ROUTING</span><strong id="autoswapSupportName">Choose a community</strong><p>One community stays selected for the full cycle. Stop the cycle before changing it.</p><div><small>Platform fee</small><b id="autoswapSupportFee">1.0%</b></div></div> <div class="asw-block"> <div class="community-selector-container"> <div class="asw-hint-holder" id="communityTooltipContainer"> <div class="community-selector" id="communitySelector" onclick="toggleCommunityDropdown()"> <div class="community-selected" id="communitySelected"> <span class="select-prompt">Select a community to enable swaps</span> </div> <script>
+<div class="utility-rail-heading">Your AutoSwap Supports</div><div class="autoswap-support-summary"><span>COMMUNITY ROUTING</span><strong id="autoswapSupportName">Choose a community</strong><p>One community stays selected for the full cycle. Stop the cycle before changing it.</p><div class="autoswap-fee"><small>Your Platform Fee</small><div class="swap-support-fee-row" id="swapSupportFeeControl">
+        <b id="autoswapSupportFee" role="spinbutton" tabindex="0" aria-label="Platform fee" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1" aria-valuetext="1.0%">1.0%</b>
+        <div class="swap-support-fee-control">
+          <button type="button" aria-label="Increase platform fee" aria-controls="autoswapSupportFee" onclick="adjustFee(0.5)">▴</button>
+          <button type="button" aria-label="Decrease platform fee" aria-controls="autoswapSupportFee" onclick="adjustFee(-0.5)">▾</button>
+        </div>
+      </div>
+</div></div> <div class="asw-block"> <div class="community-selector-container"> <div class="asw-hint-holder" id="communityTooltipContainer"> <div class="community-selector" id="communitySelector" onclick="toggleCommunityDropdown()"> <div class="community-selected" id="communitySelected"> <span class="select-prompt">Select a community to enable swaps</span> </div> <script>
 (function(){
 var id = localStorage.getItem('selectedCommunity');
 if (id) {
@@ -36,14 +44,10 @@ Select which community receives swap fees. Each community may support different 
 ⚙️ Swap Settings
 </div>
 <div style="font-size: 0.7rem; color: #94a3b8;">
-<span id="feePreview">1.00%</span> • <span id="slippagePreview">1.00%</span> • <span id="priorityPreview">Auto</span>
+<span hidden id="feePreview">1.00%</span><span id="slippagePreview">1.00%</span> • <span id="priorityPreview">Auto</span>
 </div>
 </div>
-<div class="asw-constraints-body"> <div class="asw-param-field"> <div class="asw-param-title asw-hint-holder" id="feeTooltipContainer">
-💰 Platform Fee (in %)
-<span class="asw-help-icon" onclick="toggleTooltip(event, 'feeTooltipContainer')">ℹ</span> <div class="asw-hint-bubble">
-Fee you choose for using AquaVaults (separate from network/DEX fees). Depending on token support, the fee may be routed via affiliate vaults or collected as a separate transfer in the input token. Review your wallet prompt before signing.
-</div> </div> <div class="asw-input-box"> <input class="asw-param-value" id="feeInput" max="10" min="0" onchange="updateFeeDisplay()" step="0.1" type="number" value="1.0"/> <div class="asw-arrows-stack"> <button class="asw-arrow-btn" onclick="adjustFee(0.5)">▴</button> <button class="asw-arrow-btn" onclick="adjustFee(-0.5)">▾</button> </div> </div> </div> <div class="asw-param-field"> <div class="asw-param-title asw-hint-holder" id="slippageTooltipContainer">
+<div class="asw-constraints-body"> <input hidden id="feeInput" max="10" min="0" onchange="updateFeeDisplay()" step="0.1" type="number" value="1.0"/> <div class="asw-param-field"> <div class="asw-param-title asw-hint-holder" id="slippageTooltipContainer">
 📊 Slippage (in %)
 <span class="asw-help-icon" onclick="toggleTooltip(event, 'slippageTooltipContainer')">ℹ</span> <div class="asw-hint-bubble">
 Maximum price movement tolerance during swap. Higher slippage allows faster execution but may result in less favorable rates.
@@ -566,5 +570,5 @@ Type to search, or paste a Solana token mint address
 </div> </div> <div class="token-picker-footer"> <small class="token-picker-disclaimer">
 ⚠️ Token info provided by third parties (Jupiter). Verification indicators are informational only. Always verify the mint address.
 </small> </div> </div>
-</div> <script src="../../swapper/autoswap/autoswap-bundle.js?v=2" defer></script><script src="./autoswap-guide.js?v=3" defer></script><script src="./autoswap-refine.js?v=2" defer></script> </body>
+</div> <script src="../../swapper/autoswap/autoswap-bundle.js?v=2" defer></script><script src="./autoswap-guide.js?v=3" defer></script><script src="./autoswap-refine.js?v=3" defer></script> </body>
 </html>
