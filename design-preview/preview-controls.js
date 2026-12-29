@@ -86,6 +86,7 @@ function init(){
  }
  const reset=document.createElement('button');reset.type='button';reset.textContent='Reset all';reset.addEventListener('click',()=>save(defaults));body.appendChild(reset);
  const nav=document.createElement('p');nav.innerHTML='<a href="/design-preview/">All pages</a> · <a href="/design-preview/coverage.html">Route check</a> · <a href="/admin/#/home">Admin</a> · <a href="/portal/dashboard/">Command Center</a>';
+ nav.querySelectorAll('a').forEach(link => { link.href = window.AquaVaultsDesignMock.path(link.getAttribute('href')); });
  body.appendChild(nav);
  const note=document.createElement('p');note.id='avdp-mock-status';note.textContent='API requests are local mock-only. Unsupported endpoints return 501.';
  body.appendChild(note);

@@ -32,3 +32,12 @@
   #avdp-panel>details[open] {max-height:80dvh !important;overscroll-behavior:contain}
   #avdp-panel select,#avdp-panel input {font-size:16px!important;min-height:44px!important}
 }
+
+/* Keep the mock indicator out of the way of modal close buttons. */
+@media(max-width:600px) {
+  body:has(#docs-sidebar.open) #avdp-panel:has(>details:not([open])) {right:6px!important;pointer-events:none}
+  body.av-editor-open #avdp-panel,body.community-preview-open #avdp-panel {display:none!important}
+}
+@media(max-width:355px) {
+  body:has(#docs-sidebar.open) #avdp-panel {display:none!important}
+}

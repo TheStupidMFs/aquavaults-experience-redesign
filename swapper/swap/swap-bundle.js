@@ -232,7 +232,7 @@ Continue with this token?`);a(r)})}showEmptyState(){if(!this.resultsContainer)re
       <img src="${avAsset(t.logo)}" alt="${t.name}" class="community-selected-logo" />
       <div class="community-selected-info">
         <span class="community-selected-name">${t.name}</span>
-        <a href="/community-affiliates#community-${n}" class="community-selected-link" onclick="event.stopPropagation()">View Details</a>
+        ${t.internalOnly ? `<span class="community-selected-link" data-community="${n}">Test listing</span>` : `<a href="../../community-affiliates/?community=${encodeURIComponent(n)}" class="community-selected-link" onclick="event.stopPropagation()">View Details</a>`}
       </div>
     </div>
   `}function Ft(){const n=document.getElementById("swapBtn");n&&(n.disabled=!1,n.title="")}window.toggleCommunityDropdown=jn;window.selectCommunity=Ve;window.toggleConstraints=function(){document.getElementById("constraintsContainer").classList.toggle("expanded")};(function(){const e="av-tooltip-ux-fix-v2";if(!document.getElementById(e)){const o=document.createElement("style");o.id=e,o.textContent=`

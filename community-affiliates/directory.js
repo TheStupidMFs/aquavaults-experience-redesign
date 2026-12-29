@@ -177,9 +177,7 @@
     });
   }
   function selectCommunity(id) {
-    var c = communities().find(function (x) {
-      return x.id === id;
-    });
+    const c = window.CommunityRegistry?.getAll().find(x => x.id === id && !x.internalOnly);
     if (!c) return;
     selectedId = id;
     var cover = document.getElementById('bpCommunityCover');
@@ -228,24 +226,41 @@
     });
     var panel = document.getElementById('bpCommunityProfile'),
       backdrop = document.getElementById('bpCommunityBackdrop');
+    const opening = !panel.classList.contains('is-open');
     panel.classList.add('is-open');
     panel.setAttribute('aria-hidden', 'false');
     backdrop.classList.add('is-open');
     document.body.classList.add('community-preview-open');
+    if (opening) {
+      panel.scrollTop = 0;
+      const closeButton = document.getElementById('bpCommunityClose');
+      closeButton.focus({preventScroll:true});
+    }
     renderRows();
   }
   function closeCommunity() {
     var panel = document.getElementById('bpCommunityProfile'),
       backdrop = document.getElementById('bpCommunityBackdrop');
+    if (!panel.classList.contains('is-open')) return;
     panel.classList.remove('is-open');
     panel.setAttribute('aria-hidden', 'true');
     backdrop.classList.remove('is-open');
     document.body.classList.remove('community-preview-open');
+    const origin = document.querySelector('#bpCommunityRows .selected') || document.getElementById('bpCommunitySearch');
+    origin.focus({preventScroll:true});
   }
   document.getElementById('bpCommunityClose').addEventListener('click', closeCommunity);
   document.getElementById('bpCommunityBackdrop').addEventListener('click', closeCommunity);
   document.addEventListener('keydown', function (event) {
     if (event.key === 'Escape') closeCommunity();
+    if (event.key !== 'Tab' || !document.body.classList.contains('community-preview-open')) return;
+    const focusable = [...document.querySelectorAll('#bpCommunityProfile :is(a[href],button:enabled)')]
+      .filter(element => element.offsetWidth);
+    const first = focusable[0], last = focusable[focusable.length - 1];
+    if (document.activeElement === (event.shiftKey ? first : last)) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    }
   });
   document.getElementById('bpCommunitySearch').addEventListener('input', resetPages);
   filter.addEventListener('change', resetPages);

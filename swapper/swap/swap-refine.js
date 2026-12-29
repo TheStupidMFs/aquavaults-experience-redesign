@@ -19,11 +19,17 @@
       var name = selected.querySelector('.community-selected-name')?.textContent.trim();
       var image = selected.querySelector('.community-selected-logo');
       if (!name || !details) return;
-      var id = details.hash.replace(/^#community-/, '') || new URL(details.href).searchParams.get('community');
+      var id = details.dataset.community || details.hash?.replace(/^#community-/, '') ||
+        (details.href && new URL(details.href).searchParams.get('community'));
       if (!window.CommunityRegistry?.has(id)) return;
       var url = new URL('../../community-affiliates/', location.href);
-      url.searchParams.set('community', id);
-      details.href = profile.href = url.href;
+      var internal = !!window.CommunityRegistry.get(id)?.internalOnly;
+      if (!internal) {
+        url.searchParams.set('community', id);
+        details.href = url.href;
+      }
+      profile.href = url.href;
+      profile.textContent = internal ? 'Browse communities →' : 'View community →';
       if (image) logo.src = image.src;
       logo.alt = name;
       document.getElementById('swapSupportName').textContent = name;

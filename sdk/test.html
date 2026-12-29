@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <!-- AquaVaults DESIGN ONLY: synthetic mock APIs, no real wallet -->
-<script src="/design-preview/mock-runtime.js"></script>
-<script src="/design-preview/mock-extension.js"></script>
-<link rel="stylesheet" href="/design-preview/preview-controls.css">
-<script src="/design-preview/preview-controls.js" defer></script>
+<script src="../design-preview/mock-runtime.js"></script>
+<script src="../design-preview/mock-extension.js"></script>
+<link rel="stylesheet" href="../design-preview/preview-controls.css">
+<script src="../design-preview/preview-controls.js" defer></script>
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -27,7 +27,8 @@
 
 <h1>AquaVaults SDK — Complete Verification</h1>
 
-<h2>Live SDK Widget</h2>
+<h2>SDK preview widget</h2>
+<p>Network requests are limited in this preview. Use the checks below to verify the widget without a wallet.</p>
 <div class="demo-area" id="demo"></div>
 
 <div class="hidden-test" id="test1"></div>
@@ -36,9 +37,11 @@
 <h2>Test Results</h2>
 <div id="log"></div>
 
-<script src="dist/aquavaults-sdk.js"></script>
+<script src="../swapper/community-registry.js"></script>
+<script src="aquavaults-sdk.js"></script>
 <script>
 const log = document.getElementById('log');
+const previewBase = new URL('../', location.href).href.slice(0, -1);
 let passed = 0, failed = 0;
 
 function assert(label, fn) {
@@ -64,13 +67,13 @@ assert('version 1.0.0', () => { if (AquaVaultsSDK.version !== '1.0.0') throw new
 assertThrows('missing apiBase', () => AquaVaultsSDK.mount('#test1', {}), 'apiBase is required');
 assertThrows('javascript: blocked', () => AquaVaultsSDK.mount('#test1', { apiBase: 'javascript:x' }), 'forbidden');
 assertThrows('http non-localhost blocked', () => AquaVaultsSDK.mount('#test1', { apiBase: 'http://evil.com' }), 'https');
-assertThrows('bad community', () => AquaVaultsSDK.mount('#test1', { apiBase: 'https://aquavaults.com', community: 'fake' }), 'unknown');
-assertThrows('fee > 10', () => AquaVaultsSDK.mount('#test1', { apiBase: 'https://aquavaults.com', settings: { fee: { default: 15 } } }), 'fee.default');
-assertThrows('bad container', () => AquaVaultsSDK.mount('#nope', { apiBase: 'https://aquavaults.com' }), 'no element');
+assertThrows('bad community', () => AquaVaultsSDK.mount('#test1', { apiBase: previewBase, community: 'fake' }), 'unknown');
+assertThrows('fee > 10', () => AquaVaultsSDK.mount('#test1', { apiBase: previewBase, settings: { fee: { default: 15 } } }), 'fee.default');
+assertThrows('bad container', () => AquaVaultsSDK.mount('#nope', { apiBase: previewBase }), 'no element');
 
 let readyFired = false;
 const inst1 = AquaVaultsSDK.mount('#test1', {
-  apiBase: 'https://aquavaults.com', community: 'demplar', lockCommunity: true,
+  apiBase: previewBase, community: 'demplar', lockCommunity: true,
   settings: { fee: { default: 1.5 }, slippage: { default: 2.0 } },
   onReady: () => { readyFired = true; },
 });
@@ -78,9 +81,9 @@ assert('mount returns object', () => { if (!inst1) throw new Error('null'); });
 assert('has destroy', () => { if (typeof inst1.destroy !== 'function') throw new Error('no'); });
 assert('config correct', () => { const c = inst1.getConfig(); if (c.community !== 'demplar') throw new Error(c.community); });
 assert('dom scoped', () => { if (!document.getElementById('test1').classList.contains('av-sdk-root')) throw new Error('no class'); });
-assertThrows('double mount blocked', () => AquaVaultsSDK.mount('#test1', { apiBase: 'https://aquavaults.com' }), 'already');
+assertThrows('double mount blocked', () => AquaVaultsSDK.mount('#test1', { apiBase: previewBase }), 'already');
 
-const inst2 = AquaVaultsSDK.mount('#test2', { apiBase: 'https://aquavaults.com', community: 'pond0x' });
+const inst2 = AquaVaultsSDK.mount('#test2', { apiBase: previewBase, community: 'pond0x' });
 assert('multi-instance IDs differ', () => {
   const a = document.getElementById('test1').getAttribute('data-av-instance');
   const b = document.getElementById('test2').getAttribute('data-av-instance');
@@ -88,7 +91,7 @@ assert('multi-instance IDs differ', () => {
 });
 inst2.destroy();
 assert('destroy cleans DOM', () => { if (document.getElementById('test2').innerHTML !== '') throw new Error('not empty'); });
-assert('re-mount after destroy', () => { const x = AquaVaultsSDK.mount('#test2', { apiBase: 'https://aquavaults.com' }); x.destroy(); });
+assert('re-mount after destroy', () => { const x = AquaVaultsSDK.mount('#test2', { apiBase: previewBase }); x.destroy(); });
 
 // ═══ PHASE 2: Engine + Registries ═══
 log.innerHTML += `\n<span class="info">═══ PHASE 2: Engine + Registries ═══</span>\n`;
@@ -99,12 +102,17 @@ await new Promise(resolve => {
 });
 
 assert('shared ready', () => { if (!inst1.shared.isReady) throw new Error('not ready'); });
-assert('3 communities', () => { if (inst1.shared.communityRegistry.getAll().length !== 3) throw new Error('count'); });
+assert('SDK matches the public community registry', () => {
+  const expected = window.CommunityRegistry.getAll().filter(c => !c.internalOnly).map(c => c.id).sort();
+  const actual = inst1.shared.communityRegistry.getAll().map(c => c.id).sort();
+  if (!expected.length || actual.some((id, i) => id !== expected[i]) || actual.length !== expected.length)
+    throw new Error('Expected ' + expected.join(', ') + ' and got ' + actual.join(', '));
+});
 assert('7 presets', () => { if (inst1.shared.tokenRegistry.getPresets().length !== 7) throw new Error('count'); });
 assert('SOL decimals 9', () => { if (inst1.shared.tokenRegistry.getDecimals('So11111111111111111111111111111111111111112') !== 9) throw new Error('no'); });
 assert('demplar SOL vault', () => { if (!inst1.shared.communityRegistry.hasTokenVault('demplar', 'So11111111111111111111111111111111111111112')) throw new Error('no'); });
 assert('pond0x no SOL vault', () => { if (inst1.shared.communityRegistry.hasTokenVault('pond0x', 'So11111111111111111111111111111111111111112')) throw new Error('yes'); });
-assert('logo uses apiBase', () => { if (!inst1.shared.communityRegistry.get('aquavaults').logo.startsWith('https://aquavaults.com/')) throw new Error('bad'); });
+assert('logo uses apiBase', () => { if (!inst1.shared.communityRegistry.get('aquavaults').logo.startsWith(previewBase + '/')) throw new Error('bad'); });
 assert('swapEngine exists', () => { if (!inst1.swapEngine) throw new Error('null'); });
 assert('onReady fired', () => { if (!readyFired) throw new Error('no'); });
 
@@ -214,7 +222,7 @@ assert('wallet select hidden by default', () => {
 // ═══ VISUAL DEMO ═══
 log.innerHTML += `\n<span class="info">═══ VISUAL DEMO ═══</span>\n`;
 const demoInst = AquaVaultsSDK.mount('#demo', {
-  apiBase: 'https://aquavaults.com',
+  apiBase: previewBase,
   community: 'aquavaults',
   settings: { fee: { default: 1.0 }, slippage: { default: 1.0 } },
 });
@@ -246,9 +254,6 @@ assert('destroy clears engine', () => { if (inst1.swapEngine !== null) throw new
 log.innerHTML += `\n<span class="info">════════════════════════════════════</span>\n`;
 log.innerHTML += `<span class="${failed === 0 ? 'pass' : 'fail'}">Results: ${passed} passed, ${failed} failed</span>\n`;
 
-for (let i = localStorage.length - 1; i >= 0; i--) {
-  const k = localStorage.key(i); if (k && k.startsWith('av:')) localStorage.removeItem(k);
-}
 
 }
 runTests().catch(e => { log.innerHTML += `\n<span class="fail">FATAL: ${e.message}\n${e.stack||''}</span>\n`; });

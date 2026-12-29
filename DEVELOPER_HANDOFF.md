@@ -1,5 +1,7 @@
 # AquaVaults Experience Redesign: Developer Handoff
 
+[December 29 mobile and desktop audit](FINAL_AUDIT.md) · [Preview route check](https://thestupidmfs.github.io/aquavaults-experience-redesign/design-preview/coverage.html)
+
 ## Scope and safety
 This GitHub Pages repository is a **design preview**, not a production-ready swap application. The `design-preview/mock-runtime.js` and `mock-extension.js` supply synthetic wallet/API data. Never deploy these mock scripts to production. Do not infer real balances, eligibility, payments or rewards from preview data.
 
@@ -59,15 +61,16 @@ Source files:
 - `account/profile-editor.css`: isolated styling
 - `account/index.html`: editor markup and click targets
 
-## Remaining interaction inventory (not yet QA-certified)
+## Production integration checks
+
 | Area | Interaction | Status / required verification |
 | --- | --- | --- |
-| Global header | All nav items, dropdowns, wallet control | Verify route targets, keyboard, responsive behavior |
-| Home | Explore Communities, Start Swap, community tiles | Verify real route targets |
+| Global header | All nav items, dropdowns, wallet control | Verify the production host routes and authenticated wallet state |
+| Home | Explore Communities, Start Swap, community tiles | Confirm the production spotlight ID and live ranking feed |
 | Communities | Search, filter, row selection, favorite, Support, Visit Project | Preview interaction exists; verify links and favorite backend |
 | Swap | Community dropdown, fee, slippage, priority, token selection, swap | Backend-dependent for live transactions; **never** test with real funds in preview |
 | Account | Profile editor | Frontend-ready; persistence backend-dependent |
-| Account | Share and Activity | Backend-dependent, currently placeholders |
+| Account | Share and Activity | Share is disabled. Activity uses preview records until the production adapter is connected. |
 | Account | Identity, favorites, Connector, Rewards/Co-Op data | Backend-dependent; verify existing hooks and session handling |
 | Rewards | Play, Leaderboard, Details, objectives, loyalty selection | Verify tabs; actual eligibility/points backend-dependent |
 | Co-Op | Retired | Keep the public tool closed. Preserve account history. |

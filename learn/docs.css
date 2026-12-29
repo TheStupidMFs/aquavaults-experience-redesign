@@ -1388,3 +1388,9 @@ body.docs-obsidian-active .docs-cta-grid > .docs-cta-card {
 }
 body.docs-obsidian-active .docs-cta-card > .docs-cta-action {margin-top:auto;padding-top:12px}
 body.docs-obsidian-active .docs-content pre {max-width:100%;box-sizing:border-box;overflow-x:auto}
+
+/* Keep the article drawer and its dismissal controls above the sticky site header. */
+#docs-sidebar-backdrop {z-index:12000}
+#docs-sidebar {z-index:12001}
+.docs-sidebar-close button {min-width:44px;min-height:44px;color:#bbe5ee}
+.docs-sidebar-close {padding-top:max(.5rem, env(safe-area-inset-top))}

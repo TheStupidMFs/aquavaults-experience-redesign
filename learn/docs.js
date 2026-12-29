@@ -49,12 +49,12 @@
   function setActiveSidebarLink() {
     var path = window.location.pathname
       .replace(/^\/aquavaults-experience-redesign(?=\/|$)/, '')
-      .replace(/\/$/, '');
+      .replace(/\/$/, '').replace(/\.html$/, '');
     var links = document.querySelectorAll('.docs-sidebar-link');
     links.forEach(function (link) {
       var href = (link.pathname || link.getAttribute('href') || '')
         .replace(/^\/aquavaults-experience-redesign(?=\/|$)/, '')
-        .replace(/\/$/, '');
+        .replace(/\/$/, '').replace(/\.html$/, '');
       // Exact match, or landing-page root match
       if (href === path || (href === '/learn' && path === '/learn')) {
         link.classList.add('active');
@@ -138,6 +138,19 @@
     if (!sidebar) return;
 
     var openMode = null;
+    var restoreFocus = null;
+    sidebar.inert = true;
+    document.addEventListener('keydown', function (event) {
+      if (!openMode) return;
+      if (event.key === 'Escape') { closeSidebar(); return; }
+      if (openMode !== 'click' || event.key !== 'Tab') return;
+      var items = Array.from(sidebar.querySelectorAll('button:enabled, a[href]')).filter(el => el.offsetWidth);
+      var first = items[0], last = items[items.length - 1];
+      if (first && document.activeElement === (event.shiftKey ? first : last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      }
+    });
 
     // Backdrop
     var backdrop = document.createElement('div');
@@ -197,17 +210,23 @@
     });
 
     function openSidebar(mode) {
+      if (mode === 'click' && openMode !== 'click') restoreFocus = document.activeElement;
+      sidebar.inert = false;
       openMode = mode;
       sidebar.classList.add('open');
       if (mode === 'hover') {
         backdrop.classList.remove('open');
       } else {
         backdrop.classList.add('open');
+        closeBar.querySelector('button').focus({preventScroll:true});
         document.body.style.overflow = 'hidden';
       }
     }
 
     function closeSidebar() {
+      sidebar.inert = true;
+      if (restoreFocus) restoreFocus.focus({preventScroll:true});
+      restoreFocus = null;
       openMode = null;
       sidebar.classList.remove('open');
       backdrop.classList.remove('open');

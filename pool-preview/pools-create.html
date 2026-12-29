@@ -2,16 +2,16 @@
 <html lang="en">
 <head>
 <!-- AquaVaults DESIGN ONLY: synthetic mock APIs, no real wallet -->
-<script src="/design-preview/mock-runtime.js"></script>
-<script src="/design-preview/mock-extension.js"></script>
-<link rel="stylesheet" href="/design-preview/preview-controls.css">
-<script src="/design-preview/preview-controls.js" defer></script>
+<script src="../design-preview/mock-runtime.js"></script>
+<script src="../design-preview/mock-extension.js"></script>
+<link rel="stylesheet" href="../design-preview/preview-controls.css">
+<script src="../design-preview/preview-controls.js" defer></script>
 
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>AquaVaults — Create Pool Preview</title>
-  <link rel="icon" type="image/png" href="/assets/logo.png" />
-  <link rel="apple-touch-icon" href="/assets/logo.png" />
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <link rel="apple-touch-icon" href="../assets/logo.png" />
   <meta property="og:image" content="/assets/logo.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -248,6 +248,15 @@ footer { position: relative; z-index: 1; border-top: 1px solid var(--border); pa
 @keyframes spin { to { transform: rotate(360deg); } }
 
 @media (max-width: 768px) { .nav-links { display: none; } .nav-hamburger { display: flex; } .review-grid { grid-template-columns: 1fr; } .radio-group { flex-direction: column; } }
+@media (max-width:540px) {
+  nav {padding-inline:12px}
+  .nav-inner {gap:6px}
+  .nav-inner .nav-badge {display:none}
+  .nav-inner .nav-back {padding:7px 8px;font-size:11px}
+  .nav-inner .nav-logo {gap:5px}
+  .nav-inner .nav-logo-name {font-size:14px}
+  .nav-hamburger {min-width:38px;min-height:40px}
+}
 </style>
 </head>
 <body>
@@ -258,11 +267,11 @@ footer { position: relative; z-index: 1; border-top: 1px solid var(--border); pa
 
 <nav>
   <div class="nav-inner">
-    <a href="/" class="nav-back">
+    <a href="../" class="nav-back">
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
       AquaVaults.com
     </a>
-    <a href="/preview" class="nav-logo">
+    <a href="pools-landing.html" class="nav-logo">
       <img src="../assets/logo-transparent.png" alt="AquaVaults" style="width:30px;height:30px;object-fit:contain;border-radius:6px;" />
       <span class="nav-logo-name">AquaVaults</span>
     </a>
@@ -270,12 +279,12 @@ footer { position: relative; z-index: 1; border-top: 1px solid var(--border); pa
       <li class="nav-dropdown">
         <a href="#" class="nav-dropdown-toggle">Preview Pages <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></a>
         <ul class="nav-dropdown-menu">
-          <li><a href="/preview">Landing / Docs</a></li>
+          <li><a href="pools-landing.html">Landing / Docs</a></li>
           <div class="nav-dropdown-divider"></div>
-          <li><a href="/preview/browse">Browse Pools</a></li>
-          <li><a href="/preview/details">Pool Detail</a></li>
-          <li><a href="/preview/create" class="active">Create Pool</a></li>
-          <li><a href="/preview/dashboard">Dashboard</a></li>
+          <li><a href="pools-index.html">Browse Pools</a></li>
+          <li><a href="pools-detail.html">Pool Detail</a></li>
+          <li><a href="pools-create.html" class="active">Create Pool</a></li>
+          <li><a href="pools-dashboard.html">Dashboard</a></li>
         </ul>
       </li>
     </ul>
@@ -289,7 +298,7 @@ footer { position: relative; z-index: 1; border-top: 1px solid var(--border); pa
 <div class="mobile-overlay" id="mobileOverlay" onclick="closeMobileNav()"></div>
 <div class="mobile-drawer" id="mobileDrawer">
   <div class="mobile-drawer-head">
-    <a href="/" class="mobile-nav-link" style="padding:6px 8px;display:inline-flex;align-items:center;gap:6px;font-size:0.8rem;color:var(--text-dim);">
+    <a href="../" class="mobile-nav-link" style="padding:6px 8px;display:inline-flex;align-items:center;gap:6px;font-size:0.8rem;color:var(--text-dim);">
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
       AquaVaults.com
     </a>
@@ -297,19 +306,19 @@ footer { position: relative; z-index: 1; border-top: 1px solid var(--border); pa
   </div>
   <div class="mobile-nav-section">
     <div class="mobile-nav-label">Docs</div>
-    <a href="/preview#overview" class="mobile-nav-link">Overview</a>
-    <a href="/preview#how-it-works" class="mobile-nav-link">How It Works</a>
-    <a href="/preview#scenarios" class="mobile-nav-link">Scenarios</a>
-    <a href="/preview#architecture" class="mobile-nav-link">Architecture</a>
+    <a href="pools-landing.html#overview" class="mobile-nav-link">Overview</a>
+    <a href="pools-landing.html#how-it-works" class="mobile-nav-link">How It Works</a>
+    <a href="pools-landing.html#scenarios" class="mobile-nav-link">Scenarios</a>
+    <a href="pools-landing.html#architecture" class="mobile-nav-link">Architecture</a>
   </div>
   <div class="mobile-nav-divider"></div>
   <div class="mobile-nav-section">
     <div class="mobile-nav-label">Preview Pages</div>
-    <a href="/preview" class="mobile-nav-link">Landing / Docs</a>
-    <a href="/preview/browse" class="mobile-nav-link">Browse Pools</a>
-    <a href="/preview/details" class="mobile-nav-link">Pool Detail</a>
-    <a href="/preview/create" class="mobile-nav-link active">Create Pool</a>
-    <a href="/preview/dashboard" class="mobile-nav-link">Dashboard</a>
+    <a href="pools-landing.html" class="mobile-nav-link">Landing / Docs</a>
+    <a href="pools-index.html" class="mobile-nav-link">Browse Pools</a>
+    <a href="pools-detail.html" class="mobile-nav-link">Pool Detail</a>
+    <a href="pools-create.html" class="mobile-nav-link active">Create Pool</a>
+    <a href="pools-dashboard.html" class="mobile-nav-link">Dashboard</a>
   </div>
 </div>
 
@@ -323,7 +332,7 @@ footer { position: relative; z-index: 1; border-top: 1px solid var(--border); pa
       <div class="create-layout">
         <div class="page-header-wrap">
           <div class="back-wrap">
-            <a href="/preview/browse" class="btn btn-ghost">
+            <a href="pools-index.html" class="btn btn-ghost">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
               Back to Pools
             </a>

@@ -14,7 +14,7 @@ body{background:#020710 radial-gradient(circle at 50% 0,rgba(25,91,170,.12),tran
 .hero-shell{min-height:720px;grid-template-columns:minmax(0,1fr) minmax(330px,.48fr);padding:86px 70px;border-color:rgba(67,205,255,.24);background:#030b15;isolation:isolate;box-shadow:0 32px 110px rgba(0,0,0,.55),0 0 70px rgba(16,128,205,.08),inset 0 1px rgba(255,255,255,.05)}
 .hero-shell:before{content:"";position:absolute;inset:0;z-index:-3;background:linear-gradient(90deg,rgba(2,7,15,.97) 0%,rgba(2,7,15,.84) 35%,rgba(2,7,15,.26) 64%,rgba(2,7,15,.08) 100%)}
 .hero-shell:after{width:620px;height:620px;right:-70px;top:-80px;background:radial-gradient(circle,rgba(40,108,255,.20),rgba(66,28,154,.10) 42%,transparent 70%);z-index:-1}
-.hero-art{position:absolute;z-index:-2;inset:0;background:url('/assets/redesign/home-hero.png') right center/cover no-repeat;filter:saturate(1.12) contrast(1.04)}
+.hero-art{position:absolute;z-index:-2;inset:0;background:url('./assets/redesign/home-hero.png') right center/cover no-repeat;filter:saturate(1.12) contrast(1.04)}
 .hero-watermark{z-index:-1;opacity:.32;background-size:56px 56px;mask-image:linear-gradient(to right,#000,transparent 72%)}
 .hero-copy-block{max-width:720px}
 .eyebrow{color:#62e8ff;text-shadow:0 0 22px rgba(49,213,255,.25)}
@@ -34,7 +34,7 @@ h1 strong{background:linear-gradient(90deg,#66efff,#72bfff 52%,#a580ff);-webkit-
 .journey-card:hover{border-color:rgba(79,222,255,.48);background:linear-gradient(145deg,rgba(7,37,60,.95),rgba(8,11,33,.96));box-shadow:0 20px 55px rgba(0,0,0,.30),0 0 34px rgba(40,173,245,.08)}
 .card-icon{border-color:rgba(78,210,255,.28);background:linear-gradient(145deg,rgba(41,202,235,.10),rgba(92,74,255,.08));color:#67eaff}
 .support-explainer{position:relative;overflow:hidden;border-color:rgba(73,193,241,.22);background:linear-gradient(100deg,rgba(3,14,29,.95),rgba(6,12,33,.91));box-shadow:0 28px 80px rgba(0,0,0,.30)}
-.support-explainer:after{content:"";position:absolute;z-index:0;inset:0;background:linear-gradient(90deg,rgba(3,11,24,.98) 0%,rgba(3,11,24,.90) 45%,rgba(3,11,24,.42) 100%),url('/assets/redesign/community-environment.png') right center/cover no-repeat;opacity:.38}
+.support-explainer:after{content:"";position:absolute;z-index:0;inset:0;background:linear-gradient(90deg,rgba(3,11,24,.98) 0%,rgba(3,11,24,.90) 45%,rgba(3,11,24,.42) 100%),url('./assets/redesign/community-environment.png') right center/cover no-repeat;opacity:.38}
 .support-copy,.flow-card{position:relative;z-index:1}
 .flow-card{border:1px solid rgba(81,197,244,.17);border-radius:14px;background:rgba(3,13,29,.62);backdrop-filter:blur(12px);padding:24px 28px}
 .ecosystem-grid{gap:14px}

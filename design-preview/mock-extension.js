@@ -28,7 +28,7 @@ function communityConnect(){
   const s=scenario();const has=['linked','listing_approved','listing_pending'].includes(s.connector);
   const verified=s.connector==='listing_approved';
   return {ok:true,communityId:'design-demo',code:'design-demo',
-    link:location.origin+'/connect?code=design-demo',treasuryWallet:demoWallet,
+    link:location.origin+window.AquaVaultsDesignMock.path('/connect/?code=design-demo'),treasuryWallet:demoWallet,
     totalApplications:has?4:0,pendingApplications:has?1:0,approvedApplications:has?3:0,
     verifiedConnections:verified?2:0,
     recent:has?[{applicationId:'preview-001',communityId:verified?'example-one':null,
@@ -56,7 +56,7 @@ function rewardsMe(){
  const p=points(),q=p>=300;const completed=p>=250;
  const names=['Two Communities','AquaVaults Swap','Four Communities','Full Daily Co-Op','Eight Communities','AquaVaults $25 Day','Every Roster Community','Community LP Claim'];
  const daily=[task('daily_qualifying_swaps','Qualifying Swaps',7,p?7:0),task('daily_community_pair','Community Pair',2,p?2:0),
-  task('daily_loyalty_community','Loyalty Community',1,p?1:0),task('daily_coop_participation','Co-Op Participation',2,p?2:0),
+  task('daily_loyalty_community','Loyalty Community',1,p?1:0),task('daily_coop_participation','Co-Op Participation (retired)',2,p?2:0),
   task('daily_secure_session_close','Secure Session Close',1,p?1:0)];
  const bonus=[task('cycle_aquavaults_support','AquaVaults Support',8,p>60?3:0),
   task('cycle_active_participation','Active Participation',16,p>100?8:0),
@@ -82,7 +82,7 @@ function rewardsMe(){
 function rewardsPolicy(){
  const r=roster;const tasks=[
   ['daily_qualifying_swaps','Qualifying Swaps','daily',7],['daily_community_pair','Community Pair','daily',2],
-  ['daily_loyalty_community','Loyalty Community','daily',1],['daily_coop_participation','Co-Op Participation','daily',2],
+  ['daily_loyalty_community','Loyalty Community','daily',1],['daily_coop_participation','Co-Op Participation (retired)','daily',2],
   ['daily_secure_session_close','Secure Session Close','daily',1],['cycle_aquavaults_support','AquaVaults Support','cycle_bonus',8],
   ['cycle_active_participation','Active Participation','cycle_bonus',16],['cycle_loyalty_streak','Loyalty Streak','cycle_bonus',12],
   ['cycle_product_explorer','Product Explorer','cycle_bonus',5],
@@ -499,6 +499,9 @@ function repairLpCapability(){return {ok:true,ready:false,actions:{create_positi
   add_liquidity:{allowed:false},remove_liquidity:{allowed:false}},reason:'DESIGN_ONLY_NO_TRANSACTIONS'};}
 
 const repairReadFixtures={
+ '/api/dashboard/connector-disassociation':requireFounder(()=>({ok:true,available:false})),
+ '/api/program/routing-manifest':()=>({routing_enabled:false,shares:{},previewOnly:true}),
+ '/api/jupiter/trigger/v1/getTriggerOrders':()=>({orders:[],hasMoreData:false,previewOnly:true}),
  '/api/lp/community-pools':req=>repairLpCommunityPools(req),
  '/api/lp/search':req=>repairLpSearch(req),
  // Read-only LP fixtures for the demo wallet. Signing and transfers stay disabled.
@@ -580,6 +583,8 @@ const repairReadFixtures={
  '/api/dashboard/lp/dfs-claims':requireFounder(()=>({ok:true,claims:[],rows:[],items:[]}))
 };
 Object.assign(GET,repairReadFixtures);
+// The design preview discards telemetry locally.
+WRITES['POST /api/observe']=()=>({ok:true,previewOnly:true});
 // Narrow prefix handling; the existing parent stub still refuses any unreviewed request.
 PREFIX.unshift(
  ['/api/dashboard/giveaways/',requireFounder(req=>repairHolderGeneric(req))],
@@ -644,7 +649,7 @@ GET['/api/dashboard/wheel/drawings']=requireFounder(req=>{
 GET['/api/dashboard/community-connect']=requireFounder(()=>{
  if(scenario().community_connector==='hidden')return {ok:true,communityId:'preview-hidden-panel'};
  return {...communityConnect(),communityId:stage4CommunityId(),code:stage4CommunityId(),
-  link:location.origin+'/apply?connector='+encodeURIComponent(stage4CommunityId())};
+  link:location.origin+window.AquaVaultsDesignMock.path('/apply/?connector=')+encodeURIComponent(stage4CommunityId())};
 });
 // Match the completed Token job to an existing retained result, independently of tab initialization order.
 const stage4PriorGiveaways=PREFIX.find(row=>row[0]==='/api/dashboard/giveaways/');
@@ -948,6 +953,9 @@ const misses=new Map();
 function lookup(request,opts){
   const url=new URL(request instanceof Request?request.url:String(request),location.href);
   if(url.origin!==location.origin) return null; // phase-one mock rejects external fetch
+  // The embedded SDK resolves both images and API calls against the mounted preview.
+  const mount = window.AquaVaultsDesignMock.path('');
+  if (mount && url.pathname.startsWith(mount + '/api/')) url.pathname = url.pathname.slice(mount.length);
   const path=url.pathname.replace(/\/$/,'')||'/';
   if(path!=='/api'&&!path.startsWith('/api/'))return null;
   const method=String(opts?.method||(request instanceof Request?request.method:'GET')).toUpperCase();

@@ -28,3 +28,19 @@
   text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;
 }
 .community-blueprint-v2 .community-cell-identity small {display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+
+/* Keep the dialog out of the results grid at every width. */
+#bpCommunityProfile {
+  position:fixed!important;overscroll-behavior:contain;
+  max-height:min(88vh,88dvh)!important;background:#071016!important;
+}
+.community-preview-open {overflow:hidden}
+#bpCommunityProfile:focus-visible {outline:2px solid #55def2}
+@media(max-width:650px) {
+  #bpCommunityProfile {max-height:min(92vh,92dvh)!important;padding-bottom:env(safe-area-inset-bottom)}
+}
+
+/* The close button must be immediately focusable, even during the opening fade. */
+#bpCommunityProfile.is-open {transition-property:opacity,transform!important}
+body.community-preview-open .community-workspace {z-index:12000}
+body.community-preview-open #header-container {visibility:hidden}

@@ -2,16 +2,16 @@
 <html lang="en">
 <head>
 <!-- AquaVaults DESIGN ONLY: synthetic mock APIs, no real wallet -->
-<script src="/design-preview/mock-runtime.js"></script>
-<script src="/design-preview/mock-extension.js"></script>
-<link rel="stylesheet" href="/design-preview/preview-controls.css">
-<script src="/design-preview/preview-controls.js" defer></script>
+<script src="../design-preview/mock-runtime.js"></script>
+<script src="../design-preview/mock-extension.js"></script>
+<link rel="stylesheet" href="../design-preview/preview-controls.css">
+<script src="../design-preview/preview-controls.js" defer></script>
 
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>AquaVaults — Dashboard Preview</title>
-  <link rel="icon" type="image/png" href="/assets/logo.png" />
-  <link rel="apple-touch-icon" href="/assets/logo.png" />
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <link rel="apple-touch-icon" href="../assets/logo.png" />
   <meta property="og:image" content="/assets/logo.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -266,6 +266,15 @@ footer { position: relative; z-index: 1; border-top: 1px solid var(--border); pa
 
 @media (max-width: 1024px) { .cards-grid { grid-template-columns: repeat(2, 1fr); } .stats-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 768px) { .cards-grid { grid-template-columns: 1fr; } .stats-grid { grid-template-columns: 1fr 1fr; } .welcome-top { flex-direction: column; } .nav-links { display: none; } .nav-hamburger { display: flex; } .tabs-bar { width: 100%; } .tab-btn { flex: 1; text-align: center; } }
+@media (max-width:540px) {
+  nav {padding-inline:12px}
+  .nav-inner {gap:6px}
+  .nav-inner .nav-badge {display:none}
+  .nav-inner .nav-back {padding:7px 8px;font-size:11px}
+  .nav-inner .nav-logo {gap:5px}
+  .nav-inner .nav-logo-name {font-size:14px}
+  .nav-hamburger {min-width:38px;min-height:40px}
+}
 </style>
 </head>
 <body>
@@ -276,11 +285,11 @@ footer { position: relative; z-index: 1; border-top: 1px solid var(--border); pa
 
 <nav>
   <div class="nav-inner">
-    <a href="/" class="nav-back">
+    <a href="../" class="nav-back">
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
       AquaVaults.com
     </a>
-    <a href="/preview" class="nav-logo">
+    <a href="pools-landing.html" class="nav-logo">
       <img src="../assets/logo-transparent.png" alt="AquaVaults" style="width:30px;height:30px;object-fit:contain;border-radius:6px;" />
       <span class="nav-logo-name">AquaVaults</span>
     </a>
@@ -288,12 +297,12 @@ footer { position: relative; z-index: 1; border-top: 1px solid var(--border); pa
       <li class="nav-dropdown">
         <a href="#" class="nav-dropdown-toggle">Preview Pages <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></a>
         <ul class="nav-dropdown-menu">
-          <li><a href="/preview">Landing / Docs</a></li>
+          <li><a href="pools-landing.html">Landing / Docs</a></li>
           <div class="nav-dropdown-divider"></div>
-          <li><a href="/preview/browse">Browse Pools</a></li>
-          <li><a href="/preview/details">Pool Detail</a></li>
-          <li><a href="/preview/create">Create Pool</a></li>
-          <li><a href="/preview/dashboard" class="active">Dashboard</a></li>
+          <li><a href="pools-index.html">Browse Pools</a></li>
+          <li><a href="pools-detail.html">Pool Detail</a></li>
+          <li><a href="pools-create.html">Create Pool</a></li>
+          <li><a href="pools-dashboard.html" class="active">Dashboard</a></li>
         </ul>
       </li>
     </ul>
@@ -307,7 +316,7 @@ footer { position: relative; z-index: 1; border-top: 1px solid var(--border); pa
 <div class="mobile-overlay" id="mobileOverlay" onclick="closeMobileNav()"></div>
 <div class="mobile-drawer" id="mobileDrawer">
   <div class="mobile-drawer-head">
-    <a href="/" class="mobile-nav-link" style="padding:6px 8px;display:inline-flex;align-items:center;gap:6px;font-size:0.8rem;color:var(--text-dim);">
+    <a href="../" class="mobile-nav-link" style="padding:6px 8px;display:inline-flex;align-items:center;gap:6px;font-size:0.8rem;color:var(--text-dim);">
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
       AquaVaults.com
     </a>
@@ -315,19 +324,19 @@ footer { position: relative; z-index: 1; border-top: 1px solid var(--border); pa
   </div>
   <div class="mobile-nav-section">
     <div class="mobile-nav-label">Docs</div>
-    <a href="/preview#overview" class="mobile-nav-link">Overview</a>
-    <a href="/preview#how-it-works" class="mobile-nav-link">How It Works</a>
-    <a href="/preview#scenarios" class="mobile-nav-link">Scenarios</a>
-    <a href="/preview#architecture" class="mobile-nav-link">Architecture</a>
+    <a href="pools-landing.html#overview" class="mobile-nav-link">Overview</a>
+    <a href="pools-landing.html#how-it-works" class="mobile-nav-link">How It Works</a>
+    <a href="pools-landing.html#scenarios" class="mobile-nav-link">Scenarios</a>
+    <a href="pools-landing.html#architecture" class="mobile-nav-link">Architecture</a>
   </div>
   <div class="mobile-nav-divider"></div>
   <div class="mobile-nav-section">
     <div class="mobile-nav-label">Preview Pages</div>
-    <a href="/preview" class="mobile-nav-link">Landing / Docs</a>
-    <a href="/preview/browse" class="mobile-nav-link">Browse Pools</a>
-    <a href="/preview/details" class="mobile-nav-link">Pool Detail</a>
-    <a href="/preview/create" class="mobile-nav-link">Create Pool</a>
-    <a href="/preview/dashboard" class="mobile-nav-link active">Dashboard</a>
+    <a href="pools-landing.html" class="mobile-nav-link">Landing / Docs</a>
+    <a href="pools-index.html" class="mobile-nav-link">Browse Pools</a>
+    <a href="pools-detail.html" class="mobile-nav-link">Pool Detail</a>
+    <a href="pools-create.html" class="mobile-nav-link">Create Pool</a>
+    <a href="pools-dashboard.html" class="mobile-nav-link active">Dashboard</a>
   </div>
 </div>
 
@@ -350,11 +359,11 @@ footer { position: relative; z-index: 1; border-top: 1px solid var(--border); pa
           </div>
         </div>
         <div style="display:flex;gap:10px">
-          <a href="/preview/create" class="btn btn-primary">
+          <a href="pools-create.html" class="btn btn-primary">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
             Create Pool
           </a>
-          <a href="/preview/browse" class="btn btn-outline">Browse Pools</a>
+          <a href="pools-index.html" class="btn btn-outline">Browse Pools</a>
         </div>
       </div>
 
@@ -452,13 +461,13 @@ var EXPIRED = [
 function fmt(n) { return n >= 1000 ? (n/1000).toFixed(1)+'T' : n+'B'; }
 
 function renderActiveCards() {
-  if (!ACTIVE.length) return '<div class="empty-state"><div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></div><div class="empty-title">No Active Pools</div><div class="empty-desc">You haven\'t contributed to any active pools yet.</div><a href="/preview/browse" class="btn btn-primary">Browse Pools</a></div>';
+  if (!ACTIVE.length) return '<div class="empty-state"><div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></div><div class="empty-title">No Active Pools</div><div class="empty-desc">You haven\'t contributed to any active pools yet.</div><a href="pools-index.html" class="btn btn-primary">Browse Pools</a></div>';
   return '<div class="cards-grid">' + ACTIVE.map(function(c, i) {
     var isLocked = c.status === 'Locked';
     return '<div class="contrib-card animate-in d' + (i+1) + '">'
       + '<div class="contrib-card-strip active"></div>'
       + '<div class="contrib-card-header"><div>'
-        + '<a href="/preview/details" class="contrib-card-id">' + c.id + '</a>'
+        + '<a href="pools-detail.html" class="contrib-card-id">' + c.id + '</a>'
         + '<div class="contrib-card-token"><span>' + c.token + '</span><span class="badge badge-token">Mining Target</span></div>'
       + '</div><span class="badge ' + (isLocked ? 'badge-locked' : 'badge-active') + '">' + c.status + '</span></div>'
       + '<div class="contrib-card-body">'
@@ -483,7 +492,7 @@ function renderWonCards() {
     return '<div class="contrib-card animate-in d' + (i+1) + '" style="border-color:rgba(74,222,128,0.18)">'
       + '<div class="contrib-card-strip won"></div>'
       + '<div class="contrib-card-header"><div>'
-        + '<a href="/preview/details" class="contrib-card-id">' + c.id + '</a>'
+        + '<a href="pools-detail.html" class="contrib-card-id">' + c.id + '</a>'
         + '<div class="contrib-card-token"><span>' + c.token + '</span><span class="badge badge-token">Mining Target</span></div>'
       + '</div><span class="badge badge-won"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>Won</span></div>'
       + '<div class="contrib-card-body">'
@@ -506,7 +515,7 @@ function renderExpiredCards() {
     return '<div class="contrib-card animate-in d' + (i+1) + '" style="opacity:0.88">'
       + '<div class="contrib-card-strip expired"></div>'
       + '<div class="contrib-card-header"><div>'
-        + '<a href="/preview/details" class="contrib-card-id">' + c.id + '</a>'
+        + '<a href="pools-detail.html" class="contrib-card-id">' + c.id + '</a>'
         + '<div class="contrib-card-token"><span>' + c.token + '</span><span class="badge badge-token">' + c.standard + '</span></div>'
       + '</div><span class="badge badge-expired">Expired</span></div>'
       + '<div class="contrib-card-body">'

@@ -14,8 +14,22 @@
   document.addEventListener('DOMContentLoaded', function () {
     setText('.account-hero h1', 'Your activity. One home.');
     setText('.account-hero > p', 'Build your public identity, track Rewards progress, revisit the communities you support and see your verified activity in one place.');
-    setText('.account-connection .account-eyebrow', 'Get started');
-    setText('#accountWalletHeading', 'Connect your Solana wallet');
+    const wallet = document.getElementById('accountWallet');
+    const badge = document.getElementById('accountSessionBadge');
+    const help = document.querySelector('.account-connection .account-help');
+    const originalHelp = help?.textContent;
+    function updateConnection() {
+      const connected = wallet.textContent.trim() && wallet.textContent.trim() !== 'Not connected';
+      const signedIn = badge.textContent.trim() === 'Signed in';
+      setText('.account-connection .account-eyebrow', connected ? 'Solana wallet' : 'Get started');
+      setText('#accountWalletHeading', connected ? 'Your connected wallet' : 'Connect your Solana wallet');
+      if (help) help.textContent = signedIn ? 'This wallet is linked to your current account session.' : originalHelp;
+      document.getElementById('accountSignIn').hidden = signedIn;
+      document.getElementById('accountReview').hidden = signedIn;
+    }
+    const observer = new MutationObserver(updateConnection);
+    for (const el of [wallet,badge]) observer.observe(el,{childList:true,subtree:true,characterData:true});
+    updateConnection();
 
     var status = document.querySelector('#accountStatus');
     if (status && !document.querySelector('.account-value-strip')) {

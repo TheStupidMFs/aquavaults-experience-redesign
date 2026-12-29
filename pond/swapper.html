@@ -1,25 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- AquaVaults DESIGN ONLY: synthetic mock APIs, no real wallet -->
-<script src="/design-preview/mock-runtime.js"></script>
-<script src="/design-preview/mock-extension.js"></script>
-<link rel="stylesheet" href="/design-preview/preview-controls.css">
-<script src="/design-preview/preview-controls.js" defer></script>
+<script src="../design-preview/mock-runtime.js"></script>
+<script src="../design-preview/mock-extension.js"></script>
+<link rel="stylesheet" href="../design-preview/preview-controls.css">
+<script src="../design-preview/preview-controls.js" defer></script>
 
   <meta charset="UTF-8" />
   <title>AquaVaults - Pond0x Swapper</title>
-  <script src="https://cdn.jsdelivr.net/npm/buffer@6.0.3/index.min.js"></script>
-<script>
-  window.Buffer = window.Buffer || window.buffer?.Buffer || window.Buffer;
-  if (!window.Buffer && window.buffer && window.buffer.Buffer) {
-    window.Buffer = window.buffer.Buffer;
-  }
-  if (!window.Buffer) {
-    console.error("Buffer polyfill failed to load");
-  }
-</script>
-<script src="https://unpkg.com/@solana/web3.js@1.95.1/lib/index.iife.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@solana/web3.js@1.95.8/lib/index.iife.min.js" integrity="sha384-ujeTtvHxhu2g5lnu14Roii2ajvVKJ74KQ6eo6GGfAi0IrKZ1YkF8N68Iw5VmIJO0" crossorigin="anonymous"></script>
   <style>
     body { font-family: sans-serif; background: #0b0e11; color: #eaeaea; text-align: center; padding: 2rem; }
     input, select, button { margin: 0.5rem; padding: 0.6rem; font-size: 1rem; border-radius: 8px; border: none; }
@@ -76,6 +66,11 @@
     .content-disabled { opacity: 0.4; pointer-events: none; }
     .api-key-hint { font-size: 0.75rem; color: #94a3b8; margin: 0.5rem 0; }
     .api-key-masked { font-family: monospace; font-size: 0.75rem; color: #818cf8; }
+    @media(max-width:600px) {
+      body {margin:0;padding:14px}
+      input,select,button {max-width:calc(100% - 1rem);box-sizing:border-box}
+      pre {white-space:pre-wrap;overflow-wrap:anywhere}
+    }
   </style>
 </head>
 <body>

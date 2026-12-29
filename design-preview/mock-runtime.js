@@ -59,7 +59,7 @@
   ];
   const taskList = [
     {taskId:'daily_qualifying_swaps', label:'Qualifying Swaps',title:'Qualifying Swaps',category:'daily',maximumPoints:7,points:7},
-    {taskId:'daily_coop_participation', label:'Co-Op participation',title:'Co-Op participation',category:'daily',maximumPoints:2,points:2},
+    {taskId:'daily_coop_participation', label:'Co-Op participation (retired)',title:'Co-Op participation (retired)',category:'daily',maximumPoints:2,points:2},
     {taskId:'cycle_product_explorer',label:'Product Explorer',title:'Product Explorer',category:'cycle_bonus',maximumPoints:5,points:5},
   ];
   function qualified() { return Math.max(0,Number(scenario().points)||0)>=300; }
@@ -304,6 +304,7 @@
       // External fetches are also blocked by the localhost server's CSP.
       return Promise.resolve(jsonResponse({ok:false,error:'External network access disabled in design preview'},403));
     }
+    if (root && request.pathname.startsWith(root + '/api/')) request.pathname = request.pathname.slice(root.length);
     if (request.pathname !== '/api' && !request.pathname.startsWith('/api/')) return null;
     const method = String(options?.method || (input instanceof Request ? input.method : 'GET')).toUpperCase();
     const path = request.pathname.replace(/\/$/,'');
@@ -321,7 +322,11 @@
   window.fetch=function(input,options){
     const mocked=simulate(input,options);return mocked===null?nativeFetch(input,options):mocked;
   };
-  const isTour = location.pathname.startsWith('/portal/dashboard') && scenario().dashboard_view==='tour';
+  // These previews can be mounted at the root or in a GitHub Pages project.
+  // API addresses stay untouched so every request still goes through the mock.
+  const root = new URL('../', document.currentScript.src).pathname.replace(/\/$/, '');
+  const path = route => root + route;
+  const isTour = location.pathname.startsWith(path('/portal/dashboard')) && scenario().dashboard_view==='tour';
   if (isTour) {
     window.__AV_EMBED=true;
     document.addEventListener('DOMContentLoaded',()=>{
@@ -335,6 +340,7 @@
   });
   window.addEventListener('av-design-state-change',()=>location.reload());
   window.AquaVaultsDesignMock={
+    path,
     getUnmocked:()=>Array.from(errors,([route,count])=>({route,count})),
     getScenario:scenario,makeDashboardFixture:dashboardData,
     fixturePaths:()=>Object.keys(apiGet).sort(),

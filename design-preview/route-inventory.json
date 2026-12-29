@@ -1,6 +1,6 @@
 {
   "source_commit": "b766360a6078f63f2dbccc34c562415363b88b02",
-  "html_count": 69,
+  "html_count": 98,
   "routes": [
     {
       "section": "General",
@@ -45,9 +45,27 @@
       "fragment": false
     },
     {
+      "section": "AutoSwap",
+      "url": "/autoswap/estimator.html",
+      "source": "autoswap/estimator.html",
+      "fragment": false
+    },
+    {
+      "section": "AutoSwap",
+      "url": "/autoswap/how-to.html",
+      "source": "autoswap/how-to.html",
+      "fragment": false
+    },
+    {
       "section": "Campaigns",
       "url": "/campaigns",
       "source": "campaigns/index.html",
+      "fragment": false
+    },
+    {
+      "section": "Communities",
+      "url": "/communities.html",
+      "source": "communities.html",
       "fragment": false
     },
     {
@@ -72,6 +90,162 @@
       "section": "Co-Op Mining Rig",
       "url": "/coop-rig",
       "source": "coop-rig/index.html",
+      "fragment": false
+    },
+    {
+      "section": "Design tools",
+      "url": "/design-preview/coverage.html",
+      "source": "design-preview/coverage.html",
+      "fragment": false
+    },
+    {
+      "section": "Design tools",
+      "url": "/design-preview/dynamic-route.html",
+      "source": "design-preview/dynamic-route.html",
+      "fragment": false
+    },
+    {
+      "section": "Design tools",
+      "url": "/design-preview/index.html",
+      "source": "design-preview/index.html",
+      "fragment": false
+    },
+    {
+      "section": "Community share",
+      "url": "/design-preview/share-aisocket.html",
+      "source": "design-preview/share-aisocket.html",
+      "fragment": false
+    },
+    {
+      "section": "Community share",
+      "url": "/design-preview/share-aquavaults.html",
+      "source": "design-preview/share-aquavaults.html",
+      "fragment": false
+    },
+    {
+      "section": "Community share",
+      "url": "/design-preview/share-avtest01.html",
+      "source": "design-preview/share-avtest01.html",
+      "fragment": false
+    },
+    {
+      "section": "Community share",
+      "url": "/design-preview/share-bawlsonu.html",
+      "source": "design-preview/share-bawlsonu.html",
+      "fragment": false
+    },
+    {
+      "section": "Community share",
+      "url": "/design-preview/share-demplar.html",
+      "source": "design-preview/share-demplar.html",
+      "fragment": false
+    },
+    {
+      "section": "Community share",
+      "url": "/design-preview/share-derpydave.html",
+      "source": "design-preview/share-derpydave.html",
+      "fragment": false
+    },
+    {
+      "section": "Community share",
+      "url": "/design-preview/share-dnc.html",
+      "source": "design-preview/share-dnc.html",
+      "fragment": false
+    },
+    {
+      "section": "Community share",
+      "url": "/design-preview/share-fatmemes.html",
+      "source": "design-preview/share-fatmemes.html",
+      "fragment": false
+    },
+    {
+      "section": "Community share",
+      "url": "/design-preview/share-gorba.html",
+      "source": "design-preview/share-gorba.html",
+      "fragment": false
+    },
+    {
+      "section": "Community share",
+      "url": "/design-preview/share-lazypos.html",
+      "source": "design-preview/share-lazypos.html",
+      "fragment": false
+    },
+    {
+      "section": "Community share",
+      "url": "/design-preview/share-pissin.html",
+      "source": "design-preview/share-pissin.html",
+      "fragment": false
+    },
+    {
+      "section": "Community share",
+      "url": "/design-preview/share-pokeahoe.html",
+      "source": "design-preview/share-pokeahoe.html",
+      "fragment": false
+    },
+    {
+      "section": "Community share",
+      "url": "/design-preview/share-pond0x.html",
+      "source": "design-preview/share-pond0x.html",
+      "fragment": false
+    },
+    {
+      "section": "Community share",
+      "url": "/design-preview/share-randycoin.html",
+      "source": "design-preview/share-randycoin.html",
+      "fragment": false
+    },
+    {
+      "section": "Community share",
+      "url": "/design-preview/share-router.html",
+      "source": "design-preview/share-router.html",
+      "fragment": false
+    },
+    {
+      "section": "Community share",
+      "url": "/design-preview/share-shork.html",
+      "source": "design-preview/share-shork.html",
+      "fragment": false
+    },
+    {
+      "section": "Community share",
+      "url": "/design-preview/share-sirnasty.html",
+      "source": "design-preview/share-sirnasty.html",
+      "fragment": false
+    },
+    {
+      "section": "Community share",
+      "url": "/design-preview/share-stupidmfs.html",
+      "source": "design-preview/share-stupidmfs.html",
+      "fragment": false
+    },
+    {
+      "section": "Community share",
+      "url": "/design-preview/share-swampai.html",
+      "source": "design-preview/share-swampai.html",
+      "fragment": false
+    },
+    {
+      "section": "Community share",
+      "url": "/design-preview/share-tazomania.html",
+      "source": "design-preview/share-tazomania.html",
+      "fragment": false
+    },
+    {
+      "section": "Community share",
+      "url": "/design-preview/share-toez.html",
+      "source": "design-preview/share-toez.html",
+      "fragment": false
+    },
+    {
+      "section": "Community share",
+      "url": "/design-preview/share-touchgrass.html",
+      "source": "design-preview/share-touchgrass.html",
+      "fragment": false
+    },
+    {
+      "section": "Community share",
+      "url": "/design-preview/share-ufocoin.html",
+      "source": "design-preview/share-ufocoin.html",
       "fragment": false
     },
     {
