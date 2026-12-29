@@ -19,7 +19,16 @@ skipped=data.filter(x=>x.fragment).length,unknown=data.filter(x=>!x.fragment&&!x
 summary.textContent=`${data.length} source HTML · ${good} accessible · ${bad} failed · ${skipped} fragments (not pages) · ${unknown} untested`;
 rows.replaceChildren();for(const row of data){if(hide&&(!row.status||row.status===200))continue;
 const tr=document.createElement('tr');const td0=document.createElement('td');td0.textContent=row.fragment?'Fragment':row.status||'Untested';td0.className=row.fragment?'skip':row.status===200?'ok':row.status?'bad':'muted';
-const td1=document.createElement('td'),link=document.createElement('a');link.href=row.url;link.textContent=row.url;td1.appendChild(link);
+const td1=document.createElement('td');
+if(row.fragment){
+  // A shared include or an authoring template has no independent page route.
+  td1.textContent='Shared source only';
+}else{
+  const link=document.createElement('a');
+  link.href=row.url;
+  link.textContent=row.url;
+  td1.appendChild(link);
+}
 const td2=document.createElement('td');td2.textContent=row.source;const td3=document.createElement('td');td3.textContent=row.section;
 const td4=document.createElement('td');td4.textContent=row.detail||'';tr.append(td0,td1,td2,td3,td4);rows.appendChild(tr);}}
 document.getElementById('scan').addEventListener('click',async()=>{
