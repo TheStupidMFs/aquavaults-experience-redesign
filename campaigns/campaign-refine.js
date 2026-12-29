@@ -21,7 +21,7 @@
       <section class="campaign-transparency" aria-label="Campaign data and rewards">
         <div><span>PUBLIC VIEW</span><strong>Points and placement</strong><p>Leaderboards show competitive progress without exposing a community's private revenue totals.</p></div>
         <div><span>COMMUNITY DASHBOARD</span><strong>Activity and fee value</strong><p>Participating communities can review how qualifying activity translates into campaign points.</p></div>
-        <div class="campaign-bonus"><span>WINNER BONUS</span><strong>1st: +10% · 2nd &amp; 3rd: +5%</strong><p>Campaign rewards are revenue bonuses applied during the campaign's defined reward window.</p></div>
+        <div class="campaign-bonus"><span>FEE-SHARE BONUSES</span><strong>Each campaign sets its own rules</strong><p>Published campaign rules determine rewards. In a standard divided competition, first place in each division earns +10 percentage points of fee share and second place earns +5 percentage points.</p></div>
       </section>`);
   }
 

@@ -57,7 +57,8 @@
 /autoswap/estimator/ /autoswap/estimator 301
 /limit-order/ /limit-order 301
 /communities/  /communities  301
-/coop-rig/     /coop-rig/index     301
+/coop-rig/     /                   301
+/coop-rig/*    /                   301
 /preview/          /preview           301
 /preview/browse/   /preview/browse    301
 /preview/details/  /preview/details   301
@@ -76,7 +77,7 @@
 
 /autoswap           /swapper/autoswap/autoswap-card    200
 /limit-order        /swapper/limit-order/limit-order   200
-/coop-rig           /coop-rig/index                    200
+/coop-rig           /                                  301
 /rewards/rules      /rewards/rules/                    301
 /rewards            /rewards/index                     200
 /connector          /connector/index                   200
@@ -104,7 +105,8 @@
 /learn/limit-orders/             /learn/limit-orders             301
 /learn/evm-swapper/              /learn/evm-swapper              301
 /learn/swap-widget/              /learn/swap-widget              301
-/learn/coop-rig/                 /learn/coop-rig                 301
+/learn/coop-rig/                 /learn/                         301
+/learn/coop-rig                  /learn/                         301
 /learn/revenue-allocation/       /learn/revenue-allocation       301
 /learn/community-revenue/        /learn/community-revenue        301
 /learn/liquidity-engine/         /learn/liquidity-engine         301

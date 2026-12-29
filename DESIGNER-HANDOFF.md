@@ -31,11 +31,11 @@ API bindings or wallets. Protect a publicly hosted design environment.
 - `/design-preview/` — index and scenario/persona controls
 - `/design-preview/coverage.html` — HTTP HTML-route checker (not browser JS test)
 - `/` — public homepage
-- `/communities` — community cards and volume leaderboard
+- `/community-affiliates/` — community search, type filters and leaderboard
 - `/swap`, `/autoswap`, `/limit-order`, `/evm-swap`, `/lp/` — trading and liquidity
 - `/portal/dashboard/` — Command Center / Holder Intelligence / Wheel
 - `/admin/` — Admin Control Center
-- `/rewards/`, `/campaigns`, `/coop-rig` — additional product screens
+- `/rewards/`, `/campaigns` — additional product screens
 
 ## Design requirements
 

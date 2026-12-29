@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="experience.css?v=mobile-v1">
 <link rel="stylesheet" href="blueprint.css?v=mobile-v1">
 <link rel="stylesheet" href="obsidian-trial.css?v=2">
-<link rel="stylesheet" href="layout-polish.css?v=3">
+<link rel="stylesheet" href="layout-polish.css?v=4">
 </head>
 <body class="blueprint-active av-obsidian-trial">
 <div class="page-wrapper">
@@ -32,7 +32,7 @@
     <img class="bp-hero-video vault-still" src="assets/video/vault-poster.jpg" alt="" fetchpriority="high">
     <video class="bp-hero-video" muted loop playsinline webkit-playsinline preload="none" poster="assets/video/vault-poster.jpg" aria-hidden="true"></video>
     <button class="vault-playback" type="button" aria-label="Play vault video" hidden><span>Play video</span></button>
-    <script defer src="vault-playback.js?v=3"></script>
+    <script defer src="vault-playback.js?v=4"></script>
     <div class="bp-hero-video-overlay" aria-hidden="true"></div>
     <div class="bp-home-copy">
       <span class="bp-kicker">COMMUNITY-POWERED ONCHAIN PARTICIPATION</span>
@@ -52,13 +52,20 @@
     </aside>
 
     <div class="bp-community-dock">
-      <div class="bp-dock-title"><span>DISCOVER</span><b>Find your community</b><small>17+ listed communities</small></div>
+      <div class="bp-dock-title"><span>DISCOVER</span><b>Find your community</b><small>Listed communities</small></div>
+      <div class="bp-leader-controls" hidden>
+        <button type="button" data-step="-1" aria-label="Previous communities">‹</button>
+        <button type="button" data-rotate aria-label="Pause community rotation"></button>
+        <button type="button" data-step="1" aria-label="Next communities">›</button>
+      </div>
+      <div class="bp-leaders" role="group" aria-label="Featured communities">
       <a data-volume-community href="community-affiliates/" title="Knights Demplar"><img loading="lazy" decoding="async" fetchpriority="low" src="assets/demplar-logo.png" alt=""><span>Knights Demplar</span></a>
       <a data-volume-community href="community-affiliates/" title="Derpy Dave"><img loading="lazy" decoding="async" fetchpriority="low" src="assets/derpydave-logo.png" alt=""><span>Derpy Dave</span></a>
       <a data-volume-community href="community-affiliates/" title="$DNC"><img loading="lazy" decoding="async" fetchpriority="low" src="assets/dnc-logo.png" alt=""><span>$DNC</span></a>
       <a data-volume-community href="community-affiliates/" title="The Stupid MFs"><img loading="lazy" decoding="async" fetchpriority="low" src="assets/stupidmfs-logo.png" alt=""><span>Stupid MFs</span></a>
       <a data-volume-community href="community-affiliates/" title="Touch Grass"><img loading="lazy" decoding="async" fetchpriority="low" src="assets/touchgrass-logo.png" alt=""><span>Touch Grass</span></a>
       <a data-volume-community href="community-affiliates/" title="Sir Nasty"><img loading="lazy" decoding="async" fetchpriority="low" src="assets/sirnasty-logo.png" alt=""><span>Sir Nasty</span></a>
+      </div>
       <a href="community-affiliates/" class="bp-dock-more"><b>View all</b><span>→</span></a>
     </div>
 
@@ -228,26 +235,6 @@ async function load(){var el=document.getElementById("av-global-solvol-value");i
 document.readyState==="loading"?document.addEventListener("DOMContentLoaded",load):load();
 })();
 </script>
-<script>
-(function(){
-  function path(value){return String(value||'').replace(/^\/+/, '');}
-  async function loadVolumeLeaders(){
-    if(!window.CommunityRegistry)return;
-    try{
-      var response=await fetch('/api/volume/stats/leaderboard-sol');
-      if(!response.ok)return;
-      var data=await response.json();
-      var slots=document.querySelectorAll('[data-volume-community]');
-      (data.leaderboard||[]).slice(0,6).forEach(function(entry,index){
-        var community=window.CommunityRegistry.get(entry.communityId),slot=slots[index];
-        if(!community||!slot)return;
-        slot.href='community-affiliates/?community='+encodeURIComponent(community.id);slot.title=community.name;
-        slot.querySelector('img').src=path(community.logo);slot.querySelector('span').textContent=community.name;
-      });
-    }catch(error){}
-  }
-  document.readyState==='loading'?document.addEventListener('DOMContentLoaded',loadVolumeLeaders):loadVolumeLeaders();
-})();
-</script>
+<script src="home-communities.js?v=1"></script>
 </body>
 </html>

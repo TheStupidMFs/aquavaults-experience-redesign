@@ -1,12 +1,12 @@
 <!DOCTYPE html> <html lang="en"> <head>
 <!-- AquaVaults DESIGN ONLY: synthetic mock APIs, no real wallet -->
 <script src="../design-preview/mock-runtime.js"></script>
-<script src="../design-preview/mock-extension.js"></script>
+<script src="../design-preview/mock-extension.js?v=directory-1"></script>
 <link rel="stylesheet" href="../design-preview/preview-controls.css">
 <script src="../design-preview/preview-controls.js" defer></script>
  <meta charset="UTF-8" /> <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <title>Communities | AquaVaults</title> <link rel="icon" type="image/png" href="../assets/logo.png" /> <link rel="apple-touch-icon" href="../assets/logo.png" /> <meta property="og:image" content="../assets/logo.png" /> <meta name="description" content="Discover listed AquaVaults communities, follow verified activity and choose who your onchain participation supports." /> <link rel="stylesheet" href="communiity-affiliates.css" /> <link rel="stylesheet" href="../header/header.css?v=10" /> <link rel="stylesheet" href="../footer/footer.css" /> <script src="../header/header-loader.js?v=7" defer></script> <script src="../header/header.js" defer></script> <script src="../footer/footer-loader.js" defer></script> <link rel="stylesheet" href="../experience.css?v=mobile-v1"> <link rel="stylesheet" href="../blueprint.css?v=mobile-v1">
 <link rel="stylesheet" href="../obsidian-site.css?v=5">
-<link rel="stylesheet" href="./community-refine.css?v=3">
+<link rel="stylesheet" href="./community-refine.css?v=4">
 <link rel="stylesheet" href="../layout-polish.css?v=2">
 </head> <body class="blueprint-active av-obsidian-site"> <div class="page-wrapper"> <div id="header-container" data-header-type="simple"></div><div class="blueprint-preview community-blueprint-v2">
 <section class="bp-shell community-experience">
@@ -18,24 +18,29 @@
   <div class="community-workspace">
     <main class="community-browser">
       <div class="community-controls">
-        <label class="community-search-shell"><span>⌕</span><input id="bpCommunitySearch" type="search" placeholder="Search communities..." autocomplete="off"></label>
-        <select id="bpCommunityFilter" class="community-filter"><option value="all">All Communities</option></select>
+        <label class="community-search-shell"><span>⌕</span><input id="bpCommunitySearch" type="search" aria-label="Search by community name" placeholder="Search by community name" autocomplete="off"></label>
+        <select id="bpCommunitySort" aria-label="Rank by" class="community-filter">
+          <option value="totalSolLamports">Rank by total volume</option>
+          <option value="verifiedSupporters">Rank by verified supporters</option>
+          <option value="monthlyLoyaltyUsers">Rank by monthly loyalty users</option>
+        </select>
+        <select id="bpCommunityFilter" aria-label="Filter by community type" class="community-filter" hidden><option value="all">All types</option></select>
       </div>
-      <div class="community-tabs" role="tablist">
+      <div class="community-tabs" role="group" aria-label="Community view">
         <button class="active" data-community-view="leaderboard">Leaderboard</button>
         <button data-community-view="all">All Communities</button>
       </div>
-      <div class="community-order-note"><strong>Two ways to explore.</strong><span>Leaderboard follows verified swap volume. All Communities preserves listing order, recognizing the projects that joined AquaVaults early.</span></div>
+      <div class="community-order-note"><strong>Leaderboard</strong><span>Ranked from highest to lowest. Search by name to find a community’s rank.</span></div>
 
       <div class="community-table-card" tabindex="-1" role="region" aria-label="Community results">
-        <div class="community-table-head"><span>#</span><span>Community</span><span>Volume</span><span>Verified Supporters</span><span>Rewards Loyalty</span></div>
+        <div class="community-table-head"><span>#</span><span>Community</span><span id="bpCommunityMetric">Volume</span></div>
         <div id="bpCommunityRows" class="community-table-body"></div>
       </div>
       <div id="bpCommunityPaging">
         <span id="bpCommunityCount" role="status" aria-live="polite"></span>
         <nav id="bpCommunityPages" aria-label="Community pages"></nav>
       </div>
-      <div class="community-browser-foot"><span><i></i> Verified AquaVaults participation data</span><a href="../apply/">Bring your community to AquaVaults →</a></div>
+      <div class="community-browser-foot"><span id="bpCommunitySource">AquaVaults participation data</span><a href="../apply/">Bring your community to AquaVaults →</a></div>
     </main>
 
     <div id="bpCommunityBackdrop" class="community-profile-backdrop" aria-hidden="true"></div>
@@ -67,9 +72,9 @@
 <div class="affiliates-grid" id="affiliatesGrid"> </div>
 <section id="av-community-leaderboard" class="av-volume-panel av-leaderboard-section"> <div class="leaderboard-heading"><div><span class="communities-kicker">COMMUNITY PULSE</span><h2 class="av-leaderboard-title">See who's moving.</h2><div class="av-volume-sub">Ranked by SOL-equivalent swap volume. Participation signals add context without changing the ranking.</div></div></div><div id="av-leaderboard-list" class="av-leaderboard-list">Loading…</div> </section> <div class="join-section"> <div class="join-section-header"> <h2>Bring Your Community to AquaVaults</h2> <p class="join-lead">
 AquaVaults helps communities turn attention into participation. Whether you are building an NFT community, a token community, or something that blends both, a listing on AquaVaults gives your project a place to be discovered, supported, and actively chosen on-platform.
-</p> </div> <div class="join-highlights" aria-label="Community listing benefits"> <div class="join-highlight">Share in the platform fees your activity helps generate</div> <div class="join-highlight">Potential Co-op Mining Rig rewards</div> <div class="join-highlight">Optional Discord-capable notifications</div> </div> <a class="join-button" href="../apply/">Apply for Listing</a> <p class="join-lead">Applications are submitted directly to AquaVaults for review, with no wallet or application fee required. If a Connector recommended AquaVaults, you may optionally enter their code on the form.</p> <details class="join-details"> <summary>Learn more about joining</summary> <div class="join-details-content"> <p>
-Your community can gain visibility, share in the platform fees its activity helps generate, and unlock tools built to keep leaders informed and communities engaged. Fee share applies to platform fees that swaps actually generate and depends on confirmed swaps and current program rules — it is not guaranteed revenue. Listed communities also have opportunities to benefit from potential rewards tied to the Co-op Mining Rig, creating another layer of value beyond visibility alone.
-</p> <div class="join-detail-grid"> <div class="join-detail-card"> <h3>What you get</h3> <ul> <li>A dedicated community listing on AquaVaults</li> <li>The ability to share in the platform fees your activity helps generate</li> <li>Potential rewards through the Co-op Mining Rig</li> <li>Access to the AquaVaults Discord for community leaders</li> <li>Optional Discord-capable notifications for important events</li> <li>Visibility to users looking for communities to support</li> <li>Access to future community-focused tools as AquaVaults expands</li> </ul> </div> <div class="join-detail-card join-detail-card-full"> <h3>Who this is for</h3> <p>
+</p> </div> <div class="join-highlights" aria-label="Community listing benefits"> <div class="join-highlight">Share in the platform fees your activity helps generate</div> <div class="join-highlight">Optional Discord-capable notifications</div> </div> <a class="join-button" href="../apply/">Apply for Listing</a> <p class="join-lead">Applications are submitted directly to AquaVaults for review, with no wallet or application fee required. If a Connector recommended AquaVaults, you may optionally enter their code on the form.</p> <details class="join-details"> <summary>Learn more about joining</summary> <div class="join-details-content"> <p>
+Your community can gain visibility, share in the platform fees its activity helps generate, and unlock tools built to keep leaders informed and communities engaged. Fee share applies to platform fees that swaps actually generate and depends on confirmed swaps and current program rules — it is not guaranteed revenue.
+</p> <div class="join-detail-grid"> <div class="join-detail-card"> <h3>What you get</h3> <ul> <li>A dedicated community listing on AquaVaults</li> <li>The ability to share in the platform fees your activity helps generate</li> <li>Access to the AquaVaults Discord for community leaders</li> <li>Optional Discord-capable notifications for important events</li> <li>Visibility to users looking for communities to support</li> <li>Access to future community-focused tools as AquaVaults expands</li> </ul> </div> <div class="join-detail-card join-detail-card-full"> <h3>Who this is for</h3> <p>
 We are looking for NFT communities, token communities, and hybrid projects with real identity, active presence, and people who want to build. Newer projects can apply too, but we care a lot about quality, consistency, and whether the community is genuinely showing up.
 </p> </div> <div class="join-detail-card join-detail-card-full"> <h3>How to join</h3> <p>
 Use the <a href="../apply/">public community application</a> to introduce your project. An application is not a listing approval, and you can leave optional fields blank. If you have a Connector code, enter it on the form and verify it before submitting; the introduction remains a candidate until AquaVaults independently verifies it.
@@ -399,116 +404,5 @@ loadLeaderboard();
 }
 })();
 </script> 
-<script>
-(function(){
-  var selectedId='';
-  var viewMode='leaderboard';
-  var currentPage=1;
-  var pages=document.getElementById('bpCommunityPages');
-  function resetPages(){
-    currentPage=1;
-    renderRows();
-  }
-  function renderNavigation(total, start, size, count){
-    document.getElementById('bpCommunityCount').textContent=total
-      ? (start+1)+'–'+Math.min(start+size,total)+' of '+total
-      : 'No communities found';
-    pages.hidden=count<2;
-    pages.replaceChildren();
-    if(count<2)return;
-    function button(number,label){
-      var item=document.createElement('button');
-      item.type='button';
-      item.dataset.page=number;
-      item.textContent=label||number;
-      item.disabled=number<1||number>count;
-      item.setAttribute('aria-label',label==='‹'?'Previous page':label==='›'?'Next page':'Page '+number);
-      if(!label&&number===currentPage)item.setAttribute('aria-current','page');
-      pages.appendChild(item);
-    }
-    button(currentPage-1,'‹');
-    for(var i=1;i<=count;i++){
-      if(count>5 && i!==1 && i!==count && Math.abs(i-currentPage)>1){
-        if(i===2||i===currentPage+2)pages.append('…');
-        continue;
-      }
-      button(i);
-    }
-    button(currentPage+1,'›');
-  }
-  pages.addEventListener('click',function(event){
-    var item=event.target.closest('button[data-page]');
-    if(!item||item.disabled||Number(item.dataset.page)===currentPage)return;
-    currentPage=Number(item.dataset.page);
-    renderRows();
-    var table=document.querySelector('.community-table-card');
-    table.focus({preventScroll:true});
-    table.scrollIntoView({block:'start'});
-  });
-  var publicBadges={};
-  var volumeByCommunity={};
-  var favorites=new Set();
-  try{favorites=new Set(JSON.parse(localStorage.getItem('av-preview-community-favorites')||'[]'));}catch(e){}
-  function previewPath(path){if(!path)return ''; if(/^https?:\/\//i.test(path))return path; return '../'+String(path).replace(/^\/+/, '');} function communities(){return window.CommunityRegistry?window.CommunityRegistry.getAll().filter(function(c){return c.id!=='aquavaults'&&!c.internalOnly;}):[];}
-  function shareImage(c){return c&&c.share&&c.share.image?c.share.image:'';}
-  function escapeText(v){return String(v||'');}
-  function renderRows(){
-    var host=document.getElementById('bpCommunityRows'); if(!host)return;
-    var q=(document.getElementById('bpCommunitySearch').value||'').toLowerCase();
-    var filter=document.getElementById('bpCommunityFilter').value;
-    var list=communities().filter(function(c){return (!q||c.name.toLowerCase().includes(q)||c.description.toLowerCase().includes(q))&&(filter!=='favorites'||favorites.has(c.id));});
-    if(viewMode==='leaderboard')list.sort(function(a,b){return (volumeByCommunity[a.id]&&volumeByCommunity[a.id].rank||9999)-(volumeByCommunity[b.id]&&volumeByCommunity[b.id].rank||9999);});
-    var size=viewMode==='leaderboard'?10:20;
-    var count=Math.max(1,Math.ceil(list.length/size));
-    currentPage=Math.min(count,currentPage);
-    var start=(currentPage-1)*size;
-    renderNavigation(list.length,start,size,count);
-    host.innerHTML='';
-    list.slice(start,start+size).forEach(function(c,i){
-      var row=document.createElement('button'); row.type='button'; row.className='community-table-row'+(c.id===selectedId?' selected':''); row.dataset.communityId=c.id;
-      var labels=(publicBadges[c.id]||[]).map(function(b){return b&&b.label?String(b.label):'';}).filter(Boolean);
-      var context=favorites.has(c.id)?'Favorite':(labels[0]||(viewMode==='all'?'Listed community':'View community'));
-      var volume=volumeByCommunity[c.id],rank=viewMode==='leaderboard'&&volume?volume.rank:(start+i+1),volumeLabel=volume?((Number(volume.totalSolLamports||0)/1000000000).toLocaleString(undefined,{maximumFractionDigits:2})+' SOL'):'—';
-      row.innerHTML='<span class="community-rank">'+rank+'</span><span class="community-cell-identity"><img src="'+previewPath(c.logo)+'" alt="" loading="lazy"><span><b>'+escapeText(c.name)+'</b><small>'+escapeText(context)+'</small></span></span><span class="community-data" data-metric="volume">'+volumeLabel+'</span><span class="community-data" data-metric="supporters">—</span><span class="community-data" data-metric="loyalty">—</span>';
-      row.addEventListener('click',function(){selectCommunity(c.id);});
-      host.appendChild(row);
-    });
-  }
-  function selectCommunity(id){
-    var c=communities().find(function(x){return x.id===id;}); if(!c)return; selectedId=id;
-    var cover=document.getElementById('bpCommunityCover'); var art=shareImage(c);
-    cover.style.backgroundImage=art?'linear-gradient(180deg,rgba(2,12,23,.02),rgba(2,12,23,.76)),url("'+previewPath(art)+'")':'linear-gradient(180deg,rgba(2,12,23,.05),rgba(2,12,23,.82)),url("'+previewPath('/assets/redesign/community-environment.png')+'")';
-    document.getElementById('bpCommunityLogo').src=previewPath(c.logo);
-    document.getElementById('bpCommunityLogo').alt=c.name;
-    document.getElementById('bpCommunityName').textContent=c.name;
-    document.getElementById('bpCommunityDescription').textContent=c.description;
-    var signals=document.getElementById('bpCommunitySignals'); signals.innerHTML='';
-    var badges=publicBadges[c.id]||[];
-    if(!badges.length)badges=[{label:'Listed Community'}];
-    badges.forEach(function(b){var span=document.createElement('span');span.textContent=String(b.label||'Listed Community');signals.appendChild(span);});
-    document.getElementById('bpCommunitySupport').href='../swapper/swap/swap-card.html?community='+encodeURIComponent(c.id);
-    var site=document.getElementById('bpCommunityWebsite'); site.href=c.website||c.nftUrl||'#'; site.style.display=(c.website||c.nftUrl)?'inline-flex':'none';
-    document.getElementById('bpFavoriteBtn').textContent=favorites.has(c.id)?'♥':'♡';
-    var socials=document.getElementById('bpCommunitySocials'); socials.innerHTML='';
-    [['twitter','X / Twitter'],['telegram','Telegram'],['discord','Discord'],['reddit','Reddit']].forEach(function(x){if(c.socials&&c.socials[x[0]]){var a=document.createElement('a');a.href=c.socials[x[0]];a.target='_blank';a.rel='noopener';a.textContent=x[1]+' ↗';a.title=x[0];socials.appendChild(a);}});
-    var panel=document.getElementById('bpCommunityProfile'),backdrop=document.getElementById('bpCommunityBackdrop'); panel.classList.add('is-open'); panel.setAttribute('aria-hidden','false'); backdrop.classList.add('is-open'); document.body.classList.add('community-preview-open');
-    renderRows();
-  }
-  function closeCommunity(){var panel=document.getElementById('bpCommunityProfile'),backdrop=document.getElementById('bpCommunityBackdrop');panel.classList.remove('is-open');panel.setAttribute('aria-hidden','true');backdrop.classList.remove('is-open');document.body.classList.remove('community-preview-open');}
-  document.getElementById('bpCommunityClose').addEventListener('click',closeCommunity);
-  document.getElementById('bpCommunityBackdrop').addEventListener('click',closeCommunity);
-  document.addEventListener('keydown',function(event){if(event.key==='Escape')closeCommunity();});
-  document.getElementById('bpCommunitySearch').addEventListener('input',resetPages);
-  document.getElementById('bpCommunityFilter').addEventListener('change',resetPages);
-  document.querySelectorAll('[data-community-view]').forEach(function(btn){btn.addEventListener('click',function(){document.querySelectorAll('[data-community-view]').forEach(function(b){b.classList.remove('active')});btn.classList.add('active');viewMode=btn.dataset.communityView;document.getElementById('bpCommunityFilter').value='all';resetPages();});});
-  document.getElementById('bpFavoriteBtn').addEventListener('click',function(){if(favorites.has(selectedId))favorites.delete(selectedId);else favorites.add(selectedId);localStorage.setItem('av-preview-community-favorites',JSON.stringify(Array.from(favorites)));selectCommunity(selectedId);});
-  window.addEventListener('DOMContentLoaded',function(){
-    var requested=new URLSearchParams(location.search).get('community'); var initial=communities().find(function(c){return c.id===requested;})||communities()[0]; if(initial)selectedId=initial.id;
-    renderRows();
-    if(requested)selectCommunity(requested);
-    fetch('/api/volume/stats/leaderboard-sol').then(function(r){return r.ok?r.json():null;}).then(function(data){(data&&data.leaderboard||[]).forEach(function(entry){volumeByCommunity[entry.communityId]=entry;});renderRows();}).catch(function(){});
-    fetch('/api/program/public-badges').then(function(r){return r.ok?r.json():null;}).then(function(data){if(!data||!data.badges_by_community)return;publicBadges=data.badges_by_community;renderRows();}).catch(function(){});
-  });
-})();
-</script>
+<script src="./directory.js?v=1"></script>
 </body> </html>

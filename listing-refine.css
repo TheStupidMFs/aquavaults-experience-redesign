@@ -5,14 +5,14 @@ body.listing-redesign-active .account-page {
 
 body.listing-redesign-active .account-hero {
   max-width: none;
-  min-height: min(40vw, 430px);
+  min-height: 0;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: 42px 0 48px;
+  padding: 24px 0;
   border-bottom: 1px solid rgba(104, 199, 230, .18);
 }
 
@@ -32,7 +32,7 @@ body.listing-redesign-active .account-hero h1 {
   font-size: clamp(3rem, 7vw, 6.2rem);
   line-height: .98;
   letter-spacing: -.065em;
-  margin: 12px 0 22px;
+  margin: 8px 0 12px !important;
   background: linear-gradient(110deg, #fff 22%, #c7effa 65%, #829ef7);
   -webkit-background-clip: text;
   background-clip: text;
@@ -41,6 +41,7 @@ body.listing-redesign-active .account-hero h1 {
 
 body.listing-redesign-active .account-hero p {
   max-width: 760px;
+  margin: 0;
   color: #91acbb;
   font-size: 1rem;
   line-height: 1.7;
@@ -49,7 +50,7 @@ body.listing-redesign-active .account-hero p {
 body.listing-redesign-active .listing-journey {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: 0 0 64px;
+  margin: 0;
   border-bottom: 1px solid rgba(104, 199, 230, .18);
 }
 
@@ -79,7 +80,8 @@ body.listing-redesign-active .listing-journey p {
 }
 
 body.listing-redesign-active .account-card {
-  padding: 34px 0;
+  padding: 20px 0;
+  margin-bottom: 0;
   background: transparent !important;
   border: 0 !important;
   border-bottom: 1px solid rgba(104, 199, 230, .18) !important;
@@ -102,8 +104,8 @@ body.listing-redesign-active :is(.account-help, .account-card p) {
 }
 
 body.listing-redesign-active .av-apply-form > h3 {
-  margin-top: 48px;
-  padding-top: 32px;
+  margin: 24px 0 12px;
+  padding-top: 18px;
   border-top: 1px solid rgba(104, 199, 230, .16);
 }
 
@@ -179,7 +181,8 @@ body.connector-redesign-active .account-hub-stat small {
 }
 
 @media (max-width: 760px) {
-  body.listing-redesign-active .account-hero { min-height: 380px; }
+  body.listing-redesign-active .account-hero { padding: 14px 0 18px; }
+  body.listing-redesign-active .listing-journey p { margin-top: 3px; }
 
   body.listing-redesign-active .listing-journey,
   body.connector-redesign-active .connector-steps,
@@ -191,8 +194,18 @@ body.connector-redesign-active .account-hub-stat small {
   body.listing-redesign-active .listing-journey > div + div,
   body.connector-redesign-active :is(.account-program, .account-hub-stat),
   body.connector-redesign-active :is(.account-program, .account-hub-stat) + :is(.account-program, .account-hub-stat) {
-    padding: 18px 0;
+    padding: 12px 0;
     border-left: 0 !important;
     border-top: 1px solid rgba(104, 199, 230, .14) !important;
   }
+}
+
+
+/* Keep the application close to its introduction, including on narrow screens. */
+#applyForm > .account-help, #applyAvailability {margin:8px 0 14px;font-size:.9rem;line-height:1.5}
+body.listing-redesign-active .account-hero h1::after {display:none}
+body.listing-redesign-active .account-hero::after {display:none}
+@media(max-width:760px) {
+  body.listing-redesign-active .account-hero p {font-size:.93rem;line-height:1.5}
+  body.listing-redesign-active .account-hero h1 {line-height:1.06!important}
 }

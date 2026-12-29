@@ -30,6 +30,7 @@
     ++attempt;
     clearTimeout(timer);
     paused = true;
+    video.autoplay = false;
     video.pause();
     state(mode);
   }
@@ -49,6 +50,8 @@
     clearTimeout(timer);
     state('loading');
     video.muted = video.defaultMuted = video.playsInline = true;
+    // Enable the native muted inline path only when playback is requested.
+    video.autoplay = true;
     const path = 'assets/video/' + formats[source][0];
     if (video.error || video.getAttribute('src') !== path || video.readyState === 0) {
       video.src = path;

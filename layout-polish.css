@@ -38,8 +38,6 @@ body.av-obsidian-site :is(.campaign-journey,.campaign-transparency,.account-valu
   body.av-obsidian-trial .bp-home-community-v3 .bp-dock-title {
     grid-column:1/-1;border:0;border-bottom:1px solid rgba(181,193,202,.13);
   }
-  body.av-obsidian-trial .bp-home-community-v3 .bp-community-dock > a:nth-of-type(n+4):not(.bp-dock-more) {display:none}
-  body.av-obsidian-trial .bp-home-community-v3 .bp-community-dock > a:nth-of-type(3) {border-right:0}
   body.av-obsidian-trial .bp-home-community-v3 .bp-community-dock > .bp-dock-more {
     grid-column:1/-1;flex-direction:row;gap:8px;align-items:center;justify-content:center;
     border-top:1px solid rgba(181,193,202,.13);min-height:42px;
@@ -314,9 +312,8 @@ body.av-obsidian-site .debug-console-header .debug-console-status {padding-inlin
   body.swap-redesign-active .trade-shell > :is(.card-shell,.utility-rail) {flex-basis:auto!important}
 }
 
-/* Keep the still visible until the first frame actually plays. */
+/* Keep the video visible to autoplay checks. The poster and still cover loading. */
 .bp-home-video .bp-hero-video {display:block}
-.bp-home-video video.bp-hero-video:not(.has-frame) {opacity:0}
 .bp-home-video .vault-playback {
   position:absolute; top:6px; right:10px; z-index:5;
   width:36px; height:36px; padding:0; color:#e2f6fa;
@@ -530,3 +527,46 @@ body.av-obsidian-site #statusDisplay:not(:empty) {
   padding:10px 12px; line-height:1.45; overflow-wrap:anywhere;
 }
 body.av-obsidian-site #statusDisplay > div {border-inline-start:3px solid currentColor;padding-inline-start:10px}
+
+/* Six volume leaders share one track. On phones, swipe three at a time. */
+.bp-home-community-v3 .bp-leaders {
+  grid-column:span 6;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));min-width:0;
+}
+.bp-leaders a {
+  display:flex;flex-direction:column;gap:6px;min-width:0;align-items:center;
+  justify-content:center;color:#f0fafb;text-decoration:none;padding:10px 5px;
+  border-right:1px solid rgba(181,193,202,.12);
+}
+.bp-leaders a:is(:hover,:focus-visible),.bp-leader-controls button:hover {background:rgba(43,178,212,.12)}
+.bp-leaders img {width:38px;height:38px;object-fit:contain;border-radius:10px}
+.bp-leaders a span {max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;font-weight:650}
+.bp-leader-controls {display:none}
+@media(min-width:761px) and (max-width:900px) {
+  .bp-home-community-v3 .bp-community-dock {grid-template-columns:1.4fr repeat(6,minmax(0,1fr)) .8fr}
+}
+@media(max-width:760px) {
+  .bp-home-community-v3 .bp-leaders {
+    grid-column:1/-1;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc(100% / 3);
+    overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;
+  }
+  .bp-leaders::-webkit-scrollbar {display:none}
+  .bp-leaders a {scroll-snap-align:start}
+  .bp-leaders a:nth-child(3n) {border:0}
+  .bp-home-community-v3 .bp-community-dock .bp-dock-title {grid-row:1;padding:12px 8px}
+  .bp-home-community-v3 .bp-community-dock .bp-dock-title small {font-size:10px;color:#99b6c5}
+  .bp-leader-controls:not([hidden]) {
+    grid-row:1;grid-column:1/-1;display:flex;align-self:center;justify-self:end;z-index:1;
+  }
+  .bp-leader-controls button {
+    width:40px;height:44px;background:none;border:0;cursor:pointer;
+    color:#74e6f3;font:24px/1 system-ui;touch-action:manipulation;
+  }
+  .bp-leader-controls button[data-rotate]::before {
+    content:"";display:block;margin:auto;width:4px;height:11px;box-sizing:content-box;
+    border-inline:3px solid currentColor;
+  }
+  .bp-leader-controls button.is-paused::before {
+    width:0;height:0;border:6px solid transparent;border-left:10px solid currentColor;border-right:0;
+  }
+  .bp-leader-controls button:focus-visible,.bp-leaders a:focus-visible {outline:2px solid #74e6f3;outline-offset:-2px}
+}

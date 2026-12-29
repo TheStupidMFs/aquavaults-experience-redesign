@@ -4,10 +4,14 @@
   function buildStatusSection() {
     var hero = document.querySelector('.lp-hero');
     if (!hero || document.querySelector('.lp-system-status')) return;
+    if (window.AquaVaultsDesignPreview) {
+      document.querySelector('#lpWalletPositionsCard .lp-card-subtitle').textContent =
+        'Demo positions and sample fees. You can preview the split here. Saving settings and signing claims are disabled in this preview.';
+    }
     hero.insertAdjacentHTML('afterend', `
       <section class="lp-system-status" aria-label="Liquidity system status">
-        <div><span>SYSTEM STATUS</span><strong>Active development</strong><p>Pool discovery and fee-routing tools are being completed in phases.</p></div>
-        <div><span>YOUR CUSTODY</span><strong>Your position stays in your wallet</strong><p>Opening, claiming and closing always require wallet approval.</p></div>
+        <div><span>POOL DIRECTORY</span><strong>Find a pool</strong><p>Explore Community and Routing Pools or search Meteora. Check technical support for each pool.</p></div>
+        <div><span>MY POSITIONS</span><strong>Review claimable fees</strong><p>View your positions, configure community support and approve eligible fee claims in your wallet.</p></div>
         <div><span>POOL SOURCE</span><strong>Meteora DAMM v2</strong><p>AquaVaults adds community designation and support routing around Meteora.</p></div>
       </section>
       <section class="lp-meaning-strip" aria-label="Pool directory meanings">

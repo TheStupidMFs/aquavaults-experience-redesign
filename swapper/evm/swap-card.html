@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="../../blueprint.css">
 <link rel="stylesheet" href="../../tool-unified.css?v=1">
 <link rel="stylesheet" href="../../obsidian-site.css?v=7">
-<link rel="stylesheet" href="./evm-refine.css?v=1">
+<link rel="stylesheet" href="./evm-refine.css?v=2">
 <link rel="stylesheet" href="../../layout-polish.css?v=3">
 </head> <body class="evm-redesign-active av-obsidian-site" data-wallet-mode="evm"> <div class="page-wrapper"> <div id="header-container" data-header-type="full">
 </div>
@@ -26,11 +26,7 @@
 </header>
 <div class="trade-shell"> <aside class="utility-rail"> <div class="utility-rail-heading">Context</div> <div class="form-row"> <label class="form-label">Network</label> <select class="form-select" id="chainSelect"> <option value="">Loading networks…</option> </select> </div> <div class="community-selector-container"> <div class="tooltip-container" id="evmCommunityTooltipContainer"> <div class="community-selector" id="evmCommunitySelector" onclick="evmToggleCommunityDropdown()"> <div class="community-selected" id="evmCommunitySelected"> <span class="select-prompt">Select a community to enable swaps</span> </div> <div class="community-dropdown-arrow">▼</div> </div> <span class="info-icon" onclick="evmToggleTooltip(event, 'evmCommunityTooltipContainer')" style="position: absolute; right: 2.5rem; top: 50%; transform: translateY(-50%); z-index: 10;">ⓘ</span> <div class="tooltip">
 Select which community receives swap fees. The fee is split between the community and AquaVaults based on the community's active Growth Program share — Standard communities start at 50%, Founding at 60%, rising to 65% at Silver or 75% at Gold, with Partner status adding +10% (or 100% to AquaVaults if AquaVaults is selected). Communities are only available on chains where they have a configured recipient.
-</div> </div> <div class="community-dropdown" id="evmCommunityDropdown"> </div> </div> <div class="active-vault-pill rail-hidden-vault-pill" id="evmNetworkPill" aria-hidden="true"> <div class="vault-pill-header">Network:</div> <div class="vault-pill-address">—</div> </div> <div class="section"> <div class="constraints-container" id="evmConstraintsContainer"> <div class="constraints-header" onclick="evmToggleConstraints()"> <div class="constraints-title">⚙️ Swap Settings</div> <div class="constraints-preview-inline"> <span id="evmFeePreview">1.00%</span> • <span id="evmSlippagePreview">1.00%</span> • <span id="evmGasPreview">Auto</span> </div> </div> <div class="constraints-body"> <div class="constraint-field"> <div class="constraint-field-label tooltip-container" id="evmFeeTooltipContainer">
-💰 Platform Fee (in %)
-<span class="info-icon" onclick="evmToggleTooltip(event, 'evmFeeTooltipContainer')">ℹ</span> <div class="tooltip">
-Fee for using AquaVaults (separate from network/DEX fees). Split with the selected community based on its active Growth Program share (Standard floor 50/50, Founding floor 60/40, Silver 65/35, Gold 75/25, plus +10% to the community with Partner), or 100% to AquaVaults when AquaVaults is selected. Always charged in the sell token. Enforced server-side.
-</div> </div> <div class="constraint-field-input"> <div class="input-wrapper"> <input type="number" class="constraint-input" id="evmFeeInput" value="1.0" min="0.3" max="3" step="0.1" onchange="evmUpdateFeeDisplay()" /> <div class="arrows-overlay"> <button class="arrow-overlay" onclick="evmAdjustFee(0.1)">▴</button> <button class="arrow-overlay" onclick="evmAdjustFee(-0.1)">▾</button> </div> </div> </div> </div> <div class="constraint-field"> <div class="constraint-field-label tooltip-container" id="evmSlippageTooltipContainer">
+</div> </div> <div class="community-dropdown" id="evmCommunityDropdown"> </div> </div> <div class="active-vault-pill rail-hidden-vault-pill" id="evmNetworkPill" aria-hidden="true"> <div class="vault-pill-header">Network:</div> <div class="vault-pill-address">—</div> </div> <div class="section"> <div class="constraints-container" id="evmConstraintsContainer"> <div class="constraints-header" onclick="evmToggleConstraints()"> <div class="constraints-title">⚙️ Swap Settings</div> <div class="constraints-preview-inline"> <span id="evmFeePreview" hidden>1.00%</span><span id="evmSlippagePreview">1.00%</span> • <span id="evmGasPreview">Auto</span> </div> </div> <div class="constraints-body"> <div class="constraint-field"> <div class="constraint-field-label tooltip-container" id="evmSlippageTooltipContainer">
 📊 Slippage (in %)
 <span class="info-icon" onclick="evmToggleTooltip(event, 'evmSlippageTooltipContainer')">ℹ</span> <div class="tooltip">
 Maximum price movement tolerance during swap. Higher slippage allows faster execution but may result in less favorable rates.
@@ -39,7 +35,24 @@ Maximum price movement tolerance during swap. Higher slippage allows faster exec
 <span class="info-icon" onclick="evmToggleTooltip(event, 'evmGasTooltipContainer')">ℹ</span> <div class="tooltip">
 Best-effort priority fee tuning. Auto uses your wallet's default. Fast/Turbo raise the priority fee to help include in busy blocks. Overrides are best-effort — your wallet may ignore them.
 </div> </div> <div class="constraint-field-input"> <select class="constraint-select" id="evmGasSelect" onchange="evmUpdateGasDisplay()"> <option value="auto">Auto (wallet default)</option> <option value="standard">Standard (+15% priority)</option> <option value="fast">Fast (+35% priority)</option> <option value="turbo">Turbo (+75% priority)</option> </select> </div> </div> </div> </div> </div> <button class="btn btn-secondary" onclick="evmCheckSettings()" type="button">📋 Check Settings</button> <button class="btn btn-secondary" onclick="openEvmShareModal()" type="button">🔗 Generate Share Link</button> </aside> <div class="card-shell"> <div class="swap-card"> <div id="panelEvmSwap"> <div class="section swap-form"> <div class="form-row"> <label class="form-label">From</label> <select class="form-select" id="evmFromSelect" onchange="evmHandleTokenChange()"> <option value="">Select network first</option> <option value="__custom__" style="border-top: 2px solid #4f46e5; margin-top: 0.25rem;">🔍 Search / Paste Contract Address</option> </select> </div> <div class="tooltip-container flip-tooltip"> <button class="flip-button" id="evmFlipBtn" type="button" aria-label="Flip From / To">⇅</button> <div class="tooltip">Flip From / To</div> </div> <div class="form-row"> <label class="form-label">To</label> <select class="form-select" id="evmToSelect" onchange="evmHandleTokenChange()"> <option value="">Select network first</option> <option value="__custom__" style="border-top: 2px solid #4f46e5; margin-top: 0.25rem;">🔍 Search / Paste Contract Address</option> </select> </div> <div class="form-row"> <div class="amount-label-row"> <label class="form-label">Amount</label> <div class="info-row balance-inline" id="evmBalanceDisplay">Balance: —</div> </div> <div style="position: relative; display: flex; align-items: center; gap: 0.5rem;"> <input type="text" class="form-input" id="evmAmountInput" placeholder="0.00" oninput="evmHandleAmountChange()" style="flex: 1;" /> <button class="btn-max" onclick="evmHandleMaxClick()" type="button">MAX</button> </div> </div> </div> <div class="section outcome-section"> <div class="info-row" id="evmEstimateDisplay">Estimated output: —</div> <div class="info-row" id="evmFeeBreakdown">Fee: —</div> <label class="info-row" style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;"> <input type="checkbox" id="evmApproveMax" /> <span>Approve unlimited (skips future approval prompts for this token)</span> </label> <button class="btn btn-primary" id="evmSwapBtn" onclick="evmHandleSwap()" disabled style="width: 100%;">Swap</button> <div id="evmStatusDisplay" style="margin-top: 0.4rem; font-size: 0.85rem; word-break: break-all;">
-</div> </div> </div> </div> </div><aside class="evm-support-panel"><span>YOUR SWAP SUPPORTS</span><h3>Community-directed EVM activity</h3><p>Select a supported community and AquaVaults routes the applicable share of your chosen platform fee to its configured recipient on that network.</p><div class="evm-support-networks"><b>Supported networks remain visible</b><span>Choose the network first, then the community and token pair available on that chain.</span></div><div class="evm-support-networks"><b>Non-custodial execution</b><span>Review approvals, network fees and the final wallet prompt before signing.</span></div></aside><div class="rail-actions-mobile"> <button class="btn btn-secondary" onclick="evmCheckSettings()" type="button">📋 Check Settings</button> <button class="btn btn-secondary" onclick="openEvmShareModal()" type="button">🔗 Generate Share Link</button> </div> </div> <div class="debug-console-shell"> <div class="debug-console-header"> <div class="debug-console-title">🖥️ Activity Log</div> <div class="debug-console-status" id="debugStatusIndicator">Initializing…</div> </div> <div class="debug-console-content"> <div class="debug-console-controls"> <button class="debug-control-btn danger" onclick="clearDebugLog()">🗑️ Clear</button> <button class="debug-control-btn primary" onclick="exportDebugLogs()">💾 Export</button> </div> <div class="debug-log-display" id="debugLogDisplay"> <div class="debug-log-entry info"> <span class="debug-log-time">[System]</span> <span class="debug-log-message">Initializing EVM swap interface</span> </div> </div> <div class="debug-stats-section"> <div class="debug-stats-grid"> <div class="debug-stat-item"> <div class="debug-stat-label">Total</div> <div class="debug-stat-value" id="debugStatTotal">1</div> </div> <div class="debug-stat-item"> <div class="debug-stat-label">Errors</div> <div class="debug-stat-value" id="debugStatErrors">0</div> </div> <div class="debug-stat-item"> <div class="debug-stat-label">Warnings</div> <div class="debug-stat-value" id="debugStatWarnings">0</div> </div> <div class="debug-stat-item"> <div class="debug-stat-label">Success</div> <div class="debug-stat-value" id="debugStatSuccess">0</div> </div> </div> </div> </div> </div> </div> <div id="footer-container">
+</div> </div> </div> </div> </div><aside class="evm-support-panel"><span>YOUR SWAP SUPPORTS</span>
+<img id="evmSupportLogo" width="56" height="56" alt="" hidden>
+<h3>Community-directed EVM activity</h3>
+<div class="evm-support-fee">
+  <div class="evm-fee-heading">
+    <small>Your Platform Fee</small>
+    <input type="number" id="evmFeeInput" value="1.0" min="0.3" max="3" step="0.1" onchange="evmUpdateFeeDisplay()" hidden>
+    <div class="swap-support-fee-row">
+      <b id="evmSupportFee" role="spinbutton" tabindex="0" aria-label="Platform fee" aria-valuemin="0.3" aria-valuemax="3" aria-valuenow="1" aria-valuetext="1.0%">1.0%</b>
+      <div class="swap-support-fee-control">
+        <button type="button" aria-label="Increase platform fee" aria-controls="evmSupportFee" onclick="evmAdjustFee(0.1)">▴</button>
+        <button type="button" aria-label="Decrease platform fee" aria-controls="evmSupportFee" onclick="evmAdjustFee(-0.1)">▾</button>
+      </div>
+    </div>
+  </div>
+  <details><summary>How fees work</summary>Fee for using AquaVaults (separate from network/DEX fees). Split with the selected community based on its active Growth Program share (Standard floor 50/50, Founding floor 60/40, Silver 65/35, Gold 75/25, plus +10% to the community with Partner), or 100% to AquaVaults when AquaVaults is selected. Always charged in the sell token. Enforced server-side.</details>
+</div>
+<p>Select a supported community and AquaVaults routes the applicable share of your chosen platform fee to its configured recipient on that network.</p><div class="evm-support-networks"><b>Supported networks remain visible</b><span>Choose the network first, then the community and token pair available on that chain.</span></div><div class="evm-support-networks"><b>Non-custodial execution</b><span>Review approvals, network fees and the final wallet prompt before signing.</span></div></aside><div class="rail-actions-mobile"> <button class="btn btn-secondary" onclick="evmCheckSettings()" type="button">📋 Check Settings</button> <button class="btn btn-secondary" onclick="openEvmShareModal()" type="button">🔗 Generate Share Link</button> </div> </div> <div class="debug-console-shell"> <div class="debug-console-header"> <div class="debug-console-title">🖥️ Activity Log</div> <div class="debug-console-status" id="debugStatusIndicator">Initializing…</div> </div> <div class="debug-console-content"> <div class="debug-console-controls"> <button class="debug-control-btn danger" onclick="clearDebugLog()">🗑️ Clear</button> <button class="debug-control-btn primary" onclick="exportDebugLogs()">💾 Export</button> </div> <div class="debug-log-display" id="debugLogDisplay"> <div class="debug-log-entry info"> <span class="debug-log-time">[System]</span> <span class="debug-log-message">Initializing EVM swap interface</span> </div> </div> <div class="debug-stats-section"> <div class="debug-stats-grid"> <div class="debug-stat-item"> <div class="debug-stat-label">Total</div> <div class="debug-stat-value" id="debugStatTotal">1</div> </div> <div class="debug-stat-item"> <div class="debug-stat-label">Errors</div> <div class="debug-stat-value" id="debugStatErrors">0</div> </div> <div class="debug-stat-item"> <div class="debug-stat-label">Warnings</div> <div class="debug-stat-value" id="debugStatWarnings">0</div> </div> <div class="debug-stat-item"> <div class="debug-stat-label">Success</div> <div class="debug-stat-value" id="debugStatSuccess">0</div> </div> </div> </div> </div> </div> </div> <div id="footer-container">
 </div> </div> <div class="evm-attribution" style="max-width:480px; margin:0.5rem auto 1rem; text-align:center; font-size:0.72rem; color:#94a3b8; line-height:1.4;">
 Token discovery powered by
 <a href="https://dexscreener.com" target="_blank" rel="noopener noreferrer" style="color:#c7d2fe; text-decoration:none;">DexScreener</a>
@@ -76,6 +89,23 @@ document.addEventListener('DOMContentLoaded', function () {
   const network = document.getElementById('chainSelect');
   const title = panel.querySelector('h3');
   const copy = panel.querySelector('p');
+  const logo = document.getElementById('evmSupportLogo');
+  const rate = document.getElementById('evmSupportFee');
+  const control = panel.querySelector('.evm-support-fee');
+  const settings = document.getElementById('evmConstraintsContainer').closest('.section');
+  const narrow = matchMedia('(max-width:950px)');
+  function placeFee() {
+    // Keep one fee and one set of handlers across orientation changes.
+    if (narrow.matches) settings.before(control);
+    else title.after(control);
+  }
+  placeFee();
+  narrow.addEventListener('change', placeFee);
+  rate.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
+    event.preventDefault();
+    evmAdjustFee(event.key === 'ArrowUp' ? 0.1 : -0.1);
+  });
   const defaultTitle = title.textContent;
   const defaultCopy = copy.textContent;
   title.setAttribute('aria-live', 'polite');
@@ -83,18 +113,24 @@ document.addEventListener('DOMContentLoaded', function () {
     const name = selected.querySelector('.community-selected-name')?.textContent.trim();
     const chain = network.selectedOptions[0]?.textContent.trim();
     title.textContent = name || defaultTitle;
+    const source = selected.querySelector('.community-selected-logo')?.src;
+    logo.hidden = !source;
+    if (source && logo.src !== source) logo.src = source;
+    const value = fee.valueAsNumber;
+    rate.textContent = Number.isFinite(value) ? value.toFixed(1) + '%' : '—';
+    rate.setAttribute('aria-valuenow', fee.value);
+    rate.setAttribute('aria-valuetext', rate.textContent);
     if (!name || !chain || !network.value || !Number.isFinite(fee.valueAsNumber)) {
       copy.textContent = defaultCopy;
       return;
     }
-    const rate = fee.valueAsNumber.toFixed(2) + '%';
-    copy.textContent = 'Platform fee on ' + chain + ' — ' + rate + '. ' +
+    copy.textContent = 'On ' + chain + ', ' +
       (name === 'AquaVaults' ? 'AquaVaults receives the full platform fee.' :
-        'The selected community receives its applicable share of this fee.');
+        name + ' receives its applicable share of the platform fee.');
   }
   const observer = new MutationObserver(refreshSupport);
   for (const source of [selected, preview, network]) {
-    observer.observe(source, { childList: true, subtree: true, characterData: true });
+    observer.observe(source, { childList: true, subtree: true, characterData: true, attributeFilter: ['src'] });
   }
   network.addEventListener('change', refreshSupport);
   fee.addEventListener('input', refreshSupport);

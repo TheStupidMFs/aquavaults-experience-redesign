@@ -74,9 +74,9 @@ body.limit-redesign-active #advancedHeader:focus-visible,body.limit-redesign-act
 .limit-platform-note > span { display: block; color: #55def2; font-size: .7rem; font-weight: 800; letter-spacing: .12em; }
 .limit-platform-note strong { display: block; margin-top: .3rem; color: #f4f9fc; }
 .limit-platform-note p { max-width: 56rem; margin: .35rem 0 0; color: #9eb0be; line-height: 1.55; }
-#feePercentInput[readonly] { color: #8eefff; cursor: not-allowed; opacity: .82; }
 @media (max-width: 760px) {
-  .limit-flow { grid-template-columns: 1fr 1fr; }
-  .limit-flow > div:nth-child(2) { border-right: 0; }
-  .limit-flow > div:nth-child(-n+2) { border-bottom: 1px solid rgba(104, 211, 255, .12); }
+  .limit-flow { grid-template-columns: minmax(0,1fr); padding:10px 14px; }
+  .limit-flow > div { grid-template-columns:26px minmax(0,1fr); padding:10px 6px; gap:3px 10px; border-right:0; }
+  .limit-flow > div:not(:last-child) { border-bottom:1px solid rgba(104,211,255,.12); }
+  .limit-flow b { display:grid; place-items:center; align-self:center; width:25px; height:25px; border:1px solid rgba(75,196,232,.22); border-radius:7px; font-size:10px; }
 }

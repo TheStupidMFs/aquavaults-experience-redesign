@@ -501,7 +501,22 @@ function repairLpCapability(){return {ok:true,ready:false,actions:{create_positi
 const repairReadFixtures={
  '/api/lp/community-pools':req=>repairLpCommunityPools(req),
  '/api/lp/search':req=>repairLpSearch(req),
- '/api/lp/positions':()=>({ok:true,positions:[],source:'synthetic-design-only'}),
+ // Read-only LP fixtures for the demo wallet. Signing and transfers stay disabled.
+ '/api/lp/positions':()=>({ok:true,source:'synthetic-design-only',positions:[{
+   positionAddress:'DESIGN_POSITION_ALPHA',poolAddress:repairLpPools[0].poolAddress,
+   tokenAMint:demoMintSol,tokenBMint:demoMintUSDC,collectFeeMode:0,
+   tokenASymbol:'SOL',tokenBSymbol:'USDC',tokenADecimals:9,tokenBDecimals:6,
+   currentTokenAAmount:'250000000',currentTokenBAmount:'30000000',
+   expectedGrossA:'12000000',expectedGrossB:'3500000',
+   communityId:'design-demo',routingStatus:'both_token_routes_ready',
+   routingStatusLabel:'Demo position',overlay:{routeSelectionSupported:true,defaultSupportBps:1000}
+ }]}),
+ '/api/lp/position-preference':()=>({ok:true,preference:{communityId:'design-demo',supportBps:1000}}),
+ '/api/lp/routes':req=>({ok:true,routes:[
+  {communityId:'design-demo',label:'Demo community',feeVault:'DEMO_ROUTE_A'},
+  {communityId:'example-one',label:'Example community',feeVault:'DEMO_ROUTE_B'}
+ ].map(route=>({...route,tokenMint:req.searchParams.get('tokenMint')}))}),
+ '/api/lp/liquidity/history':()=>({ok:true,items:[]}),
  '/api/lp/liquidity/capability':()=>repairLpCapability(),
  '/api/lp/liquidity/remove/capability':()=>repairLpCapability(),
  '/api/lp/claim-fund/history':()=>({ok:true,claims:[],source:'synthetic-design-only'}),
@@ -839,9 +854,12 @@ GET['/api/volume/stats/global-sol'] = () => ({
  solMint:demoMintSol,solLamportsTotal:stage5GlobalLamports,updatedAt:stage4Now
 });
 GET['/api/volume/stats/leaderboard-sol'] = () => ({
- updatedAt:stage4Now,
+ updatedAt:stage4Now,previewOnly:true,
  leaderboard:stage5PublicRows.map(([communityId,sol],i)=>({
-  rank:i+1,communityId,totalSolLamports:stage5Lamports(sol),topTokens:[]
+  rank:i+1,communityId,totalSolLamports:stage5Lamports(sol),topTokens:[],
+  // Deterministic example counts for testing each independent sort.
+  verifiedSupporters: 220 + (i * 283) % 1277,
+  monthlyLoyaltyUsers: 18 + (i * 43) % 181
  })),
  platform:{communityId:'aquavaults',totalSolLamports:stage5Lamports(stage5PlatformSol)}
 });

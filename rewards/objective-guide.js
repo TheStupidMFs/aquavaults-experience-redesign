@@ -5,7 +5,7 @@
 const routes={
  swap:{href:'../swapper/swap/swap-card.html',label:'Open Swap',detail:'Use the Swap tool. Only eligible, verified activity can count toward Rewards.'},
  autoswap:{href:'../swapper/autoswap/',label:'Explore AutoSwap',detail:'Review the AutoSwap setup and eligibility rules before creating an automation.'},
- coop:{href:'../coop-rig/',label:'Explore Co-Op',detail:'Review Co-Op participation and cycle requirements. Participation does not automatically guarantee points.'},
+ coop:{detail:'Co-Op has been retired. Existing records are available in your account history.'},
  communities:{href:'../community-affiliates/',label:'Explore Communities',detail:'Discover communities and review which actions qualify under the published Rewards rules.'},
  account:{href:'../account/',label:'Open Account',detail:'Check account connection and participation status. Backend verification determines eligibility.'}
 };
@@ -33,7 +33,7 @@ function enhance(container){
   const p=document.createElement('p');
   p.textContent=key?routes[key].detail:'Check the published task requirements above. Only verified activity that meets the current cycle rules can earn points.';
   content.append(p);
-  if(key){
+  if(key && routes[key].href){
    const a=document.createElement('a');a.href=routes[key].href;a.textContent=routes[key].label+' ↗';a.className='av-reward-guidance-link';content.append(a);
   }
   const note=document.createElement('small');note.textContent='This shortcut does not complete the objective. Qualification and awards are verified by AquaVaults.';content.append(note);

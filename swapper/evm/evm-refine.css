@@ -83,3 +83,19 @@ body.evm-redesign-active .trade-shell .btn-secondary {white-space:normal;font-si
   .evm-flow {grid-template-columns:minmax(0,1fr)}
   .evm-flow > div:not(:last-child) {border-right:0;border-bottom:1px solid rgba(104,211,255,.12)}
 }
+
+#evmSupportLogo:not([hidden]) {
+  display:block;object-fit:contain;border-radius:50%;margin:14px 0 6px;
+  box-shadow:0 0 18px rgba(95,225,236,.12);
+}
+#evmFeePreview[hidden], #evmFeeInput[hidden] {display:none!important}
+#evmSlippagePreview::before {content:"Slippage "}
+.evm-support-fee {padding:12px 0;border-block:1px solid var(--av-line);margin:12px 0}
+.evm-support-fee small {color:#adc6ce;font-size:12px}
+.evm-support-fee details {font-size:12px;line-height:1.55;color:#9cb2c0}
+.evm-support-fee summary {cursor:pointer;color:#83d7e2}
+@media(max-width:950px) {
+  #evmSupportLogo:not([hidden]) {display:none}
+  .evm-support-fee {margin:0;padding:4px 10px 10px}
+  .evm-fee-heading {display:flex;align-items:center;justify-content:space-between}
+}
