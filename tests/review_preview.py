@@ -69,6 +69,7 @@ def check(page, root, mobile):
     share = page.locator('button[onclick*="ShareModal"]:visible')
     assert share.count() == 1
     share.click()
+    page.wait_for_function("document.querySelector('#sharePreviewImg')?.naturalWidth > 0")
     url = page.locator("textarea:visible").first.input_value()
     assert url.startswith(root + "swapper/swap/swap-card.html?")
     page.keyboard.press("Escape")
@@ -92,6 +93,7 @@ def check(page, root, mobile):
         page.locator(".community-dropdown-item").filter(has_text="Knights Demplar").first.click()
         page.wait_for_function("id => document.querySelector(id).src.includes('demplar') && document.querySelector(id).naturalWidth > 0", arg=logo)
     share.click()
+    page.wait_for_function("document.querySelector('#sharePreviewImg')?.naturalWidth > 0")
     assert page.locator("textarea:visible").first.input_value().startswith(root + "swapper/evm/swap-card.html?")
     page.keyboard.press("Escape")
     parent = ".utility-rail" if mobile else ".evm-support-panel"
@@ -133,6 +135,29 @@ def check(page, root, mobile):
     assert page.inner_text("#applySubmit") == "Check application fields"
     page.click("#applySubmit")
     assert "Nothing was submitted" in page.inner_text("#applyResult")
+
+    visit("pool-preview/pools-dashboard.html")
+    if mobile:
+        page.click("#mobileHamburger")
+        assert page.evaluate("document.activeElement.matches('.mobile-close')")
+        page.keyboard.press("Escape")
+        assert page.evaluate("document.activeElement.id === 'mobileHamburger'")
+    else:
+        page.press(".nav-dropdown-toggle", "Enter")
+        assert page.is_visible("#previewPages")
+        page.keyboard.press("Escape")
+        assert not page.is_visible("#previewPages")
+    for tab in page.locator(".tab-btn").all():
+        tab.click()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    assert page.locator(".tx-table td:last-child").evaluate_all(
+        "cells => cells.length > 0 && cells.every(c => c.getBoundingClientRect().right <= innerWidth)"
+    )
+    visit("pond/swapper.html")
+    before = page.inner_text("#affiliateIndicator")
+    page.click("#affiliateToggle")
+    assert page.inner_text("#affiliateIndicator") != before
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     print("PASS", page.viewport_size["width"], flush=True)
 
 

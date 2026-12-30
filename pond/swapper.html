@@ -66,7 +66,14 @@
     .content-disabled { opacity: 0.4; pointer-events: none; }
     .api-key-hint { font-size: 0.75rem; color: #94a3b8; margin: 0.5rem 0; }
     .api-key-masked { font-family: monospace; font-size: 0.75rem; color: #818cf8; }
+    .affiliate-1, .toggle-active-1 { color: #04290d; }
+    .toggle-inactive { color: #b5c5d8; }
     @media(max-width:600px) {
+      .toggle-label {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px}
+      .toggle-option {min-width:0;padding:8px 3px;overflow-wrap:anywhere;font-size:0.94rem}
+      .toggle-label input[type="checkbox"] {margin:0;max-width:none}
+      .controls-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+      .controls-grid input {margin-inline:0;max-width:100%}
       body {margin:0;padding:14px}
       input,select,button {max-width:calc(100% - 1rem);box-sizing:border-box}
       pre {white-space:pre-wrap;overflow-wrap:anywhere}
@@ -84,7 +91,7 @@
         <label class="toggle-label">
           <span id="affiliate1Label" class="toggle-option">
           Pond0x<br><small>(Swap Rewards &</small><br><small>Mining Boost)</small></span>
-          <input type="checkbox" id="affiliateToggle" />
+          <input type="checkbox" id="affiliateToggle" aria-label="Use AquaVaults instead of Pond0x" />
           <span id="affiliate2Label" class="toggle-option">
           AquaVaults<br><small>(Support Development)</small></span>
         </label>

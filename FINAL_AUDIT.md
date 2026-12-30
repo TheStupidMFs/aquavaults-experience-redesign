@@ -10,7 +10,7 @@
 | --- | --- |
 | Chromium at 390 × 844 and 1366 × 900 | 92 pages and redirects at each width, 184 checks. All loaded without uncaught JavaScript errors, failed local requests or horizontal page overflow. |
 | Smaller phone and tablet | 10 selected screens at both 320 and 820 pixels. All 20 checks passed. These included the estimator, team controls, directory and listing form. |
-| Local references | 1,493 references across 92 pages and 57 stylesheets resolved under the project subdirectory. Six shared fragments and templates are counted separately. |
+| Local references | 1,481 references across 92 pages and 57 stylesheets resolved under the project subdirectory. Six shared fragments and templates are counted separately. |
 | Chromium and WebKit | The main review flow passed at both 390 and 1366 pixels in both engines. It covers the spotlight, leaderboard, filters, fees, community logos, LP preview, campaign bonuses and Discord input. |
 | Vault media | Eight scenarios per engine, including blocked autoplay, reduced motion, a failed request and retry, WebM fallback, phone, tablet and desktop playback. Each case checks moving video plus manual pause and resume. |
 | Embedded widget | All 58 built-in checks passed on both screen sizes, including comparison with the current public community registry. |
@@ -31,6 +31,26 @@ These are automated browser checks with targeted visual and interaction reviews.
 | LP | Community, routing and Meteora search views use sample data. The positions view recalculates the support split. The import action remains disabled. Real claims and transfers remain blocked in the preview. |
 | Rewards, campaigns and Co-Op | Campaign copy defers to each campaign’s published rules. The standard divided format adds 10 and 5 percentage points for first and second in each division. Retired Co-Op entry points redirect. Historical records and published rules are preserved. |
 | Get Listed and Wheel | The Discord field is included in form data. Spacing was reviewed on mobile and desktop. The free spinner was exercised with sample names. Paid purchases and public result publication require separate testing. |
+
+## Second interaction pass
+
+The second sweep covered all 92 routes at 360 × 800 and 1280 × 768. All 184 checks passed after corrections, with no uncaught script errors, failed local requests or page overflow. All five standalone pool pages and the Pond swapper also fit at 320 pixels. The main navigation was exercised at 320, 390, 844, 1024 and 1366 pixels, including landscape and repeated visits. These are the fixes most likely to matter during a demonstration.
+
+| Action | Expected result |
+| --- | --- |
+| Open Tools on a small screen | The first option is in view. Scrolling reaches Learn Hub. The wallet row stays clear of the links. Escape closes Tools first, then the navigation panel. |
+| Share a Solana or EVM swap | Both dialogs load the selected artwork. The generated preview URL restores the community, token pair and applicable EVM chain. Check Settings and Share are available on small phones. |
+| Review an AutoSwap setup | The summary follows random amounts, wait times and additional pairs. Go to Swap Settings expands the controls. Review still uses the existing engine settings. |
+| Edit a profile, then cancel | Reopening the editor drops the unsaved image. Overview returns to the overview panel, and an empty favorites list finishes loading. |
+| Save a community | The same 10-favorite limit applies in both views. The directory explains how to make space and reports storage failures. |
+| Switch between LP pools and positions | Browser Back, Forward and reload preserve the appropriate view and community query. |
+| Open Get Listed | Preview mode checks the fields without sending or saving the application. Optional web links require HTTPS. An invalid referral has a direct-application recovery link. |
+| Load names into Wheel | The instructions use the button's current name. |
+| Open the older pool dashboard and Pond swapper | The transaction list keeps amounts and statuses in view. The tabs and affiliate switch fit at 320 pixels. The standalone pool pages share keyboard and touch navigation. |
+
+The original artwork remains in the repository. The 22 full-size community assets total 12,653,921 bytes. The corresponding display icons total 207,634 bytes. The header and footer use a 33,118-byte wordmark. Transfer savings vary with the selected page, visible icons and browser cache. The optional `iconLogo` field supplies a thumbnail. Listings without a thumbnail fall back to their original logo.
+
+For maintenance, rerun the expanded [browser checks](tests/review_preview.py) after changing navigation, profile controls, generated links, LP tabs or the listing form. Before launch, confirm that the production service accepts the same application fields and validates real referrals. The design preview never verifies an applicant or processes a transaction.
 
 ## Before production
 
