@@ -1,19 +1,19 @@
-<header class="app-header"> <a href="/" class="header-center av-brand"><span class="av-brand-mark"><img src="/assets/redesign/AquaVaults%20Glossy%20Hexagonal%20Logo.png" alt="AquaVaults" class="av-glossy-logo"></span></a> <div class="header-right"> <div class="header-wallet-info" id="headerWalletInfo" style="display: none;"> <div class="header-wallet-address" id="headerWalletAddress">—</div> </div> <button class="header-connect-btn" id="headerConnectBtn">Connect Wallet</button> <div id="av-wallet"></div> </div> <nav class="page-nav">
+<header class="app-header"> <a href="/" class="header-center av-brand"><span class="av-brand-mark"><img src="/assets/thumbs/aquavaults-wordmark.webp" alt="AquaVaults" class="av-glossy-logo"></span></a> <div class="header-right"> <div class="header-wallet-info" id="headerWalletInfo" style="display: none;"> <div class="header-wallet-address" id="headerWalletAddress">—</div> </div> <button class="header-connect-btn" id="headerConnectBtn">Connect Wallet</button> <div id="av-wallet"></div> </div> <nav class="page-nav" id="avMainNav" aria-label="Main navigation">
 <a href="/" class="nav-tab" data-page="home">Home</a>
 <a href="/swap" class="nav-tab" data-page="swap">Swap</a>
 <a href="/communities" class="nav-tab nav-community" data-page="communities">Communities</a>
 <a href="/rewards" class="nav-tab" data-page="rewards">Rewards</a>
 <a href="/account/" class="nav-tab" data-page="account">Account</a>
 <div class="nav-dropdown" data-page="tools">
-<button class="nav-tab nav-dropdown-trigger" type="button" aria-haspopup="true" aria-expanded="false">Tools <span class="nav-caret" aria-hidden="true">▾</span></button>
-<div class="nav-dropdown-menu" role="menu" aria-label="Tools navigation">
+<button class="nav-tab nav-dropdown-trigger" type="button" aria-controls="avToolsMenu" aria-expanded="false">Tools <span class="nav-caret" aria-hidden="true">▾</span></button>
+<div class="nav-dropdown-menu" id="avToolsMenu">
 <div class="nav-section">
-<a href="/autoswap" class="nav-dropdown-item" data-page="autoswap" role="menuitem">AutoSwap</a>
-<a href="/limit-order" class="nav-dropdown-item" data-page="limit-order" role="menuitem">Limit Orders</a>
-<a href="/evm-swap" class="nav-dropdown-item" data-page="evm-swap" role="menuitem">EVM Swap</a>
-<a href="/lp" class="nav-dropdown-item" data-page="lp" role="menuitem">LP System</a>
-<a href="/campaigns" class="nav-dropdown-item" data-page="campaigns" role="menuitem">Campaigns</a>
-<a href="/wheel/" class="nav-dropdown-item" data-page="wheel" role="menuitem">Wheel Spinner</a>
-<a href="/learn/" class="nav-dropdown-item" data-page="learn" role="menuitem">Learn Hub</a>
+<a href="/autoswap" class="nav-dropdown-item" data-page="autoswap">AutoSwap</a>
+<a href="/limit-order" class="nav-dropdown-item" data-page="limit-order">Limit Orders</a>
+<a href="/evm-swap" class="nav-dropdown-item" data-page="evm-swap">EVM Swap</a>
+<a href="/lp" class="nav-dropdown-item" data-page="lp">LP System</a>
+<a href="/campaigns" class="nav-dropdown-item" data-page="campaigns">Campaigns</a>
+<a href="/wheel/" class="nav-dropdown-item" data-page="wheel">Wheel Spinner</a>
+<a href="/learn/" class="nav-dropdown-item" data-page="learn">Learn Hub</a>
 </div></div></div>
-</nav> <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false"></button> </header>
+</nav> <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="avMainNav" aria-expanded="false"></button> </header>

@@ -7,7 +7,7 @@ const $=id=>document.getElementById(id),KEY='av-preview-community-favorites';
 let request=0;
 function wallet(){return ($('accountProfileWallet')?.textContent||'').trim()}
 function el(tag,cls,label){const n=document.createElement(tag);if(cls)n.className=cls;if(label!=null)n.textContent=label;return n}
-function ids(){try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a.filter(x=>typeof x==='string').slice(0,10):[]}catch{return []}}
+function ids(){try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?[...new Set(a.filter(x=>typeof x==='string'))]:[]}catch{return []}}
 function getRegistry(){try{return window.CommunityRegistry?.getAll?.()||[]}catch{return []}}
 function show(active){
  const shell=$('accountDashboard'),section=$('avCommunitiesSection');if(!shell||!section)return;
@@ -21,6 +21,7 @@ function message(value){$('avCommunitiesStatus').textContent=value}
 function render(items,isPreview){
  const host=$('avCommunitiesGrid');host.replaceChildren();
  $('avCommunitiesCount').textContent=items.length+' / 10';
+ if(isPreview)message('Favorites are saved only in this browser.');
  if(!items.length){
   const empty=el('div','av-my-communities-empty');
   empty.append(el('h3',null,'Your collection starts here.'),el('p',null,'Explore the communities building on AquaVaults and save the ones you want close.'));
@@ -35,7 +36,7 @@ function render(items,isPreview){
   const card=el('article','av-my-community');
   const top=el('div','av-my-community-top');
   const identity=el('div','av-my-community-identity');
-  const src=info.logo||info.image||info.icon;
+  const src=info.iconLogo||info.logo||info.image||info.icon;
   if(src&&typeof src==='string'&&!src.startsWith('data:')){
    const img=el('img');img.src=src.startsWith('http')?src:'../'+src.replace(/^\/+/, '');img.alt='';img.loading='lazy';img.onerror=()=>img.remove();identity.append(img);
   }
@@ -57,7 +58,7 @@ function render(items,isPreview){
    }catch{message('Could not remove this community. Please retry.');remove.disabled=false}
   });actions.append(remove);card.append(actions);host.append(card);
  });
- if(isPreview)message('Preview favorites are stored only in this browser, not in your wallet or AquaVaults account.');
+
 }
 async function refresh(){
  const token=++request,adapter=window.AquaVaultsFavoritesAdapter;
@@ -65,7 +66,7 @@ async function refresh(){
  if(adapter&&typeof adapter.list==='function'){
   try{const data=await adapter.list({wallet:wallet()});if(token!==request)return;if(!data||!Array.isArray(data.items))throw Error('Invalid favorites response');render(data.items.slice(0,10),false);message('Your saved communities');}
   catch{if(token!==request)return;message('Could not load your communities. Please retry.');$('avCommunitiesGrid').replaceChildren()}
- }else{render(ids(),true)}
+ }else{render(ids().slice(0,10),true)}
 }
 document.addEventListener('DOMContentLoaded',()=>{
  document.querySelectorAll('[data-my-communities-open]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();show(true)}));

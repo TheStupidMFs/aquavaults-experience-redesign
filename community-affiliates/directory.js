@@ -106,10 +106,26 @@
       ? (value / 1e9).toLocaleString(undefined, { maximumFractionDigits: 2 }) + ' SOL'
       : value.toLocaleString();
   }
-  var favorites = new Set();
-  try {
-    favorites = new Set(JSON.parse(localStorage.getItem('av-preview-community-favorites') || '[]'));
-  } catch (e) {}
+  const favoritesKey = 'av-preview-community-favorites';
+  const favoriteButton = document.getElementById('bpFavoriteBtn');
+  const favoriteStatus = document.createElement('div');
+  favoriteStatus.id = 'bpFavoriteStatus';
+  favoriteStatus.setAttribute('role', 'status');
+  document.getElementById('bpCommunityName').before(favoriteStatus);
+  function loadFavorites() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(favoritesKey) || '[]');
+      return new Set(Array.isArray(saved) ? saved.filter(id => typeof id === 'string') : []);
+    } catch { return new Set(); }
+  }
+  let favorites = loadFavorites();
+  function updateFavorite(message = '') {
+    const saved = favorites.has(selectedId);
+    favoriteButton.textContent = saved ? '♥' : '♡';
+    favoriteButton.setAttribute('aria-pressed', String(saved));
+    favoriteButton.title = saved ? 'Remove from favorites' : 'Save to favorites';
+    favoriteStatus.textContent = message;
+  }
   function previewPath(path) {
     if (!path) return '';
     if (/^https?:\/\//i.test(path)) return path;
@@ -164,7 +180,7 @@
       row.innerHTML =
         '<span class="community-rank"></span><span class="community-cell-identity"><img alt="" loading="lazy"><span><b></b><small></small></span></span><span class="community-data"></span>';
       row.querySelector('.community-rank').textContent = ranking && value == null ? '—' : position;
-      row.querySelector('img').src = previewPath(c.logo);
+      row.querySelector('img').src = previewPath(c.iconLogo || c.logo);
       row.querySelector('b').textContent = c.name;
       row.querySelector('small').textContent = context;
       const cell = row.querySelector('.community-data');
@@ -187,7 +203,7 @@
       : 'linear-gradient(180deg,rgba(2,12,23,.05),rgba(2,12,23,.82)),url("' +
         previewPath('/assets/redesign/community-environment.png') +
         '")';
-    document.getElementById('bpCommunityLogo').src = previewPath(c.logo);
+    document.getElementById('bpCommunityLogo').src = previewPath(c.iconLogo || c.logo);
     document.getElementById('bpCommunityLogo').alt = c.name;
     document.getElementById('bpCommunityName').textContent = c.name;
     document.getElementById('bpCommunityDescription').textContent = c.description;
@@ -205,7 +221,7 @@
     var site = document.getElementById('bpCommunityWebsite');
     site.href = c.website || c.nftUrl || '#';
     site.style.display = c.website || c.nftUrl ? 'inline-flex' : 'none';
-    document.getElementById('bpFavoriteBtn').textContent = favorites.has(c.id) ? '♥' : '♡';
+    updateFavorite();
     var socials = document.getElementById('bpCommunitySocials');
     socials.innerHTML = '';
     [
@@ -287,12 +303,33 @@
     resetPages();
   }
   for (const tab of tabs) tab.addEventListener('click', () => setView(tab.dataset.communityView));
-  document.getElementById('bpFavoriteBtn').addEventListener('click', function () {
-    if (favorites.has(selectedId)) favorites.delete(selectedId);
-    else favorites.add(selectedId);
-    localStorage.setItem('av-preview-community-favorites', JSON.stringify(Array.from(favorites)));
-    selectCommunity(selectedId);
+  favoriteButton.addEventListener('click', function () {
+    favorites = loadFavorites();
+    const next = new Set(favorites);
+    if (next.has(selectedId)) next.delete(selectedId);
+    else if (next.size >= 10) {
+      updateFavorite('Your 10 favorites are full. Remove one in My Communities first.');
+      return;
+    } else next.add(selectedId);
+    try {
+      localStorage.setItem(favoritesKey, JSON.stringify([...next]));
+    } catch {
+      updateFavorite('Could not save favorites. Allow storage in this browser and try again.');
+      return;
+    }
+    favorites = next;
+    updateFavorite(next.has(selectedId) ? 'Saved to My Communities on this browser.' : 'Removed from My Communities.');
+    renderRows();
   });
+  function syncFavorites() {
+    favorites = loadFavorites();
+    updateFavorite();
+    renderRows();
+  }
+  window.addEventListener('storage', e => {
+    if (e.key === favoritesKey || e.key === null) syncFavorites();
+  });
+  window.addEventListener('pageshow', e => { if (e.persisted) syncFavorites(); });
   window.addEventListener('DOMContentLoaded', function () {
     var requested = new URLSearchParams(location.search).get('community');
     var initial =

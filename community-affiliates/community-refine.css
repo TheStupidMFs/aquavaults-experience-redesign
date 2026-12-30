@@ -44,3 +44,6 @@
 #bpCommunityProfile.is-open {transition-property:opacity,transform!important}
 body.community-preview-open .community-workspace {z-index:12000}
 body.community-preview-open #header-container {visibility:hidden}
+
+#bpFavoriteStatus:not(:empty){margin:6px 0;color:#88e4fa;font-size:13px;line-height:1.5}
+#bpFavoriteBtn[aria-pressed=true]{color:#68ddff;border-color:#68ddff}

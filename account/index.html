@@ -28,14 +28,14 @@
     <div class="account-social-meta"><span>◉ Wallet connected</span><span>◆ Verified activity</span><span>♡ Community supporter</span></div>
   </div>
 </div>
-<div class="account-profile-tabs"><button class="active" type="button" data-profile-section="overview">Overview</button><button type="button" data-hub-jump="rewards">Rewards</button><button type="button" data-my-communities-open aria-pressed="false">My Communities</button><button type="button" data-activity-open aria-pressed="false">Activity</button><a href="#accountProfileName" data-profile-editor="edit">Settings</a></div>
+<div class="account-profile-tabs"><button class="active" type="button" data-profile-section="overview" data-hub-jump="overview">Overview</button><button type="button" data-hub-jump="rewards">Rewards</button><button type="button" data-my-communities-open aria-pressed="false">My Communities</button><button type="button" data-activity-open aria-pressed="false">Activity</button><a href="#accountProfileName" data-profile-editor="edit">Settings</a></div>
 <section id="avActivitySection" class="av-activity-section" hidden aria-label="Verified activity history">
- <div class="av-activity-head"><div><span class="av-activity-eyebrow">YOUR VERIFIED FOOTPRINT</span><h2>Activity</h2><p>Every meaningful action has a place here. Explore verified swaps, community support, Rewards progress and preserved program history.</p></div><button type="button" class="av-activity-back" id="avActivityBack">← Back to overview</button></div>
+ <div class="av-activity-head"><div><span class="av-activity-eyebrow">YOUR VERIFIED FOOTPRINT</span><h2>Activity</h2><p>Every meaningful action has a place here. Explore verified swaps, community support, Rewards progress and preserved program history.</p></div><button type="button" class="av-activity-back" id="avActivityBack" data-hub-jump="overview">← Back to overview</button></div>
  <div class="av-activity-toolbar"><div class="av-activity-filters" aria-label="Activity filters"><button type="button" class="active" data-activity-filter="all" aria-pressed="true">All activity</button><button type="button" data-activity-filter="swap" aria-pressed="false">Swaps</button><button type="button" data-activity-filter="community" aria-pressed="false">Communities</button><button type="button" data-activity-filter="rewards" aria-pressed="false">Rewards</button><button type="button" data-activity-filter="coop" aria-pressed="false">Co-Op history</button></div><button type="button" id="avActivityRefresh" class="av-activity-refresh">↻ Refresh</button></div>
  <p id="avActivityStatus" class="av-activity-status" role="status" aria-live="polite"></p><div id="avActivityList" class="av-activity-list" aria-live="polite"></div>
 </section>
 <section id="avCommunitiesSection" class="av-my-communities-section" hidden aria-label="My saved communities">
-<div class="av-my-communities-head"><div><span class="av-my-communities-kicker">YOUR CORNER OF AQUAVAULTS</span><h2>My Communities</h2><p>Keep the builders you believe in close. Your collection gives you a direct route back to the communities you choose to support.</p></div><button type="button" id="avCommunitiesBack" class="av-my-communities-back">← Back to overview</button></div>
+<div class="av-my-communities-head"><div><span class="av-my-communities-kicker">YOUR CORNER OF AQUAVAULTS</span><h2>My Communities</h2><p>Keep the builders you believe in close. Your collection gives you a direct route back to the communities you choose to support.</p></div><button type="button" id="avCommunitiesBack" data-hub-jump="overview" class="av-my-communities-back">← Back to overview</button></div>
 <div class="av-my-communities-toolbar"><span id="avCommunitiesCount" class="av-my-communities-count">0 / 10</span><button type="button" id="avCommunitiesRefresh" class="av-my-communities-refresh">↻ Refresh</button></div>
 <p id="avCommunitiesStatus" class="av-my-communities-status" role="status" aria-live="polite"></p>
 <div id="avCommunitiesGrid" class="av-my-communities-grid"></div>
@@ -90,12 +90,11 @@ document.addEventListener("click",function(e){
 (function(){
  function txt(id,value){var e=document.getElementById(id);if(e)e.textContent=value;}
  function syncProfileIdentity(){
-   if(window.__avProfilePreviewEdited)return;
    var wallet=document.getElementById('accountWallet'), name=document.getElementById('identityCurrentUsername'), display=document.getElementById('identityCurrentDisplayName');
    var n=(display&&display.textContent.trim()&&display.textContent.trim()!=='—')?display.textContent.trim():(name&&name.textContent.trim()&&name.textContent.trim()!=='—'?'@'+name.textContent.trim().replace(/^@/,''):'Your AquaVaults identity');
-   txt('accountProfileName',n);
+   if(!window.__avProfilePreviewEdited)txt('accountProfileName',n);
    var w=wallet?wallet.textContent.trim():'Connected wallet'; txt('accountProfileWallet',w||'Connected wallet');
-   var initial=document.getElementById('accountProfileInitial'); if(initial)initial.textContent=(n.replace(/^@/,'').charAt(0)||'A').toUpperCase();
+   var initial=document.getElementById('accountProfileInitial'); if(initial&&!window.__avProfilePreviewEdited)initial.textContent=(n.replace(/^@/,'').charAt(0)||'A').toUpperCase();
    var rewards=document.getElementById('accountRewardsState'), coop=document.getElementById('accountCoopState'), connector=document.getElementById('hubConnectorStatus');
    txt('profileRewardsBadge',rewards?'Rewards · '+rewards.textContent.trim():'Rewards');
    txt('profileCoopBadge',coop?'Co-Op archive · '+coop.textContent.trim():'Co-Op archive');

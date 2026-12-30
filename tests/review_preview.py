@@ -10,6 +10,17 @@ def check(page, root, mobile):
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
     visit("")
+    page.wait_for_selector(".app-header[data-header-bound]")
+    if mobile:
+        page.press(".nav-toggle", "Enter")
+        assert page.evaluate("document.activeElement.matches('.page-nav a')")
+    page.press(".nav-dropdown-trigger", "ArrowDown")
+    assert page.evaluate("document.activeElement.matches('.nav-dropdown-item')")
+    page.keyboard.press("Escape")
+    assert page.is_hidden(".nav-dropdown-menu")
+    if mobile:
+        page.keyboard.press("Escape")
+        assert page.evaluate("document.activeElement.matches('.nav-toggle')")
     links = page.locator("[data-volume-community]")
     page.wait_for_function("document.querySelector('[data-volume-community]').href.includes('community=pond0x')")
     assert links.count() == 6
@@ -40,6 +51,29 @@ def check(page, root, mobile):
     rows.first.click()
     assert page.locator("#bpCommunitySupport").get_attribute("href").endswith("community=stupidmfs")
 
+    page.keyboard.press("Escape")
+    assert page.evaluate("document.activeElement.matches('.community-table-row')")
+
+    visit("account/")
+    page.click('[data-my-communities-open]')
+    page.wait_for_function("!document.getElementById('avCommunitiesStatus').textContent.includes('Loading')")
+    page.click('#avCommunitiesBack')
+    page.click('.account-profile-tabs [data-hub-jump="rewards"]')
+    page.click('[data-profile-section="overview"]')
+    assert page.is_visible('[data-hub-panel="overview"]')
+    page.click('[data-profile-editor=edit]')
+    page.click('#avProfileCancel')
+    assert page.evaluate("document.activeElement.matches('[data-profile-editor=edit]')")
+
+    visit("swapper/swap/swap-card.html")
+    share = page.locator('button[onclick*="ShareModal"]:visible')
+    assert share.count() == 1
+    share.click()
+    url = page.locator("textarea:visible").first.input_value()
+    assert url.startswith(root + "swapper/swap/swap-card.html?")
+    page.keyboard.press("Escape")
+    assert not page.locator("textarea:visible").count()
+
     visit("swapper/limit-order/limit-order.html")
     tops = page.locator(".limit-flow > div").evaluate_all("nodes => nodes.map(n => n.offsetTop)")
     assert len(set(tops)) == (4 if mobile else 1)
@@ -57,6 +91,9 @@ def check(page, root, mobile):
         page.locator(".community-selected").first.click()
         page.locator(".community-dropdown-item").filter(has_text="Knights Demplar").first.click()
         page.wait_for_function("id => document.querySelector(id).src.includes('demplar') && document.querySelector(id).naturalWidth > 0", arg=logo)
+    share.click()
+    assert page.locator("textarea:visible").first.input_value().startswith(root + "swapper/evm/swap-card.html?")
+    page.keyboard.press("Escape")
     parent = ".utility-rail" if mobile else ".evm-support-panel"
     assert page.is_visible(parent + " #evmSupportFee")
     assert page.locator("#evmConstraintsContainer #evmFeeInput").count() == 0
@@ -77,6 +114,12 @@ def check(page, root, mobile):
     assert "0.875 USDC" in page.inner_text("#lpPositionsTab")
     assert page.is_disabled(".lp-claim-route-btn")
 
+    assert page.url.endswith("#lpPositionsTab")
+    page.go_back()
+    page.wait_for_selector("#lpExploreTab")
+    page.go_forward()
+    page.wait_for_selector("#lpPositionsTab")
+
     visit("campaigns/")
     bonus = page.inner_text(".campaign-bonus")
     assert "+10 percentage points" in bonus and "+5 percentage points" in bonus
@@ -84,6 +127,12 @@ def check(page, root, mobile):
     discord = page.locator('input[name="discord"]')
     discord.fill("https://discord.gg/demo")
     assert discord.evaluate("el => el.checkValidity() && new FormData(el.form).get('discord') === el.value")
+    discord.fill("http://discord.gg/demo")
+    assert not discord.evaluate("el => el.checkValidity()")
+    discord.fill("https://discord.gg/demo")
+    assert page.inner_text("#applySubmit") == "Check application fields"
+    page.click("#applySubmit")
+    assert "Nothing was submitted" in page.inner_text("#applyResult")
     print("PASS", page.viewport_size["width"], flush=True)
 
 

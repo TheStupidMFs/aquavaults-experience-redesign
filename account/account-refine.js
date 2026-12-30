@@ -14,6 +14,35 @@
   document.addEventListener('DOMContentLoaded', function () {
     setText('.account-hero h1', 'Your activity. One home.');
     setText('.account-hero > p', 'Build your public identity, track Rewards progress, revisit the communities you support and see your verified activity in one place.');
+    const dashboard = document.getElementById('accountDashboard');
+    const hub = document.getElementById('hubNav');
+    const tabs = Array.from(hub.querySelectorAll('[data-hub-tab]'));
+    hub.setAttribute('role','tablist');
+    tabs.forEach(tab => tab.setAttribute('role','tab'));
+    hub.addEventListener('keydown', e => {
+      const index=tabs.indexOf(e.target);
+      if(index<0)return;
+      const next = {Home:0, End:tabs.length-1, ArrowRight:(index+1)%tabs.length, ArrowLeft:(index+tabs.length-1)%tabs.length}[e.key];
+      if(next==null)return;
+      e.preventDefault();
+      tabs[next].click();
+      tabs[next].focus();
+    });
+    function updateNavigation(){
+      const selected=hub.querySelector('[aria-selected="true"]')?.dataset.hubTab;
+      const active=dashboard.classList.contains('av-communities-active')?'communities':
+        dashboard.classList.contains('av-activity-active')?'activity':selected;
+      for(const button of dashboard.querySelectorAll('.account-profile-tabs button')){
+        const key=button.hasAttribute('data-my-communities-open')?'communities':
+          button.hasAttribute('data-activity-open')?'activity':button.dataset.hubJump;
+        button.classList.toggle('active',key===active);
+        button.setAttribute('aria-pressed',String(key===active));
+      }
+    }
+    const navObserver=new MutationObserver(updateNavigation);
+    navObserver.observe(hub,{subtree:true,attributes:true,attributeFilter:['aria-selected']});
+    navObserver.observe(dashboard,{attributes:true,attributeFilter:['class']});
+    updateNavigation();
     const wallet = document.getElementById('accountWallet');
     const badge = document.getElementById('accountSessionBadge');
     const help = document.querySelector('.account-connection .account-help');

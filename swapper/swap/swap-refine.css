@@ -14,3 +14,13 @@
 body.swap-redesign-active .utility-rail .constraint-field:has(#feeTooltipContainer){display:none!important}
 @media(max-width:720px){.swap-flow-strip{grid-template-columns:1fr 1fr}.swap-flow-strip>div:nth-child(3){border-left:0;border-top:1px solid rgba(80,190,226,.14)}.swap-flow-strip>div:nth-child(4){border-top:1px solid rgba(80,190,226,.14)}}
 @media(max-width:440px){.swap-flow-strip{grid-template-columns:1fr}.swap-flow-strip>div+div{border-left:0;border-top:1px solid rgba(80,190,226,.14)}}
+
+/* The narrow layout replaces the utility-rail buttons below the swap card. */
+@media (max-width:520px) {
+  body.swap-redesign-active .trade-shell > .rail-actions-mobile {
+    display:flex!important;order:1;gap:10px;width:100%;min-width:0;
+  }
+  body.swap-redesign-active .trade-shell > .rail-actions-mobile .btn {
+    flex:1 1 0;min-width:0;min-height:44px;white-space:normal;line-height:1.35;
+  }
+}

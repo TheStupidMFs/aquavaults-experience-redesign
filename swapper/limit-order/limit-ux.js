@@ -3,6 +3,12 @@
  function ready(){
   const advanced=document.getElementById('advancedHeader');
   if(advanced){
+   const panel = advanced.closest('.advanced-section');
+   const sync = () => advanced.setAttribute('aria-expanded', String(panel.classList.contains('expanded')));
+   if (panel) {
+     new MutationObserver(sync).observe(panel, {attributes:true, attributeFilter:['class']});
+     sync();
+   }
    advanced.addEventListener('keydown',function(event){
     if(event.key==='Enter'||event.key===' '){event.preventDefault();advanced.click();}
    });

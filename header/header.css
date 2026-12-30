@@ -312,3 +312,37 @@ body:is(.av-obsidian-site,.av-obsidian-trial) :is(a,button,summary,[role=button]
 }
 @keyframes av-reveal {from{opacity:0}to{opacity:1}}
 @keyframes av-progress {to{background-position:200% 0}}
+
+/* Keep the visible dropdown in sync with the trigger, including after Escape. */
+.app-header .page-nav .nav-dropdown:not(.open) > .nav-dropdown-menu {display:none!important}
+@media (min-width:1024px) {
+  .app-header .nav-dropdown-menu {max-height:calc(100dvh - 104px);overflow-y:auto;overscroll-behavior:contain}
+}
+@media (max-width:1023px) {
+  #header-container .app-header.nav-open .page-nav {
+    scroll-padding-block:8px;
+    align-items:stretch;
+    justify-content:flex-start!important;
+  }
+  #header-container .app-header.nav-open .page-nav > * {flex-shrink:0}
+  #header-container .app-header.nav-open .nav-dropdown-menu {
+    position:static!important;max-height:none!important;overflow:visible!important;
+    transform:none!important;
+  }
+}
+@media (max-width:640px) {
+  /* The wallet row stays above the scrollable list on short phone screens. */
+  #header-container .app-header.nav-open:has(.header-right) .page-nav {
+    top:130px!important; padding-top:8px!important;
+    max-height:calc(100dvh - 154px - env(safe-area-inset-bottom,0px))!important;
+    border-top:0!important;border-radius:0 0 13px 13px!important;
+  }
+  #header-container .app-header.nav-open .header-right {
+    box-sizing:border-box!important;top:74px!important;left:8px!important;right:8px!important;
+    height:56px!important;padding:6px 10px!important;background:#050608;
+    border:1px solid rgba(75,190,229,.24);border-radius:13px 13px 0 0;
+  }
+  #header-container .app-header.nav-open .page-nav {
+    max-height:calc(100dvh - 98px - env(safe-area-inset-bottom,0px))!important;
+  }
+}

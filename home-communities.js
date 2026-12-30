@@ -16,7 +16,7 @@
     const art = card.querySelector('.bp-featured-art img');
     const logo = card.querySelector('.bp-featured-logo img');
     art.src = path(c.share?.image || c.logo);
-    logo.src = path(c.logo);
+    logo.src = path(c.iconLogo || c.logo);
     art.alt = logo.alt = c.name;
     const [view, support] = card.querySelectorAll('.bp-featured-actions a');
     view.href = profile(c);
@@ -61,13 +61,18 @@
     button.addEventListener('click', () => { pause(); move(Number(button.dataset.step)); });
   });
   for (const action of ['pointerdown','focusin','wheel']) track.addEventListener(action, pause, {passive:true});
-  motion.addEventListener('change', () => { rotating = !motion.matches; refreshRotation(); });
-  small.addEventListener('change', refreshRotation);
+  function listen(query, callback) {
+    if (query.addEventListener) query.addEventListener('change', callback);
+    else query.addListener(callback);
+  }
+  listen(motion, () => { rotating = !motion.matches; refreshRotation(); });
+  listen(small, refreshRotation);
   document.addEventListener('visibilitychange', refreshRotation);
-  new IntersectionObserver(([entry]) => {
+  if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => {
     inView = entry.isIntersecting;
     refreshRotation();
   }).observe(track);
+  else inView = true;
 
   function render(list, ranked) {
     const template = track.firstElementChild;
@@ -76,7 +81,7 @@
       link.href = profile(c);
       link.title = c.name;
       link.querySelector('img').loading = 'eager';
-      link.querySelector('img').src = path(c.logo);
+      link.querySelector('img').src = path(c.iconLogo || c.logo);
       link.querySelector('span').textContent = c.name;
       return link;
     });
