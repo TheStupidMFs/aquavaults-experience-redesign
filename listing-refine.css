@@ -23,7 +23,7 @@ body.listing-redesign-active .account-hero::before {
   z-index: -1;
   background:
     radial-gradient(circle at 65% 42%, rgba(72, 214, 243, .2), transparent 10%),
-    radial-gradient(circle at 65% 42%, rgba(75, 97, 238, .13), transparent 35%),
+    radial-gradient(circle at 65% 42%, rgba(95,225,236, .13), transparent 35%),
     linear-gradient(135deg, transparent 35%, rgba(51, 175, 225, .08), transparent 70%);
 }
 
@@ -129,7 +129,7 @@ body.listing-redesign-active .av-apply-grid :is(input, textarea):focus {
 
 body.listing-redesign-active .account-button {
   border-radius: 7px;
-  background: linear-gradient(110deg, #42cae9, #5574ff);
+  background: linear-gradient(110deg, #42cae9, #127eaa);
   border-color: rgba(118, 226, 250, .65);
 }
 

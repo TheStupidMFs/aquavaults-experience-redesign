@@ -10,7 +10,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AquaVaults SDK — Full Test</title>
-  <script src="https://cdn.jsdelivr.net/npm/@solana/web3.js@1.95.8/lib/index.iife.min.js" integrity="sha384-ujeTtvHxhu2g5lnu14Roii2ajvVKJ74KQ6eo6GGfAi0IrKZ1YkF8N68Iw5VmIJO0" crossorigin="anonymous"></script>
+  <script src="../assets/vendor/solana-web3-1.95.8.min.js" integrity="sha384-ujeTtvHxhu2g5lnu14Roii2ajvVKJ74KQ6eo6GGfAi0IrKZ1YkF8N68Iw5VmIJO0" crossorigin="anonymous"></script>
   <style>
     body { background: #0a0a0a; color: #eee; font-family: sans-serif; margin: 0; padding: 2rem; }
     h1 { font-family: monospace; font-size: 1.2rem; margin-bottom: 0.5rem; }
@@ -42,6 +42,13 @@
 <script>
 const log = document.getElementById('log');
 const previewBase = new URL('../', location.href).href.slice(0, -1);
+// The embedded widget references its public wordmark. Let the isolated demo work offline.
+document.addEventListener('error', event => {
+  const img = event.target;
+  if (img instanceof HTMLImageElement && img.src === 'https://aquavaults.com/assets/logo-transparent.png') {
+    img.src = previewBase + '/assets/logo-transparent.png';
+  }
+}, true);
 let passed = 0, failed = 0;
 
 function assert(label, fn) {

@@ -1,7 +1,6 @@
 .autoswap-flow-strip{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:-8px 0 18px;border-top:1px solid rgba(80,190,226,.18);border-bottom:1px solid rgba(80,190,226,.18)}
 .autoswap-flow-strip>div{display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:2px;padding:14px 16px}
 .autoswap-flow-strip>div+div{border-left:1px solid rgba(80,190,226,.14)}.autoswap-flow-strip span{grid-row:1/3;color:#55e0ed;font-size:10px;font-weight:900;letter-spacing:.1em}.autoswap-flow-strip b{color:#e9fbff;font-size:12px}.autoswap-flow-strip small{color:#6f8e9d;font-size:10px;line-height:1.4}
-.autoswap-support-summary{padding:0 0 16px;border-bottom:1px solid rgba(117,177,202,.18)}.autoswap-support-summary>span{color:#55dce9;font-size:9px;font-weight:900;letter-spacing:.13em}.autoswap-support-summary>strong{display:block;margin:5px 0;color:#eefcff;font-size:14px}.autoswap-support-summary>p{margin:0 0 10px;color:#7896a5;font-size:11px;line-height:1.5}.autoswap-support-summary>div{display:flex;align-items:end;justify-content:space-between}.autoswap-support-summary small{color:#6d8c9b;font-size:10px}.autoswap-support-summary b{color:#5fe1ec;font-size:22px}
 .autoswap-cycle-note{margin:12px 0 0;padding:12px 0 0;border-top:1px solid rgba(117,177,202,.15);color:#7896a5;font-size:11px;line-height:1.55}
 @media(max-width:850px){.autoswap-flow-strip{grid-template-columns:1fr 1fr}.autoswap-flow-strip>div:nth-child(3){border-left:0;border-top:1px solid rgba(80,190,226,.14)}.autoswap-flow-strip>div:nth-child(4){border-top:1px solid rgba(80,190,226,.14)}}
 @media(max-width:520px){.autoswap-flow-strip{grid-template-columns:1fr}.autoswap-flow-strip>div+div{border-left:0;border-top:1px solid rgba(80,190,226,.14)}}
@@ -80,7 +79,7 @@ body.autoswap-redesign-active .autoswap-flow-strip>i{display:block;text-align:ce
 body.autoswap-redesign-active .autoswap-flow-strip .accent{
   padding:5px 7px;
   border-radius:8px;
-  background:linear-gradient(90deg,rgba(31,186,216,.10),rgba(74,84,218,.08));
+  background:linear-gradient(90deg,rgba(31,186,216,.10),rgba(95,225,236,.08));
 }
 body.autoswap-redesign-active .autoswap-flow-strip .accent span{
   border-color:rgba(86,224,238,.5);
@@ -108,20 +107,6 @@ body.autoswap-redesign-active .utility-rail{
   box-shadow:none!important;
   backdrop-filter:blur(16px) saturate(1.15)!important;
   gap:12px!important;
-}
-body.autoswap-redesign-active .utility-rail-heading{
-  padding:1px 2px 3px!important;
-  color:#5bdde9!important;
-  font-size:8px!important;
-  font-weight:800!important;
-  letter-spacing:.15em!important;
-  text-transform:uppercase;
-}
-body.autoswap-redesign-active .autoswap-support-summary{
-  padding:10px!important;
-  border:1px solid rgba(70,180,222,.15)!important;
-  border-radius:9px!important;
-  background:rgba(3,17,29,.58)!important;
 }
 body.autoswap-redesign-active .asw-wrapper{
   width:100%!important;
@@ -158,7 +143,7 @@ body.autoswap-redesign-active .asw-tab-button{
 body.autoswap-redesign-active .asw-tab-button+.asw-tab-button{border-left:1px solid rgba(78,200,248,.18)!important}
 body.autoswap-redesign-active .asw-tab-button.active{
   color:#fff!important;
-  background:linear-gradient(110deg,#3fcfe9,#378dff 55%,#6657ef)!important;
+  background:linear-gradient(110deg,#3fcfe9,#378dff 55%,#127eaa)!important;
   box-shadow:0 7px 22px rgba(47,137,255,.22)!important;
 }
 body.autoswap-redesign-active .estimator-launcher{
@@ -243,7 +228,7 @@ body.autoswap-redesign-active .page-content{
   max-width:1180px!important;
 }
 body.autoswap-redesign-active .trade-shell.estimator-layout{
-  grid-template-columns:235px minmax(0,1fr) 265px!important;
+  grid-template-columns:265px minmax(0,1fr) 265px!important;
   width:100%!important;
   max-width:1180px!important;
   gap:19px!important;
@@ -321,7 +306,6 @@ body.autoswap-redesign-active .asw-tab-button.active{
   border-bottom-color:#45c8ec!important;
   color:#effcff!important;
 }
-body.autoswap-redesign-active .autoswap-support-summary,
 body.autoswap-redesign-active .asw-content-box,
 body.autoswap-redesign-active .asw-pair-card,
 body.autoswap-redesign-active .asw-control-zone,
@@ -366,10 +350,16 @@ body.autoswap-redesign-active .estimator-rail :is(
   box-shadow:none!important;
 }
 
-#autoswapSupportLogo:not([hidden]) {
-  display:block; width:52px; height:52px; object-fit:contain; border-radius:50%;
-  margin:12px 0 6px; box-shadow:0 0 18px rgba(95,225,236,.12);
+
+/* The selected name and logo already appear above the menu in the support card. */
+#communitySelected .community-selected-logo,
+#communitySelected .community-selected-name {display:none}
+#communitySelected .community-selected-info::before {
+  content:"Change community";color:#effcff;font-size:12px;font-weight:700;
 }
-@media(max-width:700px) {
-  #autoswapSupportLogo:not([hidden]) {width:40px;height:40px;margin:2px auto 4px}
+#communitySelected .community-selected-content {padding-right:24px}
+@media(min-width:1151px) {
+  body.autoswap-redesign-active .trade-shell .utility-rail {
+    padding:15px!important;border-radius:2px!important;background:rgba(4,7,10,.70)!important;
+  }
 }

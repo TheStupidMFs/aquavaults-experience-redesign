@@ -24,7 +24,7 @@
 .av-my-community-description{color:#a3bfcb;font-size:12px;line-height:1.6;margin:13px 0}
 .av-my-community-actions{display:flex;flex-wrap:wrap;gap:13px;align-items:center;margin-top:21px}
 .av-my-community-actions a,.av-my-community-actions button{font:inherit;font-size:11px;color:#a4d9e8;background:none;border:0;padding:8px 0;cursor:pointer;text-decoration:none}
-.av-my-community-actions .av-my-community-primary,.av-my-communities-primary{background:linear-gradient(100deg,#126aa8,#4d45a7);border:1px solid rgba(115,207,247,.4);padding:10px 14px;border-radius:8px;color:#fff;text-decoration:none}
+.av-my-community-actions .av-my-community-primary,.av-my-communities-primary{background:linear-gradient(100deg,#126aa8,#127eaa);border:1px solid rgba(115,207,247,.4);padding:10px 14px;border-radius:8px;color:#fff;text-decoration:none}
 .av-my-community-actions button{margin-left:auto;color:#a3b5c0}
 .av-my-communities-empty{grid-column:1/-1;text-align:center;padding:65px 20px;border-top:1px solid rgba(87,197,230,.2);border-bottom:1px solid rgba(87,197,230,.2)}
 .av-my-communities-empty h3{font-size:23px;color:#eaf9ff}.av-my-communities-empty p{color:#9ebcca;font-size:13px;margin-bottom:26px}

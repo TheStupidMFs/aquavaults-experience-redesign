@@ -21,7 +21,7 @@ body.learn-redesign-active .docs-landing-hero::before {
   background:
     radial-gradient(circle at 78% 40%, rgba(54, 198, 233, .2), transparent 9%),
     radial-gradient(circle at 77% 40%, rgba(54, 198, 233, .08), transparent 30%),
-    linear-gradient(120deg, transparent 54%, rgba(74, 78, 218, .08) 72%, transparent 88%);
+    linear-gradient(120deg, transparent 54%, rgba(95,225,236, .08) 72%, transparent 88%);
 }
 
 body.learn-redesign-active .docs-landing-hero h1 {

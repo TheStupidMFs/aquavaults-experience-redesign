@@ -1,0 +1,38 @@
+/* AutoSwap and EVM use Swap's two-card layout. The shared fee arrows are in layout-polish.css. */
+.trade-shell .swap-support-kicker {color:#58dce8;font-size:9px;font-weight:900;letter-spacing:.15em}
+.swap-support-visual,.swap-support-stat {
+  padding:12px;border:1px solid rgba(160,183,196,.13);border-radius:9px;background:rgba(9,12,16,.72);
+}
+.swap-support-visual {display:flex;align-items:center;gap:9px;margin:11px 0}
+.swap-support-visual img {
+  width:52px;height:52px;flex:none;padding:3px;border-radius:10px;object-fit:contain;background:rgba(255,255,255,.035);
+}
+.swap-support-visual div {min-width:0;display:flex;flex-direction:column;gap:2px}
+.swap-support-visual small {display:block;color:#658493;font-size:10px}
+.swap-support-stat small {display:block;color:#668594;font-size:10px}
+.swap-support-visual b {color:#effcff;font-size:14px;overflow-wrap:anywhere}
+.swap-support-stat > span {display:block;color:#668594;font-size:10px;line-height:1.45}
+.swap-support-explain {margin:11px 0}
+.swap-support-explain b {font-size:11px;color:#dff6fb}
+.swap-support-explain p {margin:4px 0 0;color:#7895a3;font-size:11px;line-height:1.55}
+.swap-support-link {
+  display:block;padding:10px;border:1px solid rgba(79,194,231,.22);border-radius:8px;
+  text-align:center;color:#61dfe9;text-decoration:none;font-size:11px;font-weight:850;
+}
+.swap-support-link:hover,.swap-support-link:focus-visible {color:white;border-color:#5fe1ec}
+.swap-powered {margin-top:12px;padding-top:10px;border-top:1px solid rgba(65,164,204,.12)}
+.swap-powered span {display:block;color:#91aab6;font-size:9px;font-weight:900;letter-spacing:.14em}
+.swap-powered b {display:block;margin:2px 0;color:#aec6d0;font-size:11px}
+.swap-powered small {display:block;color:#91aab6;font-size:9px;line-height:1.35}
+@media(max-width:950px) {
+  .utility-rail > .evm-support-fee {padding:0 12px}
+  .utility-rail > .evm-support-fee > span {display:none}
+  .utility-rail > .evm-support-fee small {color:#adc6ce;font-size:12px}
+}
+@media(max-width:700px) {
+  .autoswap-support-cards .swap-support-kicker,.autoswap-support-cards .swap-support-stat > span {display:none}
+  .autoswap-support-cards .swap-support-visual {margin:0 0 9px;padding:8px 12px}
+  .autoswap-support-cards .swap-support-visual img {width:40px;height:40px}
+  .autoswap-support-cards .swap-support-stat {display:flex;align-items:center;justify-content:space-between;padding:0 12px}
+  .autoswap-support-cards .swap-support-stat small {color:#adc6ce;font-size:12px}
+}

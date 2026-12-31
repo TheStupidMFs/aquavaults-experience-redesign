@@ -1,4 +1,5 @@
 .community-blueprint-v2 .community-experience-head{align-items:flex-start!important}
+.community-blueprint-v2 .community-head-actions .bp-btn {white-space:nowrap}
 .community-blueprint-v2 .community-experience-head>div:first-child{max-width:720px}
 .community-blueprint-v2 .community-experience-head h1{max-width:680px;font-size:clamp(38px,5vw,60px)!important;line-height:.96!important}
 .community-blueprint-v2 .community-experience-head p{max-width:650px!important;font-size:14px!important;line-height:1.65!important}
@@ -27,7 +28,13 @@
 .community-blueprint-v2 .community-table-row .community-data {
   text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;
 }
-.community-blueprint-v2 .community-cell-identity small {display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.community-blueprint-v2 .community-cell-identity small {
+  display:block; white-space:normal; overflow-wrap:anywhere;
+  font-size:11px!important; line-height:1.35; color:#92afbd;
+}
+.community-blueprint-v2 .listing-view .community-cell-identity b {
+  white-space:normal; overflow-wrap:anywhere;
+}
 
 /* Keep the dialog out of the results grid at every width. */
 #bpCommunityProfile {
@@ -47,3 +54,40 @@ body.community-preview-open #header-container {visibility:hidden}
 
 #bpFavoriteStatus:not(:empty){margin:6px 0;color:#88e4fa;font-size:13px;line-height:1.5}
 #bpFavoriteBtn[aria-pressed=true]{color:#68ddff;border-color:#68ddff}
+
+/* Rankings belong to Leaderboard. The directory follows the listing date. */
+.community-blueprint-v2 .community-tabs {grid-template-columns:repeat(2,minmax(0,1fr))}
+.community-blueprint-v2 .community-tabs button,
+#bpListingOrder button {
+  min-height:44px; cursor:pointer; color:#b0c9d3;
+}
+.community-blueprint-v2 .community-tabs button.active {
+  background:#5fe1ec; color:#03151d; box-shadow:none;
+}
+.community-order-note {color:#99b7c0}
+#bpListingOrder:not([hidden]) {
+  display:grid; grid-template-columns:1fr 1fr; gap:4px; margin-left:auto;
+}
+#bpListingOrder button {
+  min-width:100px; padding:0 12px; background:#06131b; border:1px solid #294553;
+  border-radius:9px; font-family:inherit; font-size:12px; font-weight:700;
+}
+#bpListingOrder button[aria-pressed=true] {
+  color:#5fe1ec; background:#0a252e; border-color:#5fe1ec;
+}
+#bpListingOrder button:hover,
+.community-blueprint-v2 .community-tabs button:not(.active):hover {color:#5fe1ec}
+.community-blueprint-v2 :is(#bpListingOrder,.community-tabs) button:focus-visible {
+  outline:2px solid white; outline-offset:-4px;
+}
+.community-blueprint-v2 .listing-view .community-table-head > span:first-child {display:none}
+.community-blueprint-v2 .listing-view :is(.community-table-head,.community-table-row) {
+  grid-template-columns:minmax(0,1fr) minmax(110px,.28fr)!important;
+}
+@media (max-width:760px) {
+  .community-order-note {flex-wrap:wrap}
+  #bpListingOrder:not([hidden]) {width:100%;margin-top:6px}
+  .community-blueprint-v2 .listing-view :is(.community-table-head,.community-table-row) {
+    grid-template-columns:minmax(0,1fr) 86px!important;
+  }
+}

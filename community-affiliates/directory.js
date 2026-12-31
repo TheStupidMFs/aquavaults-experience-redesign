@@ -50,6 +50,8 @@
   const metrics = Object.create(null);
   const sort = document.getElementById('bpCommunitySort');
   const filter = document.getElementById('bpCommunityFilter');
+  const listingOrder = document.getElementById('bpListingOrder');
+  let newestFirst = false;
   const metricLabels = {
     totalSolLamports: 'Volume',
     verifiedSupporters: 'Supporters',
@@ -148,8 +150,15 @@
     const metric = ranking ? sort.value : 'totalSolLamports';
     document.getElementById('bpCommunityMetric').textContent = metricLabels[metric];
     const ordered = communities();
-    // The registry is in listing order. Only the leaderboard reorders it.
-    if (ranking) ordered.sort((a, b) => (valueFor(b, metric) ?? -1) - (valueFor(a, metric) ?? -1));
+    if (ranking) {
+      ordered.sort((a, b) => (valueFor(b, metric) ?? -1) - (valueFor(a, metric) ?? -1));
+    } else {
+      // The preview registry is oldest first. Use ISO listing dates when fully populated.
+      if (ordered.every(c => Number.isFinite(Date.parse(c.listedAt)))) {
+        ordered.sort((a, b) => Date.parse(a.listedAt) - Date.parse(b.listedAt));
+      }
+      if (newestFirst) ordered.reverse();
+    }
     const list = ordered
       .map((community, index) => ({ community, position: index + 1 }))
       .filter(
@@ -173,13 +182,17 @@
         .map((key) => types[key])
         .filter(Boolean)
         .join(' · ');
-      const context = favorites.has(c.id)
-        ? 'Favorite'
-        : (!ranking && category) || labels[0] || (ranking ? 'View community' : 'Listed community');
+      const context = [favorites.has(c.id) && 'Favorite', !ranking && category]
+        .filter(Boolean).join(' · ') || labels[0] || (ranking ? 'View community' : 'Listed community');
       const value = valueFor(c, metric);
       row.innerHTML =
-        '<span class="community-rank"></span><span class="community-cell-identity"><img alt="" loading="lazy"><span><b></b><small></small></span></span><span class="community-data"></span>';
-      row.querySelector('.community-rank').textContent = ranking && value == null ? '—' : position;
+        '<span class="community-cell-identity"><img alt="" loading="lazy"><span><b></b><small></small></span></span><span class="community-data"></span>';
+      if (ranking) {
+        const rank = document.createElement('span');
+        rank.className = 'community-rank';
+        rank.textContent = value == null ? '—' : position;
+        row.prepend(rank);
+      }
       row.querySelector('img').src = previewPath(c.iconLogo || c.logo);
       row.querySelector('b').textContent = c.name;
       row.querySelector('small').textContent = context;
@@ -281,20 +294,30 @@
   document.getElementById('bpCommunitySearch').addEventListener('input', resetPages);
   filter.addEventListener('change', resetPages);
   sort.addEventListener('change', resetPages);
+  const orderButtons = listingOrder.querySelectorAll('button[data-order]');
+  for (const button of orderButtons) {
+    button.addEventListener('click', () => {
+      newestFirst = button.dataset.order === 'newest';
+      for (const option of orderButtons) option.setAttribute('aria-pressed', String(option === button));
+      resetPages();
+    });
+  }
   const tabs = document.querySelectorAll('[data-community-view]');
   function setView(mode) {
     viewMode = mode;
     const ranking = mode === 'leaderboard';
     sort.hidden = !ranking;
     filter.hidden = ranking;
+    listingOrder.hidden = ranking;
+    document.querySelector('.community-table-card').classList.toggle('listing-view', !ranking);
     const note = document.querySelector('.community-order-note');
     const preview = Boolean(window.AquaVaultsDesignMock);
     note.querySelector('strong').textContent = ranking
       ? (preview ? 'Sample rankings' : 'Leaderboard')
-      : (preview ? 'Sample categories' : 'Listing order');
+      : (preview ? 'Sample categories' : 'Directory');
     note.querySelector('span').textContent = ranking
       ? 'Ranked from highest to lowest. Search by name to find a community’s rank.'
-      : 'New communities appear at the end. Filter by type or search by name.';
+      : 'Sorted by listing date. Filter by type or search by name.';
     for (const tab of tabs) {
       const active = tab.dataset.communityView === mode;
       tab.classList.toggle('active', active);

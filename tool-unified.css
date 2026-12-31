@@ -37,7 +37,7 @@ body.learn-redesign-active .docs-step{background:transparent!important;border:0!
 /* Experience v2: immersive, open-canvas interfaces rather than stacked cards. */
 :is(body.evm-redesign-active,body.lp-redesign-active,body.campaigns-redesign-active,body.wheel-redesign-active,body.learn-redesign-active){
  --av-line:rgba(117,200,222,.16);--av-soft:#a0bac8;--av-bright:#eafaff;
- background:radial-gradient(ellipse 75% 460px at 68% -120px,rgba(33,122,181,.19),transparent 80%),radial-gradient(ellipse 55% 600px at -20% 38%,rgba(71,44,153,.13),transparent 85%),#010c15;
+ background:radial-gradient(ellipse 75% 460px at 68% -120px,rgba(33,122,181,.19),transparent 80%),radial-gradient(ellipse 55% 600px at -20% 38%,rgba(95,225,236,.13),transparent 85%),#010c15;
 }
 :is(body.evm-redesign-active,body.lp-redesign-active,body.campaigns-redesign-active,body.wheel-redesign-active,body.learn-redesign-active) :is(.page-content,.wheel-page,.docs-landing-content,.lp-shell){position:relative;isolation:isolate}
 :is(body.evm-redesign-active,body.lp-redesign-active,body.campaigns-redesign-active,body.wheel-redesign-active,body.learn-redesign-active) :is(.page-content,.wheel-page,.docs-landing-content,.lp-shell):before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:0 0 auto;height:430px;background:radial-gradient(ellipse 52% 70% at 85% 20%,rgba(39,176,223,.075),transparent 100%)}
@@ -63,7 +63,7 @@ body.evm-redesign-active .trade-shell{grid-template-columns:minmax(210px,270px) 
 body.evm-redesign-active .card-shell{padding:0!important}
 body.evm-redesign-active .utility-rail{padding:16px 30px 16px 0!important}
 body.evm-redesign-active .card-shell :is(.form-row,.form-group){border-color:var(--av-line)}
-:is(body.evm-redesign-active,body.lp-redesign-active,body.campaigns-redesign-active,body.wheel-redesign-active,body.learn-redesign-active) :is(.btn-primary,.primary-btn,.docs-btn-primary,.wheel-paid-primary){background:linear-gradient(105deg,#36cbdc,#318ae8 65%,#6556d9)!important;border:1px solid rgba(112,223,248,.42)!important;color:#fff!important;box-shadow:none!important}
+:is(body.evm-redesign-active,body.lp-redesign-active,body.campaigns-redesign-active,body.wheel-redesign-active,body.learn-redesign-active) :is(.btn-primary,.primary-btn,.docs-btn-primary,.wheel-paid-primary){background:linear-gradient(105deg,#36cbdc,#318ae8 65%,#127eaa)!important;border:1px solid rgba(112,223,248,.42)!important;color:#fff!important;box-shadow:none!important}
 :is(body.evm-redesign-active,body.lp-redesign-active,body.campaigns-redesign-active,body.wheel-redesign-active,body.learn-redesign-active) :is(.btn-primary,.primary-btn,.docs-btn-primary,.wheel-paid-primary):hover{filter:brightness(1.12)}
 @media(max-width:900px){body.learn-redesign-active .docs-pillar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body.evm-redesign-active .trade-shell{gap:20px}}
 @media(max-width:700px){body.learn-redesign-active .docs-pillar-grid{grid-template-columns:minmax(0,1fr)}body.evm-redesign-active .trade-shell{grid-template-columns:minmax(0,1fr)}:is(body.evm-redesign-active,body.lp-redesign-active,body.campaigns-redesign-active,body.wheel-redesign-active,body.learn-redesign-active) :is(.tool-experience-heading,.lp-hero,.wheel-heading,.docs-landing-hero){padding-top:20px!important}}

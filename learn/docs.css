@@ -34,20 +34,20 @@
     width: 280px;
     z-index: 300;
     background: #010A0F;
-    border-right: 1px solid rgba(99, 102, 241, 0.2);
+    border-right: 1px solid rgba(95,225,236, 0.2);
     padding: 0 0 2rem 1.25rem;
     overflow-y: auto;
     transform: translateX(-100%);
     transition: transform 0.22s ease;
     scrollbar-width: thin;
-    scrollbar-color: rgba(99, 102, 241, 0.2) transparent;
+    scrollbar-color: rgba(95,225,236, 0.2) transparent;
 }
 
 .docs-sidebar.open { transform: translateX(0); }
 
 .docs-sidebar::-webkit-scrollbar { width: 4px; }
 .docs-sidebar::-webkit-scrollbar-thumb {
-    background: rgba(99, 102, 241, 0.2);
+    background: rgba(95,225,236, 0.2);
     border-radius: 4px;
 }
 
@@ -66,7 +66,7 @@
     display: flex;
     justify-content: flex-end;
     padding: 0.75rem 1rem 0.5rem;
-    border-bottom: 1px solid rgba(99, 102, 241, 0.1);
+    border-bottom: 1px solid rgba(95,225,236, 0.1);
     margin-bottom: 0.5rem;
     margin-left: -1.25rem;
     width: calc(100% + 1.25rem);
@@ -98,7 +98,7 @@
     transition: color 0.15s;
 }
 
-.docs-sidebar-logo-text:hover { color: #818cf8; }
+.docs-sidebar-logo-text:hover { color: #5fe1ec; }
 
 .docs-sidebar-section { margin-bottom: 1.5rem; }
 
@@ -126,7 +126,7 @@
 .docs-sidebar-link:hover { color: #94a3b8; }
 
 .docs-sidebar-link.active {
-    color: #818cf8;
+    color: #5fe1ec;
     font-weight: 600;
 }
 
@@ -170,7 +170,7 @@
 .docs-hero {
     margin-bottom: 2.5rem;
     padding-bottom: 1.5rem;
-    border-bottom: 1px solid rgba(99, 102, 241, 0.18);
+    border-bottom: 1px solid rgba(95,225,236, 0.18);
 }
 
 .docs-hero-badge {
@@ -180,9 +180,9 @@
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #818cf8;
-    background: rgba(99, 102, 241, 0.1);
-    border: 1px solid rgba(99, 102, 241, 0.28);
+    color: #5fe1ec;
+    background: rgba(95,225,236, 0.1);
+    border: 1px solid rgba(95,225,236, 0.28);
     border-radius: 999px;
     padding: 0.22rem 0.7rem;
     margin-bottom: 0.7rem;
@@ -215,7 +215,7 @@
     color: #eaeaea;
     margin: 0 0 0.85rem 0;
     padding-bottom: 0.5rem;
-    border-bottom: 1px solid rgba(99, 102, 241, 0.18);
+    border-bottom: 1px solid rgba(95,225,236, 0.18);
     line-height: 1.3;
     position: relative;
 }
@@ -276,10 +276,10 @@
 }
 
 .docs-callout-info {
-    background: rgba(99, 102, 241, 0.06);
-    border: 1px solid rgba(99, 102, 241, 0.28);
+    background: rgba(95,225,236, 0.06);
+    border: 1px solid rgba(95,225,236, 0.28);
 }
-.docs-callout-info .docs-callout-label { color: #818cf8; }
+.docs-callout-info .docs-callout-label { color: #5fe1ec; }
 
 .docs-callout-note {
     background: rgba(148, 163, 184, 0.05);
@@ -316,11 +316,11 @@
     height: 2rem;
     min-width: 2rem;
     border-radius: 999px;
-    background: rgba(99, 102, 241, 0.1);
-    border: 1px solid rgba(99, 102, 241, 0.32);
+    background: rgba(95,225,236, 0.1);
+    border: 1px solid rgba(95,225,236, 0.32);
     font-size: 0.8rem;
     font-weight: 700;
-    color: #818cf8;
+    color: #5fe1ec;
 }
 
 .docs-step-body { flex: 1; padding-top: 0.15rem; }
@@ -380,8 +380,8 @@
 .docs-toc-link:hover { color: #64748b; }
 
 .docs-toc-link.active {
-    color: #818cf8;
-    border-left-color: #818cf8;
+    color: #5fe1ec;
+    border-left-color: #5fe1ec;
 }
 
 .docs-toc-link-sub {
@@ -397,7 +397,7 @@
     gap: 1rem;
     margin-top: 3rem;
     padding-top: 2rem;
-    border-top: 1px solid rgba(99, 102, 241, 0.18);
+    border-top: 1px solid rgba(95,225,236, 0.18);
 }
 
 .docs-pag-link {
@@ -407,14 +407,14 @@
     text-decoration: none;
     max-width: 240px;
     padding: 0.85rem 1rem;
-    border: 1px solid rgba(99, 102, 241, 0.18);
+    border: 1px solid rgba(95,225,236, 0.18);
     border-radius: 10px;
     transition: border-color 0.2s, background 0.2s;
 }
 
 .docs-pag-link:hover {
-    border-color: rgba(99, 102, 241, 0.4);
-    background: rgba(99, 102, 241, 0.04);
+    border-color: rgba(95,225,236, 0.4);
+    background: rgba(95,225,236, 0.04);
 }
 
 .docs-pag-direction {
@@ -428,7 +428,7 @@
 .docs-pag-title {
     font-size: 0.88rem;
     font-weight: 600;
-    color: #818cf8;
+    color: #5fe1ec;
 }
 
 .docs-pag-next {
@@ -439,8 +439,8 @@
 /* ── Continue Exploring ─────────────────────────────────── */
 
 .docs-explore {
-    background: rgba(99, 102, 241, 0.04);
-    border: 1px solid rgba(99, 102, 241, 0.18);
+    background: rgba(95,225,236, 0.04);
+    border: 1px solid rgba(95,225,236, 0.18);
     border-radius: 12px;
     padding: 1.4rem;
     margin-top: 2.5rem;
@@ -465,20 +465,20 @@
     display: inline-flex;
     align-items: center;
     padding: 0.38rem 0.9rem;
-    background: rgba(99, 102, 241, 0.08);
-    border: 1px solid rgba(99, 102, 241, 0.22);
+    background: rgba(95,225,236, 0.08);
+    border: 1px solid rgba(95,225,236, 0.22);
     border-radius: 999px;
     font-size: 0.82rem;
     font-weight: 600;
-    color: #818cf8;
+    color: #5fe1ec;
     text-decoration: none;
     transition: background 0.15s, border-color 0.15s, color 0.15s;
 }
 
 .docs-explore-link:hover {
-    background: rgba(99, 102, 241, 0.14);
-    border-color: rgba(99, 102, 241, 0.42);
-    color: #a78bfa;
+    background: rgba(95,225,236, 0.14);
+    border-color: rgba(95,225,236, 0.42);
+    color: #5fe1ec;
 }
 
 /* ── Landing-page hero (shimmer) ────────────────────────── */
@@ -498,9 +498,9 @@
     font-weight: 800;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: #818cf8;
-    background: rgba(99, 102, 241, 0.1);
-    border: 1px solid rgba(99, 102, 241, 0.28);
+    color: #5fe1ec;
+    background: rgba(95,225,236, 0.1);
+    border: 1px solid rgba(95,225,236, 0.28);
     border-radius: 999px;
     padding: 0.28rem 0.9rem;
 }
@@ -511,7 +511,7 @@
     letter-spacing: -0.03em;
     line-height: 1.15;
     margin: 0;
-    background: linear-gradient(120deg, #a78bfa 0%, #818cf8 40%, #4f46e5 70%, #6366f1 100%);
+    background: linear-gradient(120deg, #127eaa 0%, #127eaa 40%, #127eaa 70%, #127eaa 100%);
     background-size: 200% auto;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -543,7 +543,7 @@
 .docs-btn-primary {
     display: inline-block;
     padding: 0.72rem 1.5rem;
-    background: #6366f1;
+    background: #0b6c8c;
     color: #fff;
     font-weight: 700;
     font-size: 0.88rem;
@@ -552,25 +552,25 @@
     transition: background 0.2s, transform 0.2s;
 }
 .docs-btn-primary:hover {
-    background: #4f46e5;
+    background: #0b6c8c;
     transform: translateY(-1px);
 }
 
 .docs-btn-secondary {
     display: inline-block;
     padding: 0.72rem 1.5rem;
-    background: rgba(99, 102, 241, 0.1);
-    color: #818cf8;
+    background: rgba(95,225,236, 0.1);
+    color: #5fe1ec;
     font-weight: 700;
     font-size: 0.88rem;
     border-radius: 8px;
     text-decoration: none;
-    border: 1px solid rgba(99, 102, 241, 0.3);
+    border: 1px solid rgba(95,225,236, 0.3);
     transition: background 0.2s, border-color 0.2s;
 }
 .docs-btn-secondary:hover {
-    background: rgba(99, 102, 241, 0.17);
-    border-color: rgba(99, 102, 241, 0.5);
+    background: rgba(95,225,236, 0.17);
+    border-color: rgba(95,225,236, 0.5);
 }
 
 /* ── Ecosystem pillar grid ──────────────────────────────── */
@@ -584,7 +584,7 @@
 
 .docs-pillar {
     background: #1e293b;
-    border: 1px solid rgba(99, 102, 241, 0.18);
+    border: 1px solid rgba(95,225,236, 0.18);
     border-radius: 14px;
     padding: 1.4rem;
     text-decoration: none;
@@ -596,8 +596,8 @@
 
 .docs-pillar:hover {
     transform: translateY(-3px);
-    border-color: rgba(99, 102, 241, 0.42);
-    box-shadow: 0 8px 28px rgba(99, 102, 241, 0.1);
+    border-color: rgba(95,225,236, 0.42);
+    box-shadow: 0 8px 28px rgba(95,225,236, 0.1);
 }
 
 .docs-pillar-icon {
@@ -623,7 +623,7 @@
 .docs-pillar-cta {
     font-size: 0.78rem;
     font-weight: 600;
-    color: #818cf8;
+    color: #5fe1ec;
     margin-top: 0.25rem;
 }
 
@@ -637,8 +637,8 @@
 }
 
 .docs-cta-card {
-    background: rgba(99, 102, 241, 0.04);
-    border: 1px solid rgba(99, 102, 241, 0.22);
+    background: rgba(95,225,236, 0.04);
+    border: 1px solid rgba(95,225,236, 0.22);
     border-radius: 14px;
     padding: 1.4rem;
     text-decoration: none;
@@ -649,8 +649,8 @@
 }
 
 .docs-cta-card:hover {
-    background: rgba(99, 102, 241, 0.09);
-    border-color: rgba(99, 102, 241, 0.42);
+    background: rgba(95,225,236, 0.09);
+    border-color: rgba(95,225,236, 0.42);
 }
 
 .docs-cta-title {
@@ -671,7 +671,7 @@
 .docs-cta-action {
     font-size: 0.8rem;
     font-weight: 600;
-    color: #818cf8;
+    color: #5fe1ec;
     margin-top: 0.2rem;
 }
 
@@ -684,7 +684,7 @@
         align-items: center;
         gap: 0.4rem;
         background: none;
-        border: 1px solid rgba(99, 102, 241, 0.22);
+        border: 1px solid rgba(95,225,236, 0.22);
         color: #64748b;
         font-size: 0.78rem;
         font-weight: 600;
@@ -696,8 +696,8 @@
         transition: border-color 0.15s, color 0.15s;
     }
     .docs-landing-browse-btn:hover {
-        border-color: rgba(99, 102, 241, 0.45);
-        color: #818cf8;
+        border-color: rgba(95,225,236, 0.45);
+        color: #5fe1ec;
     }
 
     .docs-main { max-width: 100%; margin: 0; padding: 1.5rem 1.25rem 3rem; }
@@ -742,16 +742,16 @@
 .docs-table td {
     text-align: left;
     padding: 0.7rem 0.85rem;
-    border: 1px solid rgba(99, 102, 241, 0.18);
+    border: 1px solid rgba(95,225,236, 0.18);
     vertical-align: top;
 }
 .docs-table thead th {
-    background: rgba(99, 102, 241, 0.1);
-    color: #c7d2fe;
+    background: rgba(95,225,236, 0.1);
+    color: #def7fb;
     font-weight: 600;
 }
 .docs-table tbody th {
-    background: rgba(99, 102, 241, 0.04);
+    background: rgba(95,225,236, 0.04);
     font-weight: 600;
     color: #e2e8f0;
 }
@@ -771,7 +771,7 @@
 
 .docs-alloc-item {
     background: #1e293b;
-    border: 1px solid rgba(99, 102, 241, 0.18);
+    border: 1px solid rgba(95,225,236, 0.18);
     border-radius: 14px;
     padding: 1.1rem 1rem;
     text-align: center;
@@ -781,7 +781,7 @@
     display: block;
     font-size: 1.7rem;
     font-weight: 800;
-    color: #818cf8;
+    color: #5fe1ec;
     line-height: 1.1;
     margin-bottom: 0.3rem;
 }
@@ -812,15 +812,15 @@
 
 .docs-wallet-card {
     background: #1e293b;
-    border: 1px solid rgba(99, 102, 241, 0.18);
+    border: 1px solid rgba(95,225,236, 0.18);
     border-radius: 14px;
     padding: 1.1rem 1.4rem;
 }
 
 .docs-wallet-card-featured {
     margin: 1.25rem 0;
-    border-color: rgba(99, 102, 241, 0.35);
-    background: rgba(99, 102, 241, 0.05);
+    border-color: rgba(95,225,236, 0.35);
+    background: rgba(95,225,236, 0.05);
 }
 
 .docs-wallet-head {
@@ -845,7 +845,7 @@
 .docs-wallet-pct {
     font-size: 0.85rem;
     font-weight: 700;
-    color: #818cf8;
+    color: #5fe1ec;
     margin: 0;
 }
 
@@ -862,12 +862,12 @@
     border: 1px solid;
 }
 
-.docs-wallet-badge-custody       { color: #818cf8; border-color: rgba(129, 140, 248, 0.5); background: rgba(129, 140, 248, 0.1); }
+.docs-wallet-badge-custody       { color: #5fe1ec; border-color: rgba(95,225,236, 0.5); background: rgba(95,225,236, 0.1); }
 .docs-wallet-badge-recipient     { color: #86efac; border-color: rgba(134, 239, 172, 0.5); background: rgba(134, 239, 172, 0.1); }
 .docs-wallet-badge-operational   { color: #cbd5e1; border-color: rgba(203, 213, 225, 0.5); background: rgba(203, 213, 225, 0.08); }
 .docs-wallet-badge-payout        { color: #67e8f9; border-color: rgba(103, 232, 249, 0.5); background: rgba(103, 232, 249, 0.08); }
 .docs-wallet-badge-intake        { color: #fbbf24; border-color: rgba(251, 191, 36, 0.5); background: rgba(251, 191, 36, 0.1); }
-.docs-wallet-badge-participation { color: #f0abfc; border-color: rgba(240, 171, 252, 0.5); background: rgba(240, 171, 252, 0.1); }
+.docs-wallet-badge-participation { color: #a2edf5; border-color: rgba(95,225,236, 0.5); background: rgba(95,225,236, 0.1); }
 
 .docs-wallet-address-row {
     display: flex;
@@ -875,7 +875,7 @@
     gap: 0.5rem;
     flex-wrap: wrap;
     background: rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(99, 102, 241, 0.14);
+    border: 1px solid rgba(95,225,236, 0.14);
     border-radius: 8px;
     padding: 0.55rem 0.75rem;
     margin: 0.6rem 0;
@@ -884,7 +884,7 @@
 .docs-wallet-address {
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
     font-size: 0.78rem;
-    color: #c7d2fe;
+    color: #def7fb;
     word-break: break-all;
     flex: 1;
     min-width: 180px;
@@ -900,9 +900,9 @@
     font-family: inherit;
     font-size: 0.72rem;
     font-weight: 600;
-    color: #818cf8;
-    background: rgba(99, 102, 241, 0.1);
-    border: 1px solid rgba(99, 102, 241, 0.3);
+    color: #5fe1ec;
+    background: rgba(95,225,236, 0.1);
+    border: 1px solid rgba(95,225,236, 0.3);
     border-radius: 6px;
     padding: 0.3rem 0.6rem;
     cursor: pointer;
@@ -910,8 +910,8 @@
 }
 
 .docs-wallet-copy-btn:hover {
-    background: rgba(99, 102, 241, 0.18);
-    border-color: rgba(99, 102, 241, 0.5);
+    background: rgba(95,225,236, 0.18);
+    border-color: rgba(95,225,236, 0.5);
 }
 
 .docs-wallet-explorer-link {
@@ -919,9 +919,9 @@
     align-items: center;
     font-size: 0.72rem;
     font-weight: 600;
-    color: #818cf8;
-    background: rgba(99, 102, 241, 0.1);
-    border: 1px solid rgba(99, 102, 241, 0.3);
+    color: #5fe1ec;
+    background: rgba(95,225,236, 0.1);
+    border: 1px solid rgba(95,225,236, 0.3);
     border-radius: 6px;
     padding: 0.3rem 0.6rem;
     text-decoration: none;
@@ -1263,8 +1263,8 @@ body.docs-obsidian-active .docs-wallet-split-row {
 }
 
 .docs-wallet-explorer-link:hover {
-    background: rgba(99, 102, 241, 0.18);
-    border-color: rgba(99, 102, 241, 0.5);
+    background: rgba(95,225,236, 0.18);
+    border-color: rgba(95,225,236, 0.5);
 }
 
 .docs-wallet-purpose {
@@ -1316,7 +1316,7 @@ body.docs-obsidian-active .docs-wallet-split-row {
 }
 
 .docs-section ul li { margin-bottom: 0.35rem; }
-.docs-section ul li::marker { color: #818cf8; }
+.docs-section ul li::marker { color: #5fe1ec; }
 
 @media (max-width: 640px) {
     .docs-wallet-address-row { flex-direction: column; align-items: stretch; }
@@ -1338,7 +1338,7 @@ body.docs-obsidian-active .docs-wallet-split-row {
 .docs-wallet-split {
     margin-top: 0.85rem;
     padding-top: 0.85rem;
-    border-top: 1px solid rgba(99, 102, 241, 0.14);
+    border-top: 1px solid rgba(95,225,236, 0.14);
 }
 
 .docs-wallet-split-label {
@@ -1362,7 +1362,7 @@ body.docs-obsidian-active .docs-wallet-split-row {
     align-items: center;
     gap: 0.6rem;
     padding: 0.35rem 0;
-    border-bottom: 1px solid rgba(99, 102, 241, 0.08);
+    border-bottom: 1px solid rgba(95,225,236, 0.08);
 }
 
 .docs-wallet-split-row:last-child { border-bottom: none; }
@@ -1370,7 +1370,7 @@ body.docs-obsidian-active .docs-wallet-split-row {
 .docs-wallet-split-pct {
     font-size: 0.85rem;
     font-weight: 800;
-    color: #818cf8;
+    color: #5fe1ec;
     min-width: 2.6rem;
 }
 

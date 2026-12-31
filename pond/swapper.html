@@ -9,28 +9,28 @@
 
   <meta charset="UTF-8" />
   <title>AquaVaults - Pond0x Swapper</title>
-  <script src="https://cdn.jsdelivr.net/npm/@solana/web3.js@1.95.8/lib/index.iife.min.js" integrity="sha384-ujeTtvHxhu2g5lnu14Roii2ajvVKJ74KQ6eo6GGfAi0IrKZ1YkF8N68Iw5VmIJO0" crossorigin="anonymous"></script>
+  <script src="../assets/vendor/solana-web3-1.95.8.min.js" integrity="sha384-ujeTtvHxhu2g5lnu14Roii2ajvVKJ74KQ6eo6GGfAi0IrKZ1YkF8N68Iw5VmIJO0" crossorigin="anonymous"></script>
   <style>
     body { font-family: sans-serif; background: #0b0e11; color: #eaeaea; text-align: center; padding: 2rem; }
     input, select, button { margin: 0.5rem; padding: 0.6rem; font-size: 1rem; border-radius: 8px; border: none; }
-    button { background: #6366f1; color: white; cursor: pointer; }
-    button:hover { background: #4f46e5; }
+    button { background: #0b6c8c; color: white; cursor: pointer; }
+    button:hover { background: #0b6c8c; }
     button:disabled { background: #4b5563; cursor: not-allowed; }
     .row { margin-top: 1rem; }
-    a { color: #818cf8; }
+    a { color: #5fe1ec; }
     .info, .fee-controls, .debug, .vault-info, .auto-swap-panel, .rpc-panel, .api-panel { background: #1e293b; padding: 0.75rem; border-radius: 8px; margin: 1rem auto; max-width: 600px; }
-    .rpc-panel, .api-panel { background: #1a1f2e; border: 2px solid #6366f1; padding: 1rem; }
+    .rpc-panel, .api-panel { background: #1a1f2e; border: 2px solid #5fe1ec; padding: 1rem; }
     .rpc-panel.configured, .api-panel.configured { border-color: #10b981; background: #1e3a2e; }
     .rpc-status, .api-status { display: inline-block; padding: 0.3rem 0.8rem; border-radius: 16px; font-size: 0.85rem; font-weight: bold; margin: 0.5rem 0; }
     .rpc-status.active, .api-status.active { background: #10b981; color: white; }
     .rpc-status.inactive, .api-status.inactive { background: #64748b; color: white; }
-    .rpc-input, .api-input { width: 100%; max-width: 500px; padding: 0.6rem; font-size: 0.9rem; background: #0b0e11; color: #eaeaea; border: 2px solid #4f46e5; border-radius: 6px; font-family: monospace; margin: 0.5rem 0; }
+    .rpc-input, .api-input { width: 100%; max-width: 500px; padding: 0.6rem; font-size: 0.9rem; background: #0b0e11; color: #eaeaea; border: 2px solid #5fe1ec; border-radius: 6px; font-family: monospace; margin: 0.5rem 0; }
     .rpc-options { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; margin: 0.75rem 0; }
     .rpc-option-btn { padding: 0.5rem 1rem; font-size: 0.9rem; background: #334155; color: #eaeaea; }
     .rpc-option-btn:hover { background: #475569; }
-    .rpc-option-btn.active { background: #6366f1; color: white; }
-    .fee-display { font-size: 1.3rem; font-weight: bold; color: #818cf8; margin: 0.5rem 0; }
-    input[type="number"].fee-input { width: 100px; text-align: center; background: #0b0e11; color: #eaeaea; border: 2px solid #4f46e5; }
+    .rpc-option-btn.active { background: #0b6c8c; color: white; }
+    .fee-display { font-size: 1.3rem; font-weight: bold; color: #5fe1ec; margin: 0.5rem 0; }
+    input[type="number"].fee-input { width: 100px; text-align: center; background: #0b0e11; color: #eaeaea; border: 2px solid #5fe1ec; }
     input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; }
     #status { margin-top: 1rem; padding: 1rem; border-radius: 8px; min-height: 20px; }
     .error { color: #ef4444; }
@@ -39,7 +39,7 @@
     .warning { color: #f59e0b; }
     .controls-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; max-width: 600px; margin: 1rem auto; }
     .debug { font-size: 0.85rem; text-align: left; font-family: monospace; max-height: 300px; overflow-y: auto; }
-    .vault-info { background: #1a1f2e; border: 1px solid #4f46e5; }
+    .vault-info { background: #1a1f2e; border: 1px solid #5fe1ec; }
     .vault-address { font-family: monospace; font-size: 0.7rem; color: #94a3b8; word-break: break-all; }
     .affiliate-indicator { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 16px; font-size: 0.8rem; font-weight: bold; margin-left: 0.5rem; }
     .affiliate-1 { background: #06fc43; color: white; }
@@ -51,21 +51,21 @@
     .toggle-active-1 { background: #06fc43; color: white; }
     .toggle-active-2 { background: #1004f7; color: white; }
     .toggle-inactive { background: transparent; color: #64748b; }
-    .auto-swap-panel { background: #1a1f2e; border: 2px solid #6366f1; max-width: 500px; padding: 0.75rem; }
+    .auto-swap-panel { background: #1a1f2e; border: 2px solid #5fe1ec; max-width: 500px; padding: 0.75rem; }
     .auto-controls.disabled { opacity: 0.5; pointer-events: none; }
     .auto-swap-panel.active { border-color: #10b981; background: #1e3a2e; }
     .auto-controls { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.5rem; }
     .auto-control-row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; font-size: 0.9rem; }
     .auto-control-row label { flex: 1; text-align: left; font-weight: bold; }
     .auto-control-row input { width: 100px; padding: 0.4rem; font-size: 0.9rem; }
-    .progress-display { font-size: 1rem; font-weight: bold; color: #818cf8; margin: 0.5rem 0; }
+    .progress-display { font-size: 1rem; font-weight: bold; color: #5fe1ec; margin: 0.5rem 0; }
     .countdown-display { font-size: 0.85rem; color: #94a3b8; margin: 0.25rem 0; min-height: 20px; }
     .auto-button { width: 100%; padding: 0.6rem; font-size: 1rem; font-weight: bold; margin-top: 0.25rem; }
     .auto-button.stop { background: #ef4444; }
     .auto-button.stop:hover { background: #dc2626; }
     .content-disabled { opacity: 0.4; pointer-events: none; }
     .api-key-hint { font-size: 0.75rem; color: #94a3b8; margin: 0.5rem 0; }
-    .api-key-masked { font-family: monospace; font-size: 0.75rem; color: #818cf8; }
+    .api-key-masked { font-family: monospace; font-size: 0.75rem; color: #5fe1ec; }
     .affiliate-1, .toggle-active-1 { color: #04290d; }
     .toggle-inactive { color: #b5c5d8; }
     @media(max-width:600px) {
@@ -183,12 +183,12 @@
           <div id="randomAmountControls" style="opacity: 0.5; pointer-events: none;">
             <div class="auto-control-row" style="margin-bottom: 0.25rem;">
               <label for="minAmount" style="font-size: 0.85rem;">Min Amount:</label>
-              <input type="number" id="minAmount" min="0" step="0.01" value="0.01" style="width: 90px; padding: 0.4rem; font-size: 0.85rem; background: #0b0e11; color: #eaeaea; border: 2px solid #4f46e5; border-radius: 6px;" />
+              <input type="number" id="minAmount" min="0" step="0.01" value="0.01" style="width: 90px; padding: 0.4rem; font-size: 0.85rem; background: #0b0e11; color: #eaeaea; border: 2px solid #5fe1ec; border-radius: 6px;" />
             </div>
             
             <div class="auto-control-row">
               <label for="maxAmount" style="font-size: 0.85rem;">Max Amount:</label>
-              <input type="number" id="maxAmount" min="0" step="0.01" value="1.0" style="width: 90px; padding: 0.4rem; font-size: 0.85rem; background: #0b0e11; color: #eaeaea; border: 2px solid #4f46e5; border-radius: 6px;" />
+              <input type="number" id="maxAmount" min="0" step="0.01" value="1.0" style="width: 90px; padding: 0.4rem; font-size: 0.85rem; background: #0b0e11; color: #eaeaea; border: 2px solid #5fe1ec; border-radius: 6px;" />
             </div>
             
             <p style="font-size: 0.7rem; color: #94a3b8; margin: 0.5rem 0 0 0; text-align: center;">Random amount per swap (min to max)</p>

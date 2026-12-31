@@ -25,7 +25,7 @@ html { scroll-behavior: smooth; }
   --border: rgba(59,130,246,0.12); --border-bright: rgba(59,130,246,0.3);
   --blue-300: #93C5FD; --blue-400: #60A5FA; --blue-500: #3B82F6; --blue-600: #2563EB;
   --aqua-400: #22D3EE; --aqua-500: #06B6D4;
-  --purple-400: #C084FC; --green-400: #4ADE80; --green-500: #22C55E;
+  --purple-400: #5fe1ec; --green-400: #4ADE80; --green-500: #22C55E;
   --orange-400: #FB923C; --red-400: #F87171; --warn: #F59E0B;
   --text-primary: #EFF6FF; --text-secondary: #93C5FD; --text-muted: #4B6FA8; --text-dim: #2A4070;
   --font-display: 'Syne', sans-serif; --font-body: sans-serif; --font-mono: 'DM Mono', monospace;
@@ -137,9 +137,9 @@ nav { position: sticky; top: 0; z-index: 100; background: rgba(5,8,15,0.85); bac
 .badge-won     { color: var(--green-400);    background: rgba(74,222,128,0.1);    border: 1px solid rgba(74,222,128,0.25); }
 .badge-expired { color: var(--text-muted);   background: rgba(75,111,168,0.08);   border: 1px solid rgba(75,111,168,0.2); }
 .badge-refunded{ color: var(--warn);         background: rgba(245,158,11,0.08);   border: 1px solid rgba(245,158,11,0.2); }
-.badge-claimed { color: var(--purple-400);   background: rgba(192,132,252,0.08);  border: 1px solid rgba(192,132,252,0.2); }
+.badge-claimed { color: var(--purple-400);   background: rgba(95,225,236,0.08);  border: 1px solid rgba(95,225,236,0.2); }
 .badge-token   { color: var(--text-secondary);background: rgba(59,130,246,0.06);  border: 1px solid rgba(59,130,246,0.12); text-transform: none; }
-.badge-priority{ color: var(--purple-400);   background: rgba(192,132,252,0.08);  border: 1px solid rgba(192,132,252,0.2); }
+.badge-priority{ color: var(--purple-400);   background: rgba(95,225,236,0.08);  border: 1px solid rgba(95,225,236,0.2); }
 @keyframes pd { 0%,100%{opacity:1}50%{opacity:0.4} }
 .badge-active::before { content:''; width:5px; height:5px; background:var(--green-400); border-radius:50%; animation: pd 2s ease-in-out infinite; }
 
@@ -160,7 +160,7 @@ nav { position: sticky; top: 0; z-index: 100; background: rgba(5,8,15,0.85); bac
 .stat-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; }
 .stat-card:nth-child(1)::before { background: var(--gb); }
 .stat-card:nth-child(2)::before { background: linear-gradient(90deg, var(--green-400), var(--green-500)); }
-.stat-card:nth-child(3)::before { background: linear-gradient(90deg, var(--purple-400), #9333EA); }
+.stat-card:nth-child(3)::before { background: linear-gradient(90deg, var(--purple-400), #127eaa); }
 .stat-card:nth-child(4)::before { background: linear-gradient(90deg, var(--warn), #EA580C); }
 .stat-top { display: flex; align-items: center; justify-content: space-between; }
 /* Stat label — body text */
@@ -171,7 +171,7 @@ nav { position: sticky; top: 0; z-index: 100; background: rgba(5,8,15,0.85); bac
 .stat-icon svg { width: 22px; height: 22px; }
 .stat-icon.blue   { background: rgba(59,130,246,0.1);   color: var(--blue-400); }
 .stat-icon.green  { background: rgba(74,222,128,0.1);   color: var(--green-400); }
-.stat-icon.purple { background: rgba(192,132,252,0.1);  color: var(--purple-400); }
+.stat-icon.purple { background: rgba(95,225,236,0.1);  color: var(--purple-400); }
 .stat-icon.orange { background: rgba(245,158,11,0.1);   color: var(--warn); }
 
 /* ── TABS ── */
